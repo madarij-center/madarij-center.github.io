@@ -1,0 +1,15 @@
+{
+  "appId": "com.alhusna.school",
+  "appName": "MADARIJ",
+  "webDir": "www",
+  "backgroundColor": "#31331B",
+  "server": {
+    "url": "https://madarij-center.github.io/",
+    "errorPath": "offline.html"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#31331B",
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}

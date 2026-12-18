@@ -1,0 +1,11 @@
+{
+  "name": "madarij-ios",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Приложение MADARIJ для iPhone: открывает сайт центра",
+  "dependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  }
+}
