@@ -1,0 +1,31 @@
+{
+ "voice": "s7VusoUfleDWGRQNqsF6",
+ "owner": "79c1fb41d07414bc4f323438d924b45e67ddd99d861f97b133465a38ea922e12",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8
+ },
+ "items": [
+  {
+   "id": "pv1",
+   "text": "[warmly] Повтори́!",
+   "voice": "GN4wbsbejSnGSa1AzjH5",
+   "model": "eleven_v3",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8
+   }
+  },
+  {
+   "id": "pv2",
+   "text": "[warmly] А теперь повтори́!",
+   "voice": "GN4wbsbejSnGSa1AzjH5",
+   "model": "eleven_v3",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8
+   }
+  }
+ ]
+}

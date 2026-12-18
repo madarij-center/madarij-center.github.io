@@ -1,0 +1,50 @@
+name: Озвучка
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Сколько новых файлов сделать (пусто — все)'
+        required: false
+      stages:
+        description: 'Какие этапы (через запятую): common, artest, q1 …'
+        required: false
+      only:
+        description: 'Переозвучить только эту строку (необязательно)'
+        required: false
+      find:
+        description: 'Найти голос по имени (без трат)'
+        required: false
+      recover:
+        description: 'Восстановить из истории ElevenLabs (да — без новой озвучки)'
+        required: false
+permissions:
+  contents: write
+concurrency: { group: voice, cancel-in-progress: false }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Ставим ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Делаем mp3
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          LIMIT: ${{ github.event.inputs.limit }}
+          ONLY: ${{ github.event.inputs.only }}
+          STAGES: ${{ github.event.inputs.stages }}
+          FIND: ${{ github.event.inputs.find }}
+        run: |
+          set -o pipefail
+          if [ "$FIND" = "tja" ]; then node voice/tja.mjs 2>&1 | tee voice/last-run.log; elif [ -n "$FIND" ]; then node voice/find.mjs 2>&1 | tee voice/last-run.log; elif [ "${{ github.event.inputs.recover }}" = "да" ]; then node voice/recover.mjs 2>&1 | tee voice/last-run.log; else node voice/gen.mjs 2>&1 | tee voice/last-run.log; fi
+      - name: Сохраняем
+        if: always()
+        run: |
+          git config user.name "madarij-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add voice
+          # main защищён правилом «только через запрос на изменения» — кладём в ветку voice-out
+          git diff --cached --quiet || (git commit -m "Озвучка: новые файлы" && git push -f origin HEAD:voice-out)

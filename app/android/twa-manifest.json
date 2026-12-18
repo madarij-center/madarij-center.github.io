@@ -1,0 +1,39 @@
+{
+  "packageId": "com.madarij.school",
+  "host": "madarij-center.github.io",
+  "name": "MADARIJ",
+  "launcherName": "MADARIJ",
+  "display": "standalone",
+  "themeColor": "#31331B",
+  "themeColorDark": "#31331B",
+  "navigationColor": "#31331B",
+  "navigationColorDark": "#31331B",
+  "navigationDividerColor": "#31331B",
+  "navigationDividerColorDark": "#31331B",
+  "backgroundColor": "#31331B",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://madarij-center.github.io/icon-512.png",
+  "maskableIconUrl": "https://madarij-center.github.io/icon-512-mask.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./upload.keystore",
+    "alias": "upload"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://madarij-center.github.io/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": false,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://madarij-center.github.io/",
+  "minSdkVersion": 24,
+  "orientation": "portrait"
+}
