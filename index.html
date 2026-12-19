@@ -3374,18 +3374,18 @@ html.side-mini .cab-nav a.on::before,html.side-mini .panel.cab .nav button[aria-
 
 /* кабинеты: поиск и роли */
 .cab-tools{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.cab-sbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:#4F5118;color:#fff;font:700 14.5px Manrope,sans-serif;cursor:pointer;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.cab-sbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:#1D3461;color:#fff;font:700 14.5px Manrope,sans-serif;cursor:pointer;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
 .cab-sbtn svg{width:20px;height:20px}
 .cab-roles{display:flex;gap:4px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 12px 30px -12px rgba(0,0,0,.45)}
-.cab-roles button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:none;font:700 13.5px Manrope,sans-serif;color:#4F5118;cursor:pointer}
-.cab-roles button[aria-pressed="true"]{background:#4F5118;color:#fff}
-.cs-modal{position:fixed;inset:0;z-index:80;background:rgba(43,44,12,.45);display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px 16px}
+.cab-roles button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:none;font:700 13.5px Manrope,sans-serif;color:#1D3461;cursor:pointer}
+.cab-roles button[aria-pressed="true"]{background:#1D3461;color:#fff}
+.cs-modal{position:fixed;inset:0;z-index:80;background:rgba(15,25,45,.45);display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px 16px}
 .cs-box{width:min(640px,100%);max-height:78vh;overflow:auto;background:#fff;border-radius:22px;padding:18px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
-.cs-in{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border-radius:14px;border:1.5px solid #4F5118;color:#4F5118;margin-bottom:14px}
+.cs-in{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border-radius:14px;border:1.5px solid #1D3461;color:#1D3461;margin-bottom:14px}
 .cs-in svg{width:22px;height:22px}.cs-in input{flex:1;border:0;outline:0;font:500 16px Manrope,sans-serif;min-width:0;background:none}
 .cs-list{display:flex;flex-direction:column;gap:8px}
-.cs-res{text-align:left;padding:12px 14px;border-radius:14px;border:1px solid #E6E1D6;background:#FBF9F5;cursor:pointer;display:flex;flex-direction:column;gap:2px;color:#4F5118;font:inherit}
-.cs-res:hover{border-color:#4F5118}.cs-res small{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8F6B4B}.cs-res span{font-size:13.5px;color:#716A54}
+.cs-res{text-align:left;padding:12px 14px;border-radius:14px;border:1px solid #E6E1D6;background:#FBF9F5;cursor:pointer;display:flex;flex-direction:column;gap:2px;color:#1D3461;font:inherit}
+.cs-res:hover{border-color:#1D3461}.cs-res small{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8F6B4B}.cs-res span{font-size:13.5px;color:#6B7385}
 /*MH-CSS-START*/
 /* ===== Главная MADARIJ (макет от 19.12.2026) ===== */
 @font-face{font-family:"MH Inter";font-weight:100 900;font-display:swap;src:url(fonts/inter-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -3571,6 +3571,48 @@ html[data-cab="site"] body,html[data-cab="site"] .site{background-image:none!imp
  .mh-box{grid-template-columns:1fr;border-radius:28px}.mh-pic{min-height:210px;border-radius:27px 27px 0 0}.mh-pic img{width:74%;left:13%;bottom:43%}.mh-pk{height:43%}.mh-pk svg{width:62px;height:36px}.mh-in{padding:24px 22px 26px}.site .mh-in h2{font-size:36px}.mh-in .mh-b{width:100%}}
 @media (prefers-reduced-motion:reduce){.mh-home *,.mh-hero *,.mh-dlg *{animation-duration:.01ms!important;transition-duration:.01ms!important}.mh-t .x{opacity:1}}
 /*MH-CSS-END*/
+/*POSTS-CSS-START*/
+/* ===== 19.12: «Наш центр» в кабинетах, новости и статьи, редактор ===== */
+html{--cn-c:var(--sk-card,#fff);--cn-i:var(--sk-ink,#1D2B4F);--cn-a:var(--sk-acc,#1D3461);--cn-ai:var(--sk-acc-ink,#fff);--cn-s:var(--sk-soft,#F1E8DA);--cn-b1:var(--sk-b1,#E3CBAE);--cn-b2:var(--sk-b2,#C9A27C);--cn-bi:var(--sk-b-ink,#14213F)}
+.cn-pl{display:flex;align-items:center;gap:16px;width:100%;min-height:84px;margin:0 0 18px;padding:10px 20px 10px 14px;border:0;border-radius:24px;background:var(--cn-c);color:var(--cn-i);box-shadow:0 10px 20px -14px rgba(50,30,30,.5),inset 0 0 0 2px var(--cn-s);text-align:left;cursor:pointer;font-family:inherit;transition:transform .25s,box-shadow .25s}
+.cn-pl:hover{transform:translateY(-3px);box-shadow:0 18px 26px -16px rgba(50,30,30,.55),inset 0 0 0 2px var(--cn-a)}
+.cn-pl:focus-visible,.cn-c:focus-visible{outline:3px solid var(--cn-a);outline-offset:3px}
+.cn-ic{width:64px;height:64px;object-fit:contain;flex:none}.cn-t{flex:1;min-width:0}.cn-t b{display:block;font-size:22px;line-height:1.15;font-weight:800}.cn-t small{display:block;font-size:15px;line-height:1.3;margin-top:3px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cn-pl em{flex:none;font-style:normal;font-weight:800;font-size:13.5px;padding:6px 13px;border-radius:99px;background:var(--cn-a);color:var(--cn-ai)}
+.cn-pl i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font-style:normal;font-weight:800;font-size:20px;background:linear-gradient(180deg,var(--cn-b1),var(--cn-b2));color:var(--cn-bi);transition:transform .25s}.cn-pl:hover i{transform:translateX(3px)}
+.rd-dash .cn-pl,.r3-main .cn-pl,.r4-main .cn-pl{margin:0}.rd-dash{row-gap:16px}.r3-main>.cn-pl,.r4-only-d>.cn-pl{margin:14px 0}.r4-only-d>.cn-pl{min-height:72px;padding-top:6px;padding-bottom:6px}.r4-only-d .cn-ic{width:56px;height:56px}
+.cn-feed{margin-top:26px;color:var(--cn-i);font-family:inherit}.cn-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-bottom:14px}.cn-h h3{margin:0;font-size:24px;line-height:1.15;color:var(--cn-t,var(--cn-i))!important}
+.cn-h span{display:flex;flex-wrap:wrap;gap:8px}.cn-h button{min-height:42px;padding:0 17px;border:0;border-radius:99px;background:var(--cn-c);color:var(--cn-i);box-shadow:inset 0 0 0 1.5px var(--cn-s);font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}.cn-h button:hover{background:var(--cn-s)}
+.cn-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.cn-c{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:7px;padding:16px;border:0;border-radius:22px;background:var(--cn-c);color:var(--cn-i);box-shadow:0 10px 18px -14px rgba(50,30,30,.5),inset 0 0 0 1.5px var(--cn-s);text-align:left;cursor:pointer;font-family:inherit;transition:transform .25s}.cn-c:hover{transform:translateY(-3px)}
+.cn-c img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:4px}.cn-k{font-size:13px;font-weight:800;padding:4px 11px;border-radius:99px;background:var(--cn-s)}.cn-c b{font-size:18px;line-height:1.25}.cn-c small{font-size:14.5px;line-height:1.4;opacity:.85}.cn-d{margin-top:auto;font-size:13px;opacity:.7}.cn-e{margin:0;padding:18px;border-radius:18px;background:var(--cn-c)}
+html[data-cab="rd3-b"]{--cn-t:#fff}
+.cab-body .cn-pl{margin:0 0 26px}.cab-body .cn-t b,.cab-body .cn-h h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px}
+@media (min-width:900px){.r3-g2:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.cn-pl{gap:11px;min-height:76px;padding:9px 12px 9px 10px;border-radius:20px}.cn-ic{width:52px;height:52px}.cn-t b{font-size:19px}.cn-t small{font-size:13.5px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.cn-pl em{font-size:12px;padding:5px 9px}.cn-pl i{width:36px;height:36px}.cn-g{grid-template-columns:1fr}}
+/* записи на сайте */
+.site .sp-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;overflow:hidden;width:100%}.site .sp-card .sx-tags{display:flex;flex-wrap:wrap;gap:6px}.site .sp-cov{display:block;align-self:stretch;margin:-22px -22px 12px;aspect-ratio:16/9;overflow:hidden;background:#F3E4C8}.site .sp-cov img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.site .sp-card:hover .sp-cov img{transform:scale(1.04)}.site .sp-card .sx-libget{margin-top:auto;padding-top:10px}
+.site .sp-head{background:#F8E0CB}.site .sp-sec{padding-top:44px}.sp-body{max-width:860px}.sp-hero{display:block;width:100%;max-height:520px;object-fit:cover;border-radius:28px;margin-bottom:28px}
+.sp-text{font-size:18px;line-height:1.7;color:#2C291E;overflow-wrap:anywhere}.site .sp-text p,.pa-tx p{margin:0 0 16px}.sp-text h3{font:700 30px/1.15 var(--mc,"Cormorant Garamond",serif);margin:30px 0 12px;color:#3B3C12}.site .sp-text ul,.site .sp-text ol,.pa-tx ul,.pa-tx ol{margin:0 0 18px;padding-left:24px}.sp-text li{margin:0 0 7px}.site .sp-text blockquote,.pa-tx blockquote{margin:20px 0;padding:6px 0 6px 22px;border-left:3px solid #C9A05A;font-style:italic}.sp-text a{color:#6A4E12;text-decoration:underline}
+.sp-text [lang=ar]{font-family:Amiri,serif;font-size:1.3em;line-height:1.9;font-style:normal}.sp-text .sp-ar{font-family:Amiri,serif;font-size:27px;line-height:2;text-align:right}.sp-text .sp-ar span{font-size:1em}
+.sp-vid{position:relative;aspect-ratio:16/9;margin:22px 0;border-radius:24px;overflow:hidden;background:#222}.sp-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.sp-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.site .sp-acts .sx-btn{white-space:normal;padding:12px 24px;text-align:left}.site .sp-copy{margin-top:30px}
+@media (max-width:560px){.sp-text{font-size:17px}.sp-hero{border-radius:20px}}
+/* редактор */
+.pa-adds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}.pa-add{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:18px;border:1px solid #E6D4BC;border-radius:20px;background:#FFFBF5;color:#3B3C12;text-align:left;cursor:pointer;transition:.2s}.pa-add:hover{border-color:#4B4C17;transform:translateY(-2px)}
+.pa-ic{grid-row:1/3;display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:#4B4C17;color:#FFF3DC}.pa-ic svg{width:25px;height:25px}.pa-add b{font-size:17px;align-self:end}.pa-add small{font-size:13.5px;color:#7A7150;align-self:start}
+.pa-kept{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}.pa-kept div{flex:1;min-width:200px}.pa-kept span{display:block;font-size:14px;opacity:.8}
+.pa-f,.pa-seg{display:flex;flex-wrap:wrap;gap:7px}.pa-f button,.pa-seg button{min-height:40px;padding:0 15px;border-radius:99px;border:1px solid #E2D0B6;background:#FFFBF5;color:#3B3C12;font-weight:600;font-size:14px;cursor:pointer}.pa-f button[aria-pressed=true],.pa-seg button[aria-pressed=true]{background:#4B4C17;border-color:#4B4C17;color:#FFF8EC}
+.pa-list .pa-row{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid #EFE2CE}.pa-list .pa-row:first-child{border-top:0}.pa-cov{flex:none;width:78px;height:54px;border-radius:12px;overflow:hidden;background:#F6EBDD;color:#8A7A4A;display:grid;place-items:center}.pa-cov img{width:100%;height:100%;object-fit:cover}.pa-cov svg{width:24px;height:24px}
+.pa-m{flex:1;min-width:0}.pa-m b{display:block;font-size:16px;line-height:1.3;overflow-wrap:anywhere}.pa-m small{font-size:13.5px;color:#7A7150}.pa-st{flex:none;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;background:#F3E4C8;color:#7A5A16}.pa-st.published{background:#E3E7CC;color:#3F4A14}.pa-b{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}
+.pa-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.pa-ed{max-width:980px}.pa-fl{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 22px;padding:16px 0;border-top:1px solid #EFE2CE}.pa-fl:first-child{border-top:0;padding-top:2px}.pa-l b{display:block;font-size:15.5px;color:#3B3C12}.pa-l small{font-size:13px;line-height:1.35;color:#7A7150;display:block;margin-top:3px}
+.panel.cab.jm .pa-ed textarea.input{min-height:0}.pa-up{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border-radius:14px;border:1.5px dashed #C9B187;background:#FFFBF5;cursor:pointer;font-weight:600;color:#3B3C12}.pa-up svg{width:18px;height:18px}.pa-up input{position:absolute;width:1px;height:1px;opacity:0}.pa-up:focus-within{outline:3px solid #C9A05A;outline-offset:2px}.pa-up.busy{opacity:.6;pointer-events:none}.pa-img{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.pa-img img{width:240px;max-width:100%;border-radius:16px;display:block}.pa-fn{font-weight:600;overflow-wrap:anywhere}
+.pa-rt{border:1.5px solid #E6D4BC;border-radius:16px;background:#FFFBF5}.pa-tb{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-bottom:1px solid #EADBC4;border-radius:15px 15px 0 0;background:#F8EEDF}.pa-tb button{min-height:38px;padding:0 13px;border:0;border-radius:10px;background:#FFFBF5;color:#3B3C12;font-weight:600;font-size:14px;cursor:pointer}.pa-tb button:hover{background:#EAD9BB}
+.pa-tx{min-height:300px;padding:20px 22px;font-size:17px;outline:0}.pa-tx:empty::before{content:attr(data-ph);color:#A79B7C}.pa-rt:focus-within{border-color:#4B4C17}.pa-tx h3{margin-top:18px}
+.pa-save{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;max-width:980px;margin-top:14px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:rgba(246,235,221,.96);box-shadow:0 -10px 24px -18px rgba(59,60,18,.6)}.pa-note{font-size:14px;color:#7A7150}
+.pa-pv{position:fixed;inset:0;z-index:95;overflow:auto;background:rgba(46,47,11,.5)!important;padding:24px 14px}.pa-pvb{position:relative;max-width:980px;margin:0 auto;padding:44px clamp(18px,5vw,56px);border-radius:30px;background:#FBE5D4}.pa-pvb .sx-article-head{margin-bottom:26px;padding-right:44px}.pa-pvb .sx-disp{font-size:clamp(34px,5vw,56px);line-height:1.05}
+@media (max-width:820px){.pa-adds{grid-template-columns:1fr}.pa-fl{grid-template-columns:1fr}.pa-list .pa-row{flex-wrap:wrap}.pa-m{flex-basis:calc(100% - 100px)}.pa-b{flex-basis:100%;justify-content:flex-start}.pa-save{position:static;border-radius:18px;box-shadow:none}.pa-save .btn{flex:1 1 auto}.pa-tb{position:static;flex-wrap:nowrap;overflow-x:auto}.pa-tb button{flex:none}}
+.box-h:has(.pa-f){flex-wrap:wrap;gap:12px}
+/*POSTS-CSS-END*/
 /* ===== Кабинеты админа и учителя: стиль Джамили (25.11.2026) ===== */
 .panel.cab.jm{--c-navy:#3B3C12;--c-deep:#2E2F0B;--c-gold:#A84E32;--c-gold-d:#A0705A;--c-paper:#F6EBDD;
   --navy:#4B4C17;--navy-2:#3E3F12;--navy-soft:#6A6350;--paper:#FFFBF5;--line:#EADCC6;--line-2:#E2D0B6;--milk:#F6EBDD;
@@ -15600,7 +15642,7 @@ function viewHub(){
   const crs = COURSES_ON ? myCourses(me) : [];
   const nextS = subs.filter(x=>x.n && x.d<x.n).sort((a,b)=>a.p-b.p)[0];
   const sched = c ? (DB.schedule||[]).filter(e=>e.classId===c.id).sort((a,b)=>a.day-b.day||a.time.localeCompare(b.time)) : [];
-  const nav = [['top','Главная','home'],(subs.length||crs.length||skBranchFor(me))&&['subj','Мой маршрут','layers'],sched.length&&['week','Расписание','teacher'],['lib','Библиотека','bulb'],['news','Объявления','mail']].filter(Boolean);
+  const nav = [['top','Главная','home'],(subs.length||crs.length||skBranchFor(me))&&['subj','Мой маршрут','layers'],sched.length&&['week','Расписание','teacher'],['lib','Библиотека','bulb'],['news','Объявления','mail'],['school','Наш центр','arch']].filter(Boolean);
   const chip = t => `<span class="cab-chip">${t}</span>`;
   const subjCards = subs.map((x,i)=>`<article class="cab-track" style="--i:${i};--p:${x.p}">
       <div class="ct-top"><span class="ct-ic">${kImg(SUBJ_IC[x.id]||'star')}</span><span class="ct-badge">${x.n?(x.d>=x.n?'Пройдено':x.d?'Идёт':'Новое'):'Скоро'}</span></div>
@@ -15642,12 +15684,13 @@ function viewHub(){
     </section>
     <div class="cab-body">
       ${installCard()}
+      ${cnPlaque('img/mosque.webp')}
       ${subs.length||extraCards?`<section class="cab-sec" id="ch-subj"><div class="cab-h"><small>Учёба</small><h2>Мой маршрут</h2><span>Каждый предмет — свой путь. Иди по шагам, звёзды копятся.</span></div><div class="cab-tracks">${subjCards}${extraCards}</div></section>`:''}
       ${sched.length?`<section class="cab-sec" id="ch-week"><div class="cab-h"><small>Неделя</small><h2>Расписание</h2><span>Живые уроки с учителем онлайн. Время — по Мекке (как в Москве).</span></div>
         <div class="cab-week">${sched.map((e,i)=>{ const t=user(e.teacherId); return `<div class="cw" style="--i:${i}"><b>${DAYS[e.day]}</b><span class="tnum">${e.time}</span><em>${esc((subj(e.subjectId)||{}).name||'')}</em><small>${t?esc(t.name):''}</small></div>`; }).join('')}</div></section>`:''}
       <section class="cab-sec" id="ch-lib"><div class="cab-h"><small>Материалы</small><h2>Библиотека</h2><span>Всё для повторения дома — в одном месте.</span></div><div class="cab-lib">${lib}</div></section>
       <section class="cab-sec" id="ch-news"><div class="cab-h"><small>Новости</small><h2>Объявления</h2></div><div class="cab-feed hub-feed">${hubNotices(me)}</div></section>
-      <section class="cab-sec" id="ch-school"><div class="cab-h"><small>MADARIJ</small><h2>Наш центр</h2><button class="cab-link" data-act="to-site">Подробнее на сайте →</button></div><div class="cab-deps">${deps}</div></section>
+      <section class="cab-sec" id="ch-school"><div class="cab-h"><small>MADARIJ</small><h2>Наш центр</h2><button class="cab-link" data-act="to-site">Подробнее на сайте →</button></div><div class="cab-deps">${deps}</div>${cnFeed()}</section>
     </div>
    </main>
   </div>`;
@@ -15686,8 +15729,8 @@ function rdName(t, th){
 /* ===== 05.12: садик 2 класс — «Главная» по новым макетам Джамили (Desktop + Mobile) ===== */
 function r3View(o){
   const {me,c,th,first,subs,done,total,stars,crs,skb,sched,nextS,tab,pages2,own} = o;
-  const R4IC = {'r-osn':'r3-osn','r-tajweed':'r3-tajweed','r-arabic':'r3-arabic','r-prophets':'r3-prophets','l-crs':'r3-course','book':'r3-notes','palette':'r3-slides','star2':'r3-audio','notebook':'r3-video','l-notes':'r3-notes','l-slides':'r3-slides','l-video':'r3-audio','i-play':'r3-video','d-sad':'r3-sad','d-mad':'r3-mad'};
-  const R4H = {'l-notes':'h-notes','l-slides':'h-slides','l-video':'h-audio','i-play':'h-video','l-crs':'h-crs','d-sad':'h-sad','d-mad':'h-mad','hero':`${th}/kid2`,'hero-bg':'lab2','logo3':`${th}/logo`,'i-search':'h-search','i-user':'i-user','i-user2':'i-user','i-exit':'h-exit'};
+  const R4IC = {'r-osn':'r3-osn','r-tajweed':'r3-tajweed','r-arabic':'r3-arabic','r-prophets':'r3-prophets','l-crs':'r3-course','book':'r3-notes','palette':'r3-slides','star2':'r3-audio','notebook':'r3-video','l-notes':'r3-notes','l-slides':'r3-slides','l-video':'r3-audio','i-play':'r3-video','d-sad':'r3-sad','d-mad':'r3-mad','i-cap':'r3-course'};
+  const R4H = {'l-notes':'h-notes','l-slides':'h-slides','l-video':'h-audio','i-play':'h-video','l-crs':'h-crs','d-sad':'h-sad','d-mad':'h-mad','i-cap':'h-crs','hero':`${th}/kid2`,'hero-bg':'lab2','logo3':`${th}/logo`,'i-search':'h-search','i-user':'i-user','i-user2':'i-user','i-exit':'h-exit'};
   const P=`img/rd2/${th}/`, I=(n,cl='')=> /^logo3?$/.test(n) ? brandImg('s',cl) : o.r4home && R4H[n] && !['h-search','h-exit'].includes(R4H[n]) ? `<img class="${cl}" src="${R4SRC('img/rd3/'+R4H[n]+'.webp')}" alt="" draggable="false">` : o.r4 && R4IC[n] ? `<img class="${cl} r4-ic3" src="${typeof R4SRC==='function'?R4SRC('img/rd3/'+R4IC[n]+'.webp'):'img/rd3/'+R4IC[n]+'.webp'}" alt="" draggable="false">` : `<img class="${cl}" src="${P}${n}.webp" alt="" draggable="false">`;
   const go = nextS?`data-act="hub-subj" data-id="${nextS.id}"`:'data-act="hub-go"';
   const nCrs = crs.length + (skb?1:0);
@@ -15715,7 +15758,7 @@ function r3View(o){
     .map(([ic,t,d])=>`<div class="r3-card r3-lib">${I(ic,'r3-lib-ic')}<span class="r3-badge">скоро</span><div class="r3-lib-t"><h3>${t}</h3><small>${d}</small></div></div>`).join('');
   const fresh = n => n.date && (TODAY - new Date(n.date+'T12:00:00'))/864e5 <= 7;
   const newsL = newsFor(me).map(n=>`<article class="r3-news">${o.r4home?`<img class="r4h-nic" src="${R4SRC('img/rd3/h-game.webp')}" alt="">`:''}<div class="r3-nh"><b>${esc(n.title)}</b>${fresh(n)?'<span class="r3-badge">новое</span>':''}</div>${n.text?`<p>${esc(n.text)}</p>`:''}${n.date?`<small>${newsDate(n.date)}</small>`:''}</article>`).join('');
-  const deps = [['s','d-sad'],['m','d-mad']].map(([d,ic])=>{ const D=DEP_INFO[d], mine=d==='s';
+  const deps = [['s','d-sad'],['m','d-mad'],['z','i-cap']].map(([d,ic])=>{ const D=DEP_INFO[d], mine=d==='s';
     return `<button type="button" class="r3-card r3-dep${mine?' mine':''}" data-site="${DEP_SITE[d]}">${I(ic,'r3-dep-ic')}<span class="r3-dep-t"><b>${D.name}</b><small>${D.age}</small></span>${mine?'<span class="r3-badge">Ты здесь</span>':'<span class="r3-more">Подробнее →</span>'}</button>`; }).join('');
   const chips = `<div class="r3-chips"><span>✦ ${stars} ${plural(stars,'звезда','звезды','звёзд')}</span><span>${done} из ${total} ${plural(total,'урока','уроков','уроков')}</span>${nCrs?`<span>${nCrs} ${plural(nCrs,'курс','курса','курсов')}</span>`:''}</div>`;
   const contTxt = nextS ? 'Продолжить: '+esc(nextS.name) : 'Мои уроки';
@@ -15737,7 +15780,7 @@ function r3View(o){
   const pages = {
     home: S_SUBJ + S_WEEK + S_CRS + S_LIB + S_NEWS + S_SCH,
     crs: (S_SUBJ + S_CRS) || '<p class="r3-empty">Предметов пока нет.</p>',
-    cal: S_WEEK, lib: S_LIB, news: S_NEWS, school: S_SCH,
+    cal: S_WEEK, lib: S_LIB, news: S_NEWS, school: S_SCH + cnFeed(),
     prog: sec('prog','Учёба','Мой прогресс','Сколько уроков пройдено по каждому предмету.',`<div class="r3-g4">${subs.map((x,i)=>`<article class="r3-card r3-subj r3-t${i%4}"><div class="r3-ct">${I(icOf(x.name),'r3-ic')}<span class="r3-badge">${x.p}%</span></div><h3>${esc(x.name)}</h3><div class="r3-pills"><span>${x.d} из ${x.n} ${plural(x.n,'урока','уроков','уроков')}</span></div><div class="r3-line"><i style="width:${x.p}%"></i></div></article>`).join('')}</div>`),
     msg: sec('msg','Сообщения','Сообщения','Сообщения от учителя и новости центра.',`<div class="r3-feed">${own?`<div class="rd-own">${own}</div>`:''}${newsL}${!own&&!newsL?'<p class="r3-empty">Пока сообщений нет.</p>':''}</div>`)
   };
@@ -15746,24 +15789,24 @@ function r3View(o){
   if(o.only) return att + body;
   const mtop = `<header class="r3-mtop"><a class="r3-mbrand" href="#" data-rd="home">${I('logo3','r3-mlogo')}<span><b>MADARIJ</b><small>исламский садик · ${c.n} класс</small></span></a>
       <button type="button" class="r3-mi" data-cs-open aria-label="Поиск">${I('i-search')}</button><a class="r3-mi" href="#" data-rd="set" aria-label="Мой профиль">${I(th==='b'?'i-user2':'i-user')}</a>${S.viewAs?'':`<button type="button" class="r3-mi" data-act="logout" aria-label="Выйти">${I('i-exit')}</button>`}</header>`;
-  return `${o.noVab?'':viewAsBar()}<div class="rd rd2 rd-${th} rd2-${th} r3 rd-t-${tab}${o.r4home?` r4h r4h-${th}`:''}"${o.r4home?` data-skin="rd3-${th}"`:''}><main class="r3-main">${mtop}${heroD}${heroM}${att}${body}${tab==='home'?installCard():''}</main></div>`;
+  return `${o.noVab?'':viewAsBar()}<div class="rd rd2 rd-${th} rd2-${th} r3 rd-t-${tab}${o.r4home?` r4h r4h-${th}`:''}"${o.r4home?` data-skin="rd3-${th}"`:''}><main class="r3-main">${mtop}${heroD}${heroM}${att}${tab==='home'?cnPlaque(o.r4home?R4SRC('img/rd3/h-mad.webp'):'img/rd2/'+th+'/d-mad.webp'):''}${body}${tab==='home'?installCard():''}</main></div>`;
 }
 /* Боковая панель с логотипом — одна и та же на главной, на карте уроков и в играх (садик 1 и 2 класс) */
 function r3Rail(sk){
   const two = sk.startsWith('rd2'), th = sk.slice(-1);
   const cur = S.route==='hub' ? (S.rdTab||'home') : '';
   if(two){ const P=`img/rd2/${th}/`, I=n=>`<img src="${P}${n}.webp" alt="" draggable="false">`;
-    const items=[['crs','Мой маршрут','i-book'],['lib','Записи и материалы','i-play'],['prog','Мой прогресс','i-bars'],['msg','Сообщения','i-chat'],['news','Объявления','i-mega']];
+    const items=[['crs','Мой маршрут','i-book'],['lib','Записи и материалы','i-play'],['prog','Мой прогресс','i-bars'],['msg','Сообщения','i-chat'],['news','Объявления','i-mega'],['school','Наш центр','d-mad']];
     return `<nav class="r3-rail r3-rail2 r3-rail-${th}" aria-label="Разделы">${SIDE_TOG()}<a class="r3-rlogo" href="#" data-r3="home" aria-label="Главная" title="Главная">${brandImg('s')}<span class="r3-rt">MADARIJ</span></a><button type="button" class="r3-rsearch" data-cs-open aria-label="Поиск" title="Поиск">${I('i-search')}<span class="r3-rt">Поиск</span></button>${items.map(([id,t,ic])=>`<a href="#" data-r3="${id}"${cur===id?' class="on"':''} aria-label="${t}" title="${t}">${I(ic)}<span class="r3-rt">${t}</span></a>`).join('')}</nav>`; }
   const P=`img/rd/${th}/`, I=n=>`<img src="${P}${n}.webp" alt="" draggable="false">`;
-  const items=[['home','Главная','n-home'],['crs','Курсы','n-crs'],['task','Задания','n-task'],['cal','Календарь','n-cal'],['lib','Библиотека','n-lib'],['msg','Сообщения','n-msg'],['ach','Достижения','n-ach'],['set','Настройки','n-set']];
+  const items=[['home','Главная','n-home'],['crs','Курсы','n-crs'],['task','Задания','n-task'],['cal','Календарь','n-cal'],['lib','Библиотека','n-lib'],['msg','Сообщения','n-msg'],['ach','Достижения','n-ach'],['school','Наш центр','crs']];
   return `<nav class="r3-rail r3-rail1 r3-rail1-${th}" aria-label="Разделы">${SIDE_TOG()}<a class="r3-rlogo" href="#" data-r3="home" aria-label="Главная" title="Главная">${brandImg('s')}<span class="r3-rt r3-rb">MADARIJ<small>исламский садик</small></span></a>${items.map(([id,t,ic])=>`<a href="#" data-r3="${id}" aria-label="${t}" title="${t}">${I(ic)}<span class="r3-rt">${t}</span></a>`).join('')}${I('wave').replace('<img','<img class="r3-rwave"')}</nav>`;
 }
 /* садик 3 класс: боковая панель как у всех — узкая с иконками, при наведении или закреплении — иконки и надписи */
 function r3Rail3(th){
   const cur = S.route==='hub' ? (S.rdTab||'home') : '';
   const I=p=>`<img src="${R4SRC(p)}" alt="" draggable="false">`;
-  const items=[['crs','Мои занятия','h-notes'],['task','Мои задания','h-slides'],['msg','Сообщения','h-audio'],['lib','Библиотека','h-video'],['cal','Календарь','h-cal']];
+  const items=[['crs','Мои занятия','h-notes'],['task','Мои задания','h-slides'],['msg','Сообщения','h-audio'],['lib','Библиотека','h-video'],['cal','Календарь','h-cal'],['school','Наш центр','h-mad']];
   return `<nav class="r3-rail r3-rail3 r3-rail3-${th}" aria-label="Разделы">${SIDE_TOG()}<a class="r3-rlogo" href="#" data-r3="home" aria-label="Главная" title="Главная">${brandImg('s')}<span class="r3-rt r3-rb">MADARIJ<small>исламский садик</small></span></a><button type="button" class="r3-rsearch" data-cs-open aria-label="Поиск" title="Поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="r3-rt">Поиск</span></button>${items.map(([id,t,ic])=>`<a href="#" data-r3="${id}"${cur===id?' class="on"':''} aria-label="${t}" title="${t}">${I('img/rd3/'+ic+'.webp')}<span class="r3-rt">${t}</span></a>`).join('')}</nav>`;
 }
 function r3RailMount(){
@@ -15783,7 +15826,7 @@ function r3RailMount(){
   }catch(_){}
 }
 document.addEventListener('click', e=>{ const a=e.target.closest && e.target.closest('[data-r3]'); if(!a) return; e.preventDefault();
-  S.rdMenu=false; S.rdTab=a.dataset.r3; if(S.route==='hub') render(); else go('hub'); window.scrollTo(0,0); });
+  S.rdMenu=false; S.rdTab=a.dataset.r3; if(S.rdTab==='school') cnSee(); if(S.route==='hub') render(); else go('hub'); window.scrollTo(0,0); });
 
 /* ===== 07.12: садик 3 класс — кабинет по макетам Джамили (Desktop + Mobile) ===== */
 const R4SRC = p => (window.RD3_DATA && window.RD3_DATA[p]) || p;   /* в демо картинки 3 класса лежат внутри страницы */
@@ -15791,7 +15834,7 @@ function r4View(o){
   const {me,c,th,first,subs,done,total,stars,crs,skb,sched,nextS,tab,pages,own,upNext,tasks,hrs,pct,nCrs,news1} = o;
   const P=`img/rd3/${th}/`, I=(n,cl='')=> n==='logo' ? brandImg('s',cl) : `<img class="${cl}" src="${R4SRC((['kid','logo','play-gr','play-pk'].includes(n)?P:'img/rd3/')+n+'.webp')}" alt="" draggable="false">`;
   const go = nextS?`data-act="hub-subj" data-id="${nextS.id}"`:'data-act="hub-go"';
-  const tabsAll = [['home','Главная','s-book'],['crs','Мои занятия','n-book'],['task','Мои задания','n-task'],['msg','Сообщения','n-chat'],['lib','Библиотека','n-lib'],['cal','Календарь','n-cal'],['prog','Мой прогресс','s-star'],['grp','Моя группа','i-group'],['ach','Мои достижения','i-medal'],['news','Объявления','pin'],['set','Мой профиль','i-user']];
+  const tabsAll = [['home','Главная','s-book'],['crs','Мои занятия','n-book'],['task','Мои задания','n-task'],['msg','Сообщения','n-chat'],['lib','Библиотека','n-lib'],['cal','Календарь','n-cal'],['prog','Мой прогресс','s-star'],['grp','Моя группа','i-group'],['ach','Мои достижения','i-medal'],['news','Объявления','pin'],['school','Наш центр','h-mad'],['set','Мой профиль','i-user']];
   const head = `<header class="r4-head">
       <button type="button" class="r4-ib rd-burger" data-act="rd-menu" aria-label="Меню"><span class="r4-bl" aria-hidden="true"></span></button>
       <a class="r4-brand" href="#" data-rd="home">${I('logo','r4-logo')}<span><b>MADARIJ</b><small>исламский садик</small></span></a>
@@ -15821,6 +15864,7 @@ function r4View(o){
       <div class="r4-art">${I('kid','r4-kid')}${I('lab','r4-lab')}</div>
       ${stats}</div>
     ${nav}
+    ${cnPlaque(R4SRC('img/rd3/h-mad.webp'))}
     <div class="r4-grid">${prog}${schedC}${taskC}${route}${grp}${ann}${jour}${achC}</div>`;
   let body;
   /* 08.12 (Меля): на компьютере — главная как была (макет для ноутбука), на телефоне — новый длинный экран */
@@ -15850,7 +15894,7 @@ function viewHubRauda(me, c){
   const sched = (DB.schedule||[]).filter(e=>e.classId===c.id).sort((a,b)=>a.day-b.day||a.time.localeCompare(b.time));
   const stars = starsOf(me.id);
   const nCrs = crs.length + (skb?1:0);
-  const nav = [['top','Главная','n-home'],[nCrs?'crs':'subj','Курсы','n-crs'],['subj','Задания','n-task'],['week','Календарь','n-cal'],['lib','Библиотека','n-lib'],['news','Сообщения','n-msg'],['ach','Достижения','n-ach'],['set','Настройки','n-set']];
+  const nav = [['top','Главная','n-home'],[nCrs?'crs':'subj','Курсы','n-crs'],['subj','Задания','n-task'],['week','Календарь','n-cal'],['lib','Библиотека','n-lib'],['news','Сообщения','n-msg'],['ach','Достижения','n-ach'],['school','Наш центр','crs']];
   const sIc = x => (c && c.n===3 ? (/таджвид/i.test(x.name)?'tajweed':/араб/i.test(x.name)?'arabic':/пророк/i.test(x.name)?'prophets':'osn') : null) || RD_IC[x.name] || (x.id==='obzh'?'obzh':x.id==='adab'?'adab':x.id==='tajweed'?'tajweed':'osn');
   const DS = ['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'];
   const subjCards = subs.map((x,i)=>`<article class="rd-card rd-subj" style="--i:${i}">
@@ -15887,6 +15931,7 @@ function viewHubRauda(me, c){
   const news1 = newsFor(me)[0];
   const dash = `<div class="rd-dash">
      <div class="rd-stats">${[['s-les',total+' '+plural(total,'урок','урока','уроков')],['s-crs',(subs.length+nCrs)+' '+plural(subs.length+nCrs,'курс','курса','курсов')],['s-star',stars+' '+plural(stars,'звезда','звезды','звёзд')],['s-time',hrs+' обучения']].map(([ic,t])=>`<div class="rd-card rd-stat">${im(ic)}<b>${t}</b></div>`).join('')}${im('wave-top','rd-stat-wave')}</div>
+     ${cnPlaque('img/rd/'+th+'/crs.webp')}
      <div class="rd-row2">
        <div class="rd-card rd-prog"><div class="rd-ch"><h3>Мой прогресс</h3><span class="rd-pill">Эта неделя ⌄</span></div>
          <div class="rd-prog-in"><div class="rd-donut" style="--p:${pct}"><span>${pct}%</span></div><i class="rd-sep"></i>
@@ -15904,7 +15949,7 @@ function viewHubRauda(me, c){
      </div></div>`;
   const sec = (id, kick, title, sub, body) => `<section class="rd-sec" id="ch-${id}"><small class="rd-kick">${kick}</small><div class="rd-h"><h2>${title}</h2>${sub?`<span>${sub}</span>`:''}</div>${body}</section>`;
   const tab = S.rdTab || 'home';
-  const tabNav = [['home','Главная','n-home'],['crs','Курсы','n-crs'],['task','Задания','n-task'],['cal','Календарь','n-cal'],['lib','Библиотека','n-lib'],['msg','Сообщения','n-msg'],['ach','Достижения','n-ach'],['set','Настройки','n-set']];
+  const tabNav = [['home','Главная','n-home'],['crs','Курсы','n-crs'],['task','Задания','n-task'],['cal','Календарь','n-cal'],['lib','Библиотека','n-lib'],['msg','Сообщения','n-msg'],['ach','Достижения','n-ach'],['school','Наш центр','crs']];
   const hero02 = `<section class="rd-hero rd-hero02">
        <div class="rd-hero-in">
          <div class="rd-hello">Ас-саляму алейкум,</div>
@@ -15925,8 +15970,8 @@ function viewHubRauda(me, c){
     lib: sec('lib','Материалы','Библиотека','Всё для повторения дома — в одном месте.',`<div class="rd-grid4">${lib}</div>`),
     msg: sec('news','Новости','Объявления','',`<div class="rd-feed">${own?`<div class="rd-own">${own}</div>`:''}${news}${!news&&!own?'<p class="rd-empty">Пока новых объявлений нет.</p>':''}</div>`),
     ach: sec('ach','Успехи','Мои достижения','',achBig),
-    school: sec('school','MADARIJ','Наш центр','Нажми на отдел, чтобы прочитать о нём на сайте центра.',`<div class="rd-grid3">${deps}</div>`),
-    set: sec('school','MADARIJ','Наш центр','',`<div class="rd-grid3">${deps}</div>`) + `<section class="rd-sec rd-set">${S.viewAs?'':`<button class="rd-btn line" data-act="to-site">${ICON.globe} Сайт центра</button><button class="rd-btn line" data-act="logout">${ICON.logout} Выйти</button>`}</section>`
+    school: sec('school','MADARIJ','Наш центр','Нажми на отдел, чтобы прочитать о нём на сайте центра.',`<div class="rd-grid3">${deps}</div>`) + cnFeed(),
+    set: sec('me','Профиль','Мой профиль','',`<div class="rd-grid3"><div class="rd-card rd-dep">${im('logo','rd-dep-ic')}<div><b>${esc(me.name||'')}</b><small>${esc(className(c))}</small></div></div></div>`) + `<section class="rd-sec rd-set">${S.viewAs?'':`<button class="rd-btn line" data-act="logout">${ICON.logout} Выйти</button>`}</section>`
   };
   /* ===== 02.12: садик 2 класс — свой кабинет по макетам Джамили (Desktop + Mobile) ===== */
   if(c.n===3) return r4View({me,c,th,first,subs,done,total,stars,crs,skb,sched,nextS,tab,pages,own,upNext,tasks,hrs,pct,nCrs,news1});
@@ -15939,7 +15984,7 @@ function viewHubRauda(me, c){
     const go = nextS?`data-act="hub-subj" data-id="${nextS.id}"`:'data-act="hub-go"';
     const DOT = th==='b' ? ['#B6C4BD','#E9A3A9','#F4D27A','#B6C4BD'] : ['#AFBDB6','#E39AAE','#F4D27A','#C9CCC7'];
     const nav2 = [['task','Мои задания','i-tasks'],['crs','Мои занятия','i-play'],['prog','Мой прогресс','i-bars'],['msg','Сообщения','i-chat']];
-    const tabs2 = [['home','Главная','i-book'],['task','Мои задания','i-tasks'],['crs','Мои занятия','i-play'],['prog','Мой прогресс','i-bars'],['cal','Расписание','i-clock'],['grp','Моя группа','i-group'],['ach','Мои достижения','i-medal'],['lib','Библиотека','i-books'],['msg','Сообщения','i-chat'],['set','Мой профиль','i-user']];
+    const tabs2 = [['home','Главная','i-book'],['task','Мои задания','i-tasks'],['crs','Мои занятия','i-play'],['prog','Мой прогресс','i-bars'],['cal','Расписание','i-clock'],['grp','Моя группа','i-group'],['ach','Мои достижения','i-medal'],['lib','Библиотека','i-books'],['msg','Сообщения','i-chat'],['school','Наш центр','d-mad'],['set','Мой профиль','i-user']];
     const stats2 = [['i-book',total,plural(total,'урок','урока','уроков')],['i-cap',subs.length+nCrs,plural(subs.length+nCrs,'курс','курса','курсов')],['i-medal',stars,plural(stars,'звезда','звезды','звёзд')],['i-clock',totMin>=60?Math.round(totMin/60)+' ч':totMin+' мин','обучения']];
     const hello = `<div class="r2-hello"><span>Ас-саляму алейкум,</span><h1 class="r2-name">${esc(first)}!</h1></div>`;
     const hero = `<section class="r2-hero">${i2('hero-bg','r2-hero-bg')}${hello}${i2('hero','r2-kid')}
@@ -16035,7 +16080,7 @@ function viewHubRauda(me, c){
    <div class="rd-drawer${S.rdMenu?' open':''}" data-act="rd-menu"><nav aria-label="Разделы">${tabNav.map(([id,t,ic])=>`<a href="#" data-rd="${id}"${id===tab?' class="on"':''}>${im(ic)}<span>${t}</span></a>`).join('')}</nav></div></div>`;
 }
 document.addEventListener('click', e=>{ const m=e.target.closest && e.target.closest('[data-act="rd-menu"]'); if(m && (m.classList.contains('rd-burger') || m.classList.contains('r2-burger') || e.target===m)){ S.rdMenu=!S.rdMenu; render(); return; }
-  const a=e.target.closest && e.target.closest('[data-rd]'); if(!a) return; e.preventDefault(); S.rdMenu=false; S.rdTab=a.dataset.rd; render(); window.scrollTo(0,0); });
+  const a=e.target.closest && e.target.closest('[data-rd]'); if(!a) return; e.preventDefault(); S.rdMenu=false; S.rdTab=a.dataset.rd; if(S.rdTab==='school') cnSee(); render(); window.scrollTo(0,0); });
 /* лобби: пункт меню подсвечивается по прокрутке */
 function rdFitNames(){ $$('.rd-name-svg').forEach(svg=>{ try{ const b=svg.querySelector('text').getBBox(); if(b.width) svg.setAttribute('viewBox',`${b.x-16} ${b.y-12} ${b.width+32} ${b.height+34}`); }catch(_){} }); }
 function mountHub(){ rdFitNames(); try{ document.fonts && document.fonts.ready.then(rdFitNames); }catch(_){} const L=$$('.cab-nav a'); if(!L.length || !('IntersectionObserver' in window)) return;
@@ -16152,7 +16197,7 @@ document.addEventListener('submit', e=>{
    ========================================================================= */
 const ADMIN_TABS_ALL = [
   ['overview','Обзор','home'],['students','Ученики','kids'],['teachers','Учителя','teacher'],
-  ['classes','Классы','arch'],['schedule','Расписание','layers'],['journal','Журнал','edit'],['quarters','Доступ','lock'],['news','Объявления','mail'],['courses','Курсы','trophy'],['admins','Админы','shield']
+  ['classes','Классы','arch'],['schedule','Расписание','layers'],['journal','Журнал','edit'],['quarters','Доступ','lock'],['news','Объявления','mail'],['site','Новости и статьи','globe'],['courses','Курсы','trophy'],['admins','Админы','shield']
 ];
 function viewAdmin(){
   const me = actor();
@@ -16161,7 +16206,7 @@ function viewAdmin(){
   const counts = {students:students().length, teachers:teachers().length, classes:DB.classes.length, admins:admins().length};
   const nav = ADMIN_TABS.map(([id,n,ic])=>`<button data-act="atab" data-tab="${id}" ${S.adminTab===id?'aria-current="page"':''}>${ICON[ic]} ${n}${counts[id]!=null?`<span class="cnt tnum">${counts[id]}</span>`:''}</button>`).join('');
   const mnav = ADMIN_TABS.map(([id,n])=>`<button data-act="atab" data-tab="${id}" ${S.adminTab===id?'aria-current="page"':''}>${n}</button>`).join('');
-  const body = ({schedule:adSchedule,journal:adJournal,overview:adOverviewJM,students:adStudents,teachers:adTeachers,classes:adClasses,quarters:adQuarters,recs:adRecs,news:adNews,courses:adCourses,admins:adAdmins})[S.adminTab]();
+  const body = ({schedule:adSchedule,journal:adJournal,overview:adOverviewJM,students:adStudents,teachers:adTeachers,classes:adClasses,quarters:adQuarters,recs:adRecs,news:adNews,site:adSite,courses:adCourses,admins:adAdmins})[S.adminTab]();
   const decor = ['students','classes','schedule','overview'].includes(S.adminTab) ? 'book' : 'none';
   const foot = `<button class="btn btn-sun btn-sm" data-act="viewas-open">${ICON.eye} Посмотреть как…</button>
         <div class="me">${avatar(me)}<div><b>${esc(me.name)}</b><span>${me.role==='owner'?'Главный админ':'Админ'}</span></div></div>
@@ -16803,7 +16848,8 @@ async function liveEnter(){
   const id = await loadAll();
   S.me = id; S.viewAs = null; S.adminTab = 'overview'; S.tq = 0; S.busy = false;
   const u = user(id); if(u.role==='student') u.last = new Date().toISOString();
-  go('home'); notesStart();
+  if(postHash()){ S.sitePage='post'; S.postId=postHash(); S.postFrom='cab'; go('site'); } else go('home');
+  notesStart(); POSTS_ST=''; postsLoad();
 }
 const NO_ACCESS = 'Доступ закрыт. Этой почты нет в журнале центра. Обратитесь к администратору MADARIJ.';
 async function liveSendCode(email, again){
@@ -16848,7 +16894,7 @@ const SITE_LOGO = 'img/brand/mark-cream.svg';   /* путь к логотипу 
 const SITE_ADM = { s:'https://t.me/ummrayana83', z:'https://t.me/Zarema87_S' };
 const SITE = {
   deps: {
-    sadik: { key:'sadik', name:'Рауда', full:'Рауда MADARIJ', ar:'روضة', age:'4–7 лет', tint:'#F2E6CF', admin:SITE_ADM.s, adminLabel:'Умм Раяна @ummrayana83', channel:'', channelLabel:'',
+    sadik: { key:'sadik', name:'Рауда', full:'Рауда MADARIJ', ar:'روضة', age:'4–7 лет', tint:'#F2E6CF', admin:SITE_ADM.s, adminLabel:'Умм Раяна @ummrayana83', channel:'https://t.me/sad_madarij', channelLabel:'@sad_madarij',
       h1:'Первые шаги ребёнка в&nbsp;исламских знаниях', hook:'Помогаем маленьким мусульманам познавать свою религию с любовью с самых ранних лет.',
       ageNote:'4–7 лет · мальчики и девочки раздельно',
       points:['Основы религии, таджвид и адаб — основа обучения','Сложное объясняем простым и понятным детям языком','Задания помогают закреплять изученное дома'],
@@ -16857,7 +16903,7 @@ const SITE = {
       subjects:[['Основы религии','В доступной для малышей форме дети знакомятся с основами исламского вероубеждения, узнают о поклонении Аллаху и важнейших понятиях своей религии. Помогаем ребёнку с раннего возраста осознавать, что только Аллах достоин поклонения.'],['Таджвид','Дети знакомятся с арабским алфавитом, учатся различать буквы, узнавать их написание и постепенно осваивать огласовки. Обучение строится последовательно, от знакомства с буквами к следующим этапам чтения. На втором уровне изучают основные правила таджвида.'],['Тасхих','Исправление и совершенствование чтения Корана в соответствии с возможностями и уровнем ребёнка. Преподавательница помогает замечать ошибки и постепенно улучшать произношение.'],['Адаб','Дети знакомятся с правилами поведения мусульманина, учатся проявлять уважение, благодарность и хорошие качества. Объясняем не только, как следует поступать, но и почему мусульманину важно соблюдать исламский адаб.'],['Арабский язык','Дети начинают знакомиться с арабским языком, его буквами и первыми элементами обучения в соответствии с программой своей группы.'],['Войско Аллаха','Знакомство с творениями Аллаха, через которые проявляются Его могущество и мудрость. Дети учатся размышлять над знамениями Аллаха и укрепляют таухид.'],['ОБЖ','Правила безопасного поведения дома, на улице и в повседневной жизни. Дети учатся беречь себя и правильно действовать в опасных ситуациях.'],['Хадисы','Хадисы Посланника Аллаха ﷺ и их смысл. Дети учатся применять его наставления в жизни и воспитывают в себе благой нрав.']],
       fmt:[['Возраст','4–7 лет'],['Формат','онлайн-занятия в группах по 8–9 детей'],['Урок','около 30 минут'],['Расписание','2 раза в неделю по 2 урока, утром или вечером'],['Группы','«Садик 1», «Садик 2», «Садик 3»; девочки и мальчики раздельно'],['Обучение','5 месяцев'],['Домашние задания','есть; родителям рекомендуется помогать повторять материал']],
       faq:[['Можно ли записать ребёнка, который совсем не знает арабских букв?','Да, в группе для начинающих дети знакомятся с буквами с самого начала.'],['Что делать, если ребёнку трудно заниматься самостоятельно?','В возрасте 4–7 лет помощь родителей особенно важна. Желательно присутствовать рядом, помогать ребёнку сосредоточиться и повторять пройденный материал после урока.'],['Сколько длится занятие?','Около 30 минут. Это позволяет изучать материал небольшими частями с учётом возраста детей.'],['Обязательно ли выполнять домашние задания?','Да, регулярное повторение помогает ребёнку закреплять материал и не отставать от группы. Даже небольшая ежедневная практика приносит пользу.'],['Можно ли присоединиться к группе в середине обучения?','Это зависит от уровня ребёнка и того, насколько далеко продвинулась группа. Администрация поможет оценить и подобрать подходящий вариант.']] },
-    madrasa: { key:'madrasa', name:'Мадраса', full:'Мадраса MADARIJ', ar:'مدرسة', age:'Девочки 8–14 лет', tint:'#F4E2C6', admin:SITE_ADM.s, adminLabel:'Умм Раяна @ummrayana83', channel:'', channelLabel:'',
+    madrasa: { key:'madrasa', name:'Мадраса', full:'Мадраса MADARIJ', ar:'مدرسة', age:'Девочки 8–14 лет', tint:'#F4E2C6', admin:SITE_ADM.s, adminLabel:'Умм Раяна @ummrayana83', channel:'https://t.me/madrosa_madarij', channelLabel:'@madrosa_madarij',
       h1:'Знания, воспитание и&nbsp;становление мусульманки', hook:'Помогаем девочкам получать знания об Исламе и применять их в жизни.', ageNote:'Девочки 8–14 лет',
       points:['Основа — Коран и Сунна','Системно: от основ к глубокому изучению','Не только знания, но и адаб мусульманки'],
       about:['Мадраса MADARIJ — онлайн-обучение для девочек 8–14 лет, направленное на получение исламских знаний и воспитание в соответствии с Кораном и Сунной. Мы помогаем ученицам изучать основы религии, адаб, правила чтения Корана, знакомиться с арабским языком и приобретать знания, которые будут полезны им в повседневной жизни.','Наш подход сочетает изучение исламских дисциплин с воспитанием адаба и формированием осознанного отношения к религии. Мы учитываем уровень подготовки учениц и выстраиваем обучение последовательно, чтобы знания не оставались только теорией, а помогали девочкам расти в вере и благом нраве.'],
@@ -16865,7 +16911,7 @@ const SITE = {
       subjects:[['Таджвид','Ученицы учат буквы, работают над правильным произношением, изучают правила чтения Корана и применяют их на практике.'],['Тасхих','Ученицы исправляют ошибки в чтении Корана и совершенствуют произношение. Преподавательница помогает выявлять ошибки и работать над их исправлением.'],['Арабский язык','Ученицы изучают арабский язык, постепенно развивают навыки чтения и письма.'],['Основы религии','Изучение основ исламского вероубеждения. Ученицы знакомятся с важными вопросами веры, учатся понимать основы своей религии и осознанно относиться к получаемым знаниям.'],['Адаб','Нравственные качества и правила поведения мусульманки: адаб по отношению к Аллаху, Посланнику Аллаха ﷺ, родителям, окружающим людям и в других важных сторонах жизни.'],['Фикх','Основы исламских предписаний и правил поклонения. Ученицы узнают, как правильно совершать поклонение Аллаху и соблюдать нормы Ислама в повседневной жизни.'],['Истории Матерей Правоверных','Жизнь жён Посланника Аллаха ﷺ, их нравственные качества и примеры из их жизни. Девочки учатся брать с них пример в вере, скромности, терпении и благом нраве.']],
       schedule:[['1-й год',[['Среда',[['18:00','Адаб'],['18:45','Таджвид']]],['Суббота',[['18:00','Основы религии'],['18:45','Таджвид']]]]],['2-й год',[['Вторник',[['18:00','Арабский язык'],['18:45','Основы религии']]],['Воскресенье',[['18:00','Фикх'],['18:45','Тасхих']]]]],['3-й год',[['Воскресенье',[['18:00','Арабский язык'],['18:45','Истории Матерей Правоверных']]],['Четверг',[['18:00','Арабский язык'],['18:45','Основы религии']]]]]],
       fmt:[['Занятия','2 раза в неделю, онлайн вживую'],['Группы','небольшие, до 8 учениц'],['Рабочие тетради','по каждому предмету, для закрепления'],['Записи','видеозаписи занятий сохраняются: повторить или посмотреть пропущенное'],['Обучение','5 месяцев']] },
-    markaz: { key:'markaz', name:'Марказ', full:'Марказ MADARIJ', ar:'مركز', age:'Для сестёр', tint:'#F6DFC9', admin:SITE_ADM.z, adminLabel:'@Zarema87_S', channel:'', channelLabel:'',
+    markaz: { key:'markaz', name:'Марказ', full:'Марказ MADARIJ', ar:'مركز', age:'Для сестёр', tint:'#F6DFC9', admin:SITE_ADM.z, adminLabel:'@Zarema87_S', channel:'https://t.me/Madarij_centr', channelLabel:'@Madarij_centr',
       h1:'Курсы для&nbsp;сестёр', hook:'Акыда, фикх, тафсир, сира, таджвид, арабский язык и тасхих — понятно и по шагам.', ageNote:'Для женщин · онлайн',
       feature:['Фикх поклонения','Актуальный курс','Последовательное изучение вопросов поклонения на основе книги, предоставленной шейхом Халидом аль-Мушайкихом, под его руководством.',[['8 месяцев','длительность'],['32 урока','по воскресеньям'],['Zoom','с записями уроков']]],
       courses:[
@@ -16976,7 +17022,7 @@ const HOME_LEARN = [
 /* ===== Главная MADARIJ (макет от 19.12.2026): ящик с папками, карусель устаз ===== */
 const MH = 'img/home/';
 const MH_MARK = '<svg viewBox="714 732 733 419" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M989 907H944V1007H714V1144H989V1099H754V1051H989ZM860 824V967H902V869H1033V1054H1077V777H1202V981H1352V937H1245V732H1033V824ZM1119 814V1052H1161V814ZM1281 785V912H1401V1007H1203V1051H1447V867H1412V785ZM1324 825H1366V867H1324ZM1052 1074 1014 1112 1052 1150 1090 1112Z"/></svg>';
-const MH_SOC = { tg:'', yt:'', ig:'' };   /* ссылки центра: появятся, когда откроют новые страницы */
+const MH_SOC = { tg:'https://t.me/Madarij_centr', yt:'', ig:'' };   /* YouTube и Instagram появятся, когда откроют страницы */
 const MH_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function siteHeader(page){
   const cur = k => page===k || (k==='dirs' && ['sadik','madrasa','markaz'].includes(page));
@@ -17106,7 +17152,7 @@ function mhClose(){ const d=document.getElementById('mh-dlg'); if(!d) return; d.
 function mhFolder(k){ const [p,n,a]=MH_INFO[k], h=HOME_DIRS.find(x=>x.k===p);
   mhDlg(`<div class="mh-box"><button type="button" class="mh-x" data-mhx aria-label="Закрыть">${MH_X}</button><div class="mh-pic"><img src="${MH}${k}.webp" alt="" style="transform:translateY(${MH_PK[k]}%)"><div class="mh-pk">${MH_MARK}</div></div><div class="mh-in"><span class="mh-eb">Направление MADARIJ</span><h2>${n}</h2><div class="ag">${a}</div><p class="ds">${h.p[1]}${k==="madrasa"?" "+h.p[2]:""}</p><div class="mh-tg">${mhSub(k).map(t=>`<span>${t}</span>`).join('')}</div><button type="button" class="mh-b ol" data-sp="${p}">Узнать о занятиях ${SI.arrow}</button></div></div>`, n); }
 function mhContact(){ const a=(u,t,s)=>`<a href="${u}" target="_blank" rel="noopener"><span><b>${t}</b>${s}</span>${SI.arrow}</a>`;
-  mhDlg(`<div class="mh-box sm"><button type="button" class="mh-x" data-mhx aria-label="Закрыть">${MH_X}</button><div class="mh-in"><span class="mh-eb">Контакты</span><h2>Связаться с нами</h2><div class="ag">Напишите администратору своего направления в Telegram</div><div class="mh-cn">${a(SITE_ADM.s,'Рауда и Мадраса','Для детей 4–7 лет и девочек от 8 лет')}${a(SITE_ADM.z,'Марказ','Для женщин')}</div></div></div>`,'Связаться с нами'); }
+  mhDlg(`<div class="mh-box sm"><button type="button" class="mh-x" data-mhx aria-label="Закрыть">${MH_X}</button><div class="mh-in"><span class="mh-eb">Контакты</span><h2>Связаться с нами</h2><div class="ag">Напишите администратору своего направления в Telegram</div><div class="mh-cn">${a(SITE_ADM.s,'Рауда и Мадраса','Для детей 4–7 лет и девочек от 8 лет')}${a(SITE_ADM.z,'Марказ','Для женщин')}</div><div class="ag" style="margin-top:24px">Наши каналы в Telegram</div><div class="mh-cn" style="margin-top:12px">${a(SITE.deps.markaz.channel,'Центр MADARIJ','Новости всего центра')}${a(SITE.deps.sadik.channel,'Рауда','Детский сад')}${a(SITE.deps.madrasa.channel,'Мадраса','Для родителей и учениц')}</div></div></div>`,'Связаться с нами'); }
 function mhMount(root){
   mhP=0; mhClose(); document.documentElement.style.overflow=''; document.documentElement.dataset.cab='site'; themeColor();
   const h=root.querySelector('#mh-hero'); if(!h) return;
@@ -17154,76 +17200,204 @@ function siteStub(k){
    Все карточки ниже — заготовки-примеры: настоящие материалы добавит команда. */
 const SITE_DIVS = [['all','Все'],['school','Весь центр'],['sadik','Рауда'],['madrasa','Мадраса'],['markaz','Марказ']];
 const SITE_DIV_NAME = {school:'Весь центр',sadik:'Рауда',madrasa:'Мадраса',markaz:'Марказ'};
-const SITE_NEWS = LIVE ? [] : [
-  {div:'markaz', cat:'Новая программа', t:'Заголовок новости о новой программе', d:'Дата', x:'Коротко: что за программа, для кого, когда старт.'},
-  {div:'madrasa', cat:'Изменения', t:'Заголовок новости об изменениях', d:'Дата', x:'Коротко: что изменилось и кого это касается.'},
-  {div:'school', cat:'Методическая работа', t:'Заголовок новости о методической работе', d:'Дата', x:'Коротко: над чем работали преподаватели.'},
-  {div:'sadik', cat:'Набор', t:'Заголовок объявления об открытии группы', d:'Дата', x:'Коротко: какая группа, возраст, начало занятий.'},
-  {div:'school', cat:'Развитие преподавателей', t:'Заголовок новости о повышении квалификации', d:'Дата', x:'Коротко: чему учились преподаватели.'},
-  {div:'madrasa', cat:'Результаты', t:'Заголовок новости о результатах проекта', d:'Дата', x:'Коротко: что получилось у учениц.'}
-];
 const SITE_JRUB = ['Все','Методика преподавания','Обучение детей','Арабский язык','Воспитание','Исламское образование'];
-const SITE_JOURNAL = LIVE ? [] : [
-  {rub:'Методика преподавания', t:'Название статьи', a:'Автор', d:'Дата', x:'Коротко: о чём статья и кому полезна.', src:['Источник 1','Источник 2']},
-  {rub:'Обучение детей', t:'Название статьи', a:'Автор', d:'Дата', x:'Коротко: о чём статья и кому полезна.', src:['Источник 1']},
-  {rub:'Арабский язык', t:'Название статьи', a:'Автор', d:'Дата', x:'Коротко: о чём статья и кому полезна.', src:['Источник 1']},
-  {rub:'Воспитание', t:'Название статьи', a:'Автор', d:'Дата', x:'Коротко: о чём статья и кому полезна.', src:['Источник 1','Источник 2']},
-  {rub:'Исламское образование', t:'Название статьи', a:'Автор', d:'Дата', x:'Коротко: о чём статья и кому полезна.', src:['Источник 1']}
-];
 const SITE_LCAT = ['Все','Книги','Пособия','Видеоматериалы','Материалы курсов'];
-const SITE_LIB = LIVE ? [] : [
-  {open:true, cat:'Книги', t:'Название электронной книги', a:'Автор', div:'school', x:'Для кого и о чём'},
-  {open:true, cat:'Пособия', t:'Название учебного пособия', a:'Автор', div:'sadik', x:'Для кого и о чём'},
-  {open:true, cat:'Видеоматериалы', t:'Название видеоматериала', a:'Автор', div:'madrasa', x:'Для кого и о чём'},
-  {open:true, cat:'Книги', t:'Название книги', a:'Автор', div:'markaz', x:'Для кого и о чём'},
-  {open:false, cat:'Материалы курсов', t:'Материалы курса (пример)', a:'Преподаватель курса', div:'markaz', x:'Только для учениц этого курса'},
-  {open:false, cat:'Пособия', t:'Рабочая тетрадь (пример)', a:'Преподаватель', div:'madrasa', x:'Только для учениц группы'},
-  {open:false, cat:'Материалы курсов', t:'Презентации уроков (пример)', a:'Преподаватель', div:'sadik', x:'Для учеников и родителей группы'}
-];
-const sxDraft = LIVE ? '' : '<p class="sx-kz" data-rv>Заготовка: карточки-примеры, настоящие материалы добавит команда.</p>';
 const sxFilt = (key, list, cur) => `<div class="sx-filters" role="group">${list.map(([k,t])=>`<button type="button" data-sset="${key}=${k}" aria-pressed="${cur===k}">${t}</button>`).join('')}</div>`;
 const sxPageHead = (ic, eb, h, lead) => `<section class="sx-dhero" style="background:#F8E0CB"><div class="sx-wrap"><div class="sx-stagger" style="display:flex;flex-direction:column;gap:18px">
   <button type="button" class="sx-back" data-sp="home">${SI.back} На главную</button><span class="sx-ic sx-ic-lg">${HI[ic]}</span>
   <span class="sx-eyebrow">${eb}</span><h1 class="sx-disp">${h}</h1>${lead.map(p=>`<p class="sx-lead">${p}</p>`).join('')}</div></div></section>`;
-function siteNewsCards(f){ return SITE_NEWS.filter(n=>f==='all'||n.div===f).map((n,i)=>`<article class="sx-card sx-libc sx-draft" data-rv><div class="sx-tags"><span class="sx-ctag">${n.cat}</span><span class="sx-tag2">${SITE_DIV_NAME[n.div]}</span></div><h3>${n.t}</h3><small class="sx-meta">${n.d}</small><p>${n.x}</p></article>`).join('') || (SITE_NEWS.length ? '<p class="sx-kz">В этом подразделении новостей пока нет.</p>' : '<p class="sx-kz">Скоро здесь появятся новости центра.</p>'); }
-function siteNews(){
-  const f = S.siteNf || 'all';
+/*POSTS-JS-START*/
+/* ===== 19.12: новости, статьи и материалы центра. Пишут админы («Новости и статьи» в панели), выходят на сайте и в кабинетах в разделе «Наш центр» ===== */
+const PK = { news:{ n:'Новость', many:'Новости', page:'news', cats:['Набор','Новая программа','Изменения','События','Результаты','Наши преподаватели'] },
+  article:{ n:'Статья', many:'Статьи', page:'journal', cats:['Методика преподавания','Обучение детей','Арабский язык','Воспитание','Исламское образование'] },
+  material:{ n:'Материал', many:'Материалы', page:'library', cats:['Книги','Пособия','Видеоматериалы','Материалы курсов'] } };
+let POSTS = LIVE ? [] : [
+  { id:'demo-news-1', kind:'news', div:'school', cat:'События', title:'У нашего центра новая платформа', lead:'Занятия, задания, новости и библиотека теперь в одном месте.', body:'<p>Это пример новости. Так она выглядит, когда её написал админ.</p><h3>Что здесь можно</h3><ul><li>читать новости и статьи</li><li>открывать материалы библиотеки</li><li>заходить в личный кабинет</li></ul>', author:'', sources:'', cover:'img/home/closed.webp', file:'', file_name:'', link:'', status:'published', published_at:'2026-12-18T09:00:00Z' },
+  { id:'demo-article-1', kind:'article', div:'sadik', cat:'Воспитание', title:'Пример статьи для родителей', lead:'Здесь будет одно-два предложения о том, чем статья полезна.', body:'<p>Это пример статьи. Текст можно разделить подзаголовками, добавить список и цитату.</p><h3>Подзаголовок</h3><p>Обычный абзац. <strong>Важное можно выделить.</strong></p><blockquote>Так выглядит цитата.</blockquote>', author:'Имя автора', sources:'Первый источник\nВторой источник', cover:'', file:'', file_name:'', link:'', status:'published', published_at:'2026-12-16T09:00:00Z' },
+  { id:'demo-material-1', kind:'material', div:'madrasa', cat:'Пособия', title:'Пример пособия', lead:'Файл, который можно открыть или скачать.', body:'', author:'', sources:'', cover:'', file:'', file_name:'', link:'', status:'draft', published_at:null } ];
+let POSTS_ST = LIVE ? '' : 'ok';   /* '' — не загружали, load, ok, none — таблицы ещё нет, err */
+const P_COLS = 'id,kind,div,cat,title,lead,author,sources,cover,file,file_name,link,status,published_at,created_at';
+const postFile = p => !p ? '' : /^(https?:|blob:|data:|img\/)/.test(p) ? p : `${SB.url}/storage/v1/object/public/site/${p}`;
+const postUrl = id => location.href.split('#')[0].split('?')[0] + '#p=' + id;
+const postDate = p => { const d=new Date(p.published_at||p.created_at||Date.now()); return isNaN(d)?'':`${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const postsPub = k => POSTS.filter(p=>p.status==='published' && (!k || p.kind===k)).sort((a,b)=>String(b.published_at||'').localeCompare(String(a.published_at||'')));
+function postsPaint(){ if(S.route==='site' || S.route==='hub'){ if(document.getElementById('mh-dlg') || (S.route==='site' && (S.sitePage||'home')==='home') || S.siteSearch || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return; const y=scrollY; render(); window.scrollTo(0,y); } else if(S.adminTab==='site' && realMe() && isAdmin(realMe()) && S.route==='home' && !S.post) render(); }
+async function postsLoad(){
+  if(!LIVE || POSTS_ST==='load') return; POSTS_ST='load';
+  const q = `/rest/v1/site_posts?select=${P_COLS}&order=published_at.desc.nullslast&limit=400`;
+  try{ let r; const auth = SB.sess && S.me; if(auth){ await SB.ensure(); r = await SB.req(q); } else r = await SB.req(q,{anon:true});
+    const old = Object.fromEntries(POSTS.map(p=>[p.id,p.body])); POSTS = (r||[]).map(p=>Object.assign(p,{body:old[p.id]})); POSTS_ST='ok'; }
+  catch(e){ POSTS_ST = e.status===404 || /site_posts/.test(e.message||'') ? 'none' : 'err'; }
+  postsPaint();
+}
+async function postBody(p){ if(!p || p.body!==undefined || !LIVE) return; try{ const opt = SB.sess && S.me ? {} : {anon:true}; const r = await SB.req(`/rest/v1/site_posts?select=body&id=eq.${encodeURIComponent(p.id)}`, opt); p.body = (r&&r[0]&&r[0].body)||''; }catch(_){ p.bodyErr = 1; } }
+/* Текст чистим всегда: остаются только абзацы, подзаголовки, списки, цитаты, жирный, курсив и ссылки */
+function postClean(html, show){
+  const doc = new DOMParser().parseFromString('<body>'+String(html||'')+'</body>','text/html');
+  const AR = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFE][\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFE\s،؛؟]*/g;
+  const txt = s => { const t=esc(s.replace(/\u00a0/g,' ')); return show ? t.replace(AR, m=>`<span lang="ar" dir="rtl">${m}</span>`) : t; };
+  const isAr = n => { const s=n.textContent.replace(/[\s\d.,:;!?()«»"'-]/g,''); return s.length>3 && (s.match(/[\u0600-\u06FF]/g)||[]).length/s.length>.6; };
+  const inl = n => [...n.childNodes].map(c=>{ if(c.nodeType===3) return txt(c.nodeValue); if(c.nodeType!==1) return ''; const t=c.tagName, st=c.getAttribute('style')||'';
+    if(/^(SCRIPT|STYLE|TEMPLATE|IFRAME|OBJECT|SVG|MATH|HEAD|TITLE|META|LINK)$/i.test(t)) return ''; if(t==='BR') return '<br>';
+    let x=inl(c); if(!x) return ''; if(t==='A'){ const h=(c.getAttribute('href')||'').trim(); return /^(https:\/\/|mailto:)/i.test(h) ? `<a href="${esc(h)}" target="_blank" rel="noopener noreferrer">${x}</a>` : x; }
+    if(/^(B|STRONG)$/.test(t) || /font-weight:\s*(bold|[6-9]00)/.test(st)) x=`<strong>${x}</strong>`; if(/^(I|EM)$/.test(t) || /font-style:\s*italic/.test(st)) x=`<em>${x}</em>`; return x; }).join('');
+  const out=[]; let buf='';
+  const flush = () => { const b=buf.replace(/^(<br>|\s)+|(<br>|\s)+$/g,''); if(b) out.push(`<p>${b}</p>`); buf=''; };
+  const BL = /^(P|DIV|H[1-6]|UL|OL|BLOCKQUOTE|SECTION|ARTICLE|TABLE|TBODY|TR|TD|TH|PRE|FIGURE|MAIN|HEADER|FOOTER)$/;
+  const walk = n => [...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){ if(c.nodeValue.trim() || buf) buf+=txt(c.nodeValue.replace(/\s+/g,' ')); return; } if(c.nodeType!==1) return; const t=c.tagName;
+    if(!BL.test(t)){ if([...c.querySelectorAll('*')].some(x=>BL.test(x.tagName))){ flush(); walk(c); flush(); } else { const w=doc.createElement('div'); w.appendChild(c.cloneNode(true)); buf+=inl(w); } return; }
+    flush(); const a = show && isAr(c) ? ' class="sp-ar" lang="ar" dir="rtl"' : '';
+    if(/^H[1-6]$/.test(t)){ const x=inl(c).replace(/<\/?strong>/g,''); if(x.trim()) out.push(`<h3${a}>${x}</h3>`); }
+    else if(t==='UL'||t==='OL'){ const li=[...c.querySelectorAll('li')].map(l=>{ const x=inl(l); return x.trim()?`<li>${x}</li>`:''; }).join(''); if(li) out.push(`<${t.toLowerCase()}>${li}</${t.toLowerCase()}>`); }
+    else if(t==='BLOCKQUOTE'){ const x=[...c.children].some(y=>BL.test(y.tagName)) ? [...c.childNodes].map(y=>{ const w=doc.createElement('div'); w.appendChild(y.cloneNode(true)); return inl(w); }).filter(Boolean).join('<br>') : inl(c); if(x.trim()) out.push(`<blockquote${a}>${x}</blockquote>`); }
+    else if([...c.children].some(y=>BL.test(y.tagName))){ walk(c); flush(); }
+    else { const x=inl(c).replace(/^(<br>|\s)+|(<br>|\s)+$/g,''); if(x) out.push(`<p${a}>${x}</p>`); } });
+  walk(doc.body); flush(); return out.join('');
+}
+/* --- карточки и страницы на сайте --- */
+const postCard = p => `<button type="button" class="sx-card sx-libc sx-jcard sp-card" data-post="${p.id}" data-rv>${p.cover?`<span class="sp-cov"><img src="${esc(postFile(p.cover))}" alt="" loading="lazy"></span>`:''}<span class="sx-tags"><span class="sx-ctag">${esc(p.cat||PK[p.kind].n)}</span><span class="sx-tag2">${SITE_DIV_NAME[p.div]||''}</span></span><h3>${esc(p.title)}</h3><small class="sx-meta">${[p.author&&esc(p.author),postDate(p)].filter(Boolean).join(' · ')}</small>${p.lead?`<p>${esc(p.lead)}</p>`:''}<span class="sx-libget">${p.kind==='material'?'Открыть':'Читать'} ${SI.arrow}</span></button>`;
+const postEmpty = t => POSTS_ST==='err' ? '<p class="sx-kz">Не получилось загрузить. Проверьте интернет и обновите страницу.</p>' : POSTS_ST==='load' ? '<p class="sx-kz">Загружаем…</p>' : `<p class="sx-kz">${t}</p>`;
+function siteNewsCards(f){ const A=postsPub('news'), L=A.filter(n=>f==='all'||n.div===f); return L.map(postCard).join('') || postEmpty(A.length?'В этом отделе новостей пока нет.':'Скоро здесь появятся новости центра.'); }
+function siteNews(){ const f=S.siteNf||'all';
   return sxPageHead('news','Новости центра','Новости MADARIJ',['Новые учебные курсы, открытие групп, важные объявления и события центра.','Следите за нашими новостями, чтобы не пропустить новые программы и изменения в расписании.'])+`
-  <section class="sx-sec"><div class="sx-wrap">${sxFilt('siteNf',SITE_DIVS,f)}<div class="sx-lib" id="s-newsgrid">${siteNewsCards(f)}</div>${sxDraft}</div></section>`;
-}
-function siteJournal(){
-  const f = S.siteJf || 'Все', open = S.siteArt;
-  if(open!=null && SITE_JOURNAL[open]){ const a = SITE_JOURNAL[open];
-    return `<section class="sx-dhero" style="background:#F8E0CB"><div class="sx-wrap"><div class="sx-stagger sx-article-head">
-      <button type="button" class="sx-back" data-sset="siteArt=">${SI.back} Ко всем статьям</button>
-      <span class="sx-ctag">${a.rub}</span><h1 class="sx-disp">${a.t}</h1>
-      <div class="sx-byline">${HI.user}<span><b>${a.a}</b> · ${a.d}</span></div></div></div></section>
-    <section class="sx-sec"><div class="sx-wrap sx-article">
-      <p class="sx-lead sx-lead-dark">${a.x}</p>
-      <p class="sx-kz">Здесь будет текст статьи.</p>
-      <aside class="sx-card sx-sources"><h3>Источники</h3><ol>${a.src.map(s=>`<li>${s}</li>`).join('')}</ol></aside>
-    </div></section>`; }
-  const L = SITE_JOURNAL.map((a,i)=>[a,i]).filter(([a])=>f==='Все'||a.rub===f);
+  <section class="sx-sec"><div class="sx-wrap">${sxFilt('siteNf',SITE_DIVS,f)}<div class="sx-lib" id="s-newsgrid">${siteNewsCards(f)}</div></div></section>`; }
+function siteJournal(){ const f=S.siteJf||'Все', A=postsPub('article'), L=A.filter(a=>f==='Все'||a.cat===f);
   return sxPageHead('article','Журнал','Журнал MADARIJ',['Пишем о том, что нам самим интересно изучать и разбирать.','О воспитании детей, педагогике, образовании, арабском языке и его особенностях.','Делимся наблюдениями, рассматриваем разные вопросы, разбираем распространённые ошибки и знакомим читателей с интересными материалами.'])+`
-  <section class="sx-sec"><div class="sx-wrap">${sxFilt('siteJf',SITE_JRUB.map(r=>[r,r]),f)}
-  <div class="sx-lib">${L.map(([a,i])=>`<button type="button" class="sx-card sx-libc sx-draft sx-jcard" data-sset="siteArt=${i}" data-rv><span class="sx-ctag">${a.rub}</span><h3>${a.t}</h3><small class="sx-meta">${a.a} · ${a.d}</small><p>${a.x}</p><span class="sx-meta">Источники: ${a.src.length}</span></button>`).join('')||(SITE_JOURNAL.length?'<p class="sx-kz">В этой рубрике статей пока нет.</p>':'<p class="sx-kz">Скоро здесь появятся первые статьи.</p>')}</div>${sxDraft}</div></section>`;
-}
-function siteLibCards(){
-  const acc = S.siteLa || 'open', c = S.siteLc || 'Все', q = (S.siteLq||'').trim().toLowerCase();
-  const L = SITE_LIB.filter(b=>(acc==='open')===b.open && (c==='Все'||b.cat===c) && (!q || (b.t+' '+b.a+' '+b.cat).toLowerCase().includes(q)));
-  return L.map(b=>`<article class="sx-card sx-libc sx-draft"><div class="sx-tags"><span class="sx-ctag">${b.cat}</span><span class="sx-tag2">${SITE_DIV_NAME[b.div]}</span></div><h3>${b.t}</h3><small class="sx-meta">${b.a}</small><p>${b.x}</p>${b.open?`<span class="sx-libget">${SI.arrow} Открыть</span>`:`<span class="sx-libget sx-lock">${ICON.lock||''} После входа в личный кабинет</span>`}</article>`).join('') || (SITE_LIB.length ? '<p class="sx-kz">Ничего не нашлось. Попробуйте другое слово или категорию.</p>' : '<p class="sx-kz">Библиотека пополняется: скоро здесь появятся материалы.</p>');
-}
-function siteLibrary(){
-  const acc = S.siteLa || 'open', c = S.siteLc || 'Все';
+  <section class="sx-sec"><div class="sx-wrap">${sxFilt('siteJf',SITE_JRUB.map(r=>[r,r]),f)}<div class="sx-lib">${L.map(postCard).join('') || postEmpty(A.length?'В этой рубрике статей пока нет.':'Скоро здесь появятся первые статьи.')}</div></div></section>`; }
+function siteLibCards(){ const c=S.siteLc||'Все', q=(S.siteLq||'').trim().toLowerCase(), A=postsPub('material'), L=A.filter(b=>(c==='Все'||b.cat===c) && (!q||(b.title+' '+b.author+' '+b.cat).toLowerCase().includes(q)));
+  return L.map(postCard).join('').replace(/ data-rv/g,'') || postEmpty(A.length?'Ничего не нашлось. Попробуйте другое слово или категорию.':'Библиотека пополняется: скоро здесь появятся материалы.'); }
+function siteLibrary(){ const c=S.siteLc||'Все';
   return sxPageHead('library','Библиотека','Библиотека MADARIJ',['Материалы, к которым хочется возвращаться.','Авторские электронные книги, учебные пособия, образовательные видеоматериалы и другие разработки MADARIJ. Библиотека открыта для всех посетителей платформы.'])+`
   <section class="sx-sec"><div class="sx-wrap">
-    <div class="sx-libtabs" role="tablist">${[['open','Открытая библиотека','Доступна всем'],['study','Учебная библиотека','Для учениц и преподавателей своих групп']].map(([k,t,s])=>`<button type="button" role="tab" data-sset="siteLa=${k}" aria-selected="${acc===k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div>
     <label class="sx-search">${HI.search}<input type="search" data-sin="siteLq" data-sout="s-libgrid" placeholder="Поиск по названию, автору, категории" value="${esc(S.siteLq||'')}" aria-label="Поиск по библиотеке"></label>
-    ${sxFilt('siteLc',SITE_LCAT.map(r=>[r,r]),c)}
-    <div class="sx-lib" id="s-libgrid">${siteLibCards()}</div>
-    ${acc==='study'?'<p class="sx-kz">Учебные материалы открываются только ученицам своего курса и их преподавателям, после входа в личный кабинет.</p>':''}${sxDraft}
-  </div></section>`;
+    ${sxFilt('siteLc',SITE_LCAT.map(r=>[r,r]),c)}<div class="sx-lib" id="s-libgrid">${siteLibCards()}</div>
+    <p class="sx-kz">Материалы к урокам лежат в личном кабинете, внутри своих предметов.</p></div></section>`; }
+function postHtml(p){
+  const src=(p.sources||'').split('\n').map(x=>x.trim()).filter(Boolean), vid=/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([\w-]{11})/.exec(p.link||'');
+  return `<article class="sp-body">${p.cover?`<img class="sp-hero" src="${esc(postFile(p.cover))}" alt="">`:''}
+    ${p.body===undefined ? `<p class="sx-kz">${p.bodyErr?'Не получилось загрузить текст. Обновите страницу.':'Загружаем…'}</p>` : `<div class="sp-text">${postClean(p.body,true)}</div>`}
+    ${vid?`<div class="sp-vid"><iframe src="https://www.youtube-nocookie.com/embed/${vid[1]}" title="${esc(p.title)}" allowfullscreen loading="lazy"></iframe></div>`:''}
+    <div class="sp-acts">${p.file?`<a class="sx-btn sx-btn-navy" href="${esc(postFile(p.file))}" target="_blank" rel="noopener">Открыть файл${p.file_name?`: ${esc(p.file_name)}`:''} ${SI.arrow}</a>`:''}${p.link&&!vid&&/^https:/.test(p.link)?`<a class="sx-btn sx-btn-navy" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">Открыть ссылку ${SI.arrow}</a>`:''}</div>
+    ${src.length?`<aside class="sx-card sx-sources"><h3>Источники</h3><ol>${src.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></aside>`:''}</article>`;
 }
+function sitePost(){
+  const p=POSTS.find(x=>x.id===S.postId && (x.status==='published' || S.postPrev)), cab=S.postFrom==='cab' && S.me;
+  const back = cab ? `<button type="button" class="sx-back" data-post-cab>${SI.back} В кабинет</button>` : p ? `<button type="button" class="sx-back" data-sp="${PK[p.kind].page}">${SI.back} ${({news:'Все новости',article:'Все статьи',material:'Вся библиотека'})[p.kind]}</button>` : `<button type="button" class="sx-back" data-sp="home">${SI.back} На главную</button>`;
+  if(!p) return `<section class="sx-dhero"><div class="sx-wrap">${back}<h1 class="sx-disp" style="margin-top:18px">${POSTS_ST==='load'||POSTS_ST===''?'Загружаем…':'Такой записи нет'}</h1>${POSTS_ST==='load'||POSTS_ST===''?'':'<p class="sx-lead">Возможно, её убрали с сайта.</p>'}</div></section>`;
+  if(p.body===undefined && !p.bodyErr && !p._l){ p._l=1; postBody(p).then(()=>{ p._l=0; if(S.route==='site'&&S.sitePage==='post'&&S.postId===p.id) render(); }); }
+  const more=postsPub().filter(x=>x.id!==p.id).sort((a,b)=>(b.kind===p.kind)-(a.kind===p.kind)).slice(0,3);
+  return `<section class="sx-dhero sp-head"><div class="sx-wrap"><div class="sx-article-head">${back}<div class="sx-tags"><span class="sx-ctag">${esc(p.cat||PK[p.kind].n)}</span><span class="sx-tag2">${SITE_DIV_NAME[p.div]||''}</span></div><h1 class="sx-disp">${esc(p.title)}</h1>${p.lead?`<p class="sx-lead">${esc(p.lead)}</p>`:''}<div class="sx-byline">${p.author?`${HI.user}<span><b>${esc(p.author)}</b> · ${postDate(p)}</span>`:`<span>${postDate(p)}</span>`}</div></div></div></section>
+  <section class="sx-sec sp-sec"><div class="sx-wrap">${postHtml(p)}${p.status==='published'?`<button type="button" class="sx-btn sx-btn-ghost sp-copy" data-post-copy="${p.id}">Скопировать ссылку</button>`:''}</div></section>
+  ${more.length?`<section class="sx-sec" style="padding-top:0"><div class="sx-wrap"><h2 class="sx-disp sx-h3" style="margin-bottom:18px">Ещё в центре</h2><div class="sx-lib">${more.map(postCard).join('')}</div></div></section>`:''}`;
+}
+function postOpen(id, from){ S.postId=id; S.sitePage='post'; S.postFrom=from||''; S.postPrev=false; S.siteSearch=false; try{ history.replaceState(null,'','#p='+id); }catch(_){} go('site'); }
+function postCopy(id){ const u=postUrl(id); const ok=()=>toast('Ссылка скопирована'); try{ navigator.clipboard.writeText(u).then(ok,()=>prompt('Скопируйте ссылку:',u)); }catch(_){ prompt('Скопируйте ссылку:',u); } }
+const postHash = () => { const m=/^#p=([a-z0-9-]{4,60})$/.exec(location.hash||''); return m?m[1]:''; };
+window.addEventListener('hashchange',()=>{ const id=postHash(); if(id && (S.route==='site'||S.route==='hub'||S.route==='login') && !(S.sitePage==='post'&&S.postId===id)) postOpen(id); });
+/* --- «Наш центр» в кабинетах детей --- */
+const cnSeen = () => { let v=''; try{ v=localStorage.getItem('alh-cn-seen')||''; }catch(_){} return v || new Date(Date.now()-7*864e5).toISOString(); };
+const cnNew = () => { const s=cnSeen(); return postsPub().filter(p=>String(p.published_at)>s); };
+function cnSee(){ const p=postsPub()[0]; if(p && !S.viewAs) try{ localStorage.setItem('alh-cn-seen', new Date().toISOString()); }catch(_){} }
+function cnPlaque(icon){ const n=cnNew();
+  return `<button type="button" class="cn-pl" data-cn><img class="cn-ic" src="${icon}" alt="" draggable="false"><span class="cn-t"><b>Наш центр</b><small>${n.length?esc(n[0].title):'Отделы, новости и статьи'}</small></span>${n.length?`<em>${n.length===1?'новое':n.length+' '+plural(n.length,'новое','новых','новых')}</em>`:''}<i aria-hidden="true">→</i></button>`; }
+function cnFeed(){ const L=postsPub().slice(0,9);
+  return `<section class="cn-feed" aria-label="Новое в центре"><div class="cn-h"><h3>Новое в центре</h3><span>${['news','article','material'].map(k=>`<button type="button" data-cngo="${PK[k].page}">${PK[k].many==='Материалы'?'Библиотека':PK[k].many}</button>`).join('')}</span></div>
+    ${L.length?`<div class="cn-g">${L.map(p=>`<button type="button" class="cn-c" data-post="${p.id}" data-from="cab">${p.cover?`<img src="${esc(postFile(p.cover))}" alt="" loading="lazy">`:''}<span class="cn-k">${PK[p.kind].n} · ${SITE_DIV_NAME[p.div]||''}</span><b>${esc(p.title)}</b>${p.lead?`<small>${esc(p.lead)}</small>`:''}<span class="cn-d">${postDate(p)}</span></button>`).join('')}</div>`:`<p class="cn-e">${POSTS_ST==='load'?'Загружаем…':'Здесь появятся новости и статьи центра.'}</p>`}</section>`; }
+/* --- редактор для админов --- */
+const postNew = k => ({ id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), kind:k, div:'school', cat:PK[k].cats[0], title:'', lead:'', body:'', author:'', sources:'', cover:'', file:'', file_name:'', link:'', status:'draft', published_at:null, _new:1 });
+const pdKeep = () => { try{ S.post ? localStorage.setItem('alh-post', JSON.stringify(S.post)) : localStorage.removeItem('alh-post'); }catch(_){} };
+const pdStored = () => { try{ const p=JSON.parse(localStorage.getItem('alh-post')||'null'); return p && PK[p.kind] ? p : null; }catch(_){ return null; } };
+function adSite(){
+  if(S.post) return adSiteEdit();
+  const f=S.postF||'all', kept=pdStored(), L=POSTS.slice().sort((a,b)=>(a.status==='draft'?0:1)-(b.status==='draft'?0:1)||String(b.published_at||b.created_at||'').localeCompare(String(a.published_at||a.created_at||''))).filter(p=>f==='all'||(f==='draft'?p.status==='draft':p.kind===f));
+  const add=(k,t,s)=>`<button type="button" class="pa-add" data-pa="new" data-k="${k}"><span class="pa-ic">${HI[{news:'news',article:'article',material:'library'}[k]]}</span><b>${t}</b><small>${s}</small></button>`;
+  return headBlock('Сайт центра','Новости и статьи','Всё, что вы добавите здесь, выйдет на сайте центра и у детей в кабинете, в разделе «Наш центр».')+`
+    ${POSTS_ST==='none'?'<div class="alert bad" style="margin-bottom:16px">'+ICON.info+'<div>Раздел ещё не подключён к базе. В Supabase нужно один раз запустить файл <b>14-site-posts.sql</b>.</div></div>':POSTS_ST==='err'?'<div class="alert bad" style="margin-bottom:16px">'+ICON.info+'<div>Не получилось загрузить записи. Проверьте интернет и обновите страницу.</div></div>':''}
+    <div class="pa-adds">${add('news','Написать новость','Набор, событие, изменения')}${add('article','Написать статью','Для журнала: воспитание, методика')}${add('material','Добавить материал','Книга, пособие, видео для библиотеки')}</div>
+    ${kept?`<section class="box pa-kept"><div><b>Есть незаконченная запись</b><span>${esc(kept.title||'Без заголовка')}</span></div><button type="button" class="btn btn-primary btn-sm" data-pa="resume">Продолжить</button><button type="button" class="btn btn-soft btn-sm" data-pa="forget">Не нужна</button></section>`:''}
+    <section class="box"><div class="box-h"><h3>Все записи</h3><div class="pa-f">${[['all','Все'],['news','Новости'],['article','Статьи'],['material','Материалы'],['draft','Черновики']].map(([k,t])=>`<button type="button" data-pa="f" data-k="${k}" aria-pressed="${f===k}">${t}</button>`).join('')}</div></div>
+    <div class="pa-list">${L.map(p=>`<div class="pa-row"><span class="pa-cov">${p.cover?`<img src="${esc(postFile(p.cover))}" alt="" loading="lazy">`:HI[{news:'news',article:'article',material:'library'}[p.kind]]}</span>
+      <div class="pa-m"><b>${esc(p.title||'Без заголовка')}</b><small>${PK[p.kind].n} · ${SITE_DIV_NAME[p.div]||''} · ${p.status==='published'?postDate(p):'ещё не на сайте'}</small></div>
+      <span class="pa-st ${p.status}">${p.status==='published'?'На сайте':'Черновик'}</span>
+      <div class="pa-b"><button type="button" class="btn btn-soft btn-sm" data-pa="edit" data-id="${p.id}">Изменить</button>${p.status==='published'?`<button type="button" class="btn btn-soft btn-sm" data-pa="copy" data-id="${p.id}">Ссылка</button><button type="button" class="btn btn-soft btn-sm" data-pa="hide" data-id="${p.id}">Убрать с сайта</button>`:''}<button type="button" class="icon-btn" data-pa="del" data-id="${p.id}" aria-label="Удалить: ${esc(p.title)}">${ICON.trash}</button></div></div>`).join('')||`<p class="hint" style="margin:0">${POSTS_ST==='load'?'Загружаем…':'Пока пусто. Начните с кнопки сверху.'}</p>`}</div></section>`;
+}
+function adSiteEdit(){ const p=S.post, K=PK[p.kind];
+  const seg=(f,L)=>`<div class="pa-seg" role="group">${L.map(([k,t])=>`<button type="button" data-pa="set" data-f="${f}" data-k="${esc(k)}" aria-pressed="${p[f]===k}">${t}</button>`).join('')}</div>`;
+  const fl=(n,t,h,body)=>`<div class="pa-fl"><div class="pa-l"><b>${t}</b>${h?`<small>${h}</small>`:''}</div>${body}</div>`;
+  const TB=[['h3','Подзаголовок'],['bold','Жирный'],['ul','Список'],['quote','Цитата'],['link','Ссылка'],['p','Обычный текст']];
+  return `<div class="pa-top"><button type="button" class="back-link" data-pa="back">${ICON.back} Все записи</button><span class="pa-st ${p.status}">${p.status==='published'?'На сайте':'Черновик'}</span></div>
+   ${headBlock(K.n, p._new?({news:'Новая новость',article:'Новая статья',material:'Новый материал'})[p.kind]:'Изменить запись','Заполните сверху вниз. Не успели дописать — сохраните черновик.')}
+   <section class="box pa-ed">
+    ${fl('div','Про какой отдел','',seg('div',[['school','Весь центр'],['sadik','Рауда'],['madrasa','Мадраса'],['markaz','Марказ']]))}
+    ${fl('cat','Рубрика','',seg('cat',K.cats.map(c=>[c,c])))}
+    ${fl('title','Заголовок','',`<input class="input" id="pe-title" data-pe="title" maxlength="140" value="${esc(p.title)}" placeholder="${({news:'Например, Открыт набор в группу',article:'О чём статья',material:'Название книги или пособия'})[p.kind]}">`)}
+    ${fl('lead','Коротко','Одно-два предложения: их видно на карточке',`<textarea class="input" data-pe="lead" rows="2" maxlength="400">${esc(p.lead)}</textarea>`)}
+    ${fl('cover','Картинка','Можно без неё. Если на фото люди, то без лиц',p.cover?`<div class="pa-img"><img src="${esc(postFile(p.cover))}" alt=""><button type="button" class="btn btn-soft btn-sm" data-pa="clr" data-f="cover">Убрать</button></div>`:`<label class="pa-up"><input type="file" accept="image/*" data-pu="cover">${ICON.plus} Выбрать картинку</label>`)}
+    ${p.kind==='material'?fl('file','Файл','PDF, Word, презентация или аудио, до 25 МБ',p.file?`<div class="pa-img"><span class="pa-fn">${esc(p.file_name||'Файл')}</span><button type="button" class="btn btn-soft btn-sm" data-pa="clr" data-f="file">Убрать</button></div>`:`<label class="pa-up"><input type="file" accept=".pdf,.docx,.pptx,.mp3" data-pu="file">${ICON.plus} Выбрать файл</label>`)+fl('link','Или ссылка','На видео YouTube или другую страницу',`<input class="input" data-pe="link" type="url" value="${esc(p.link)}" placeholder="https://">`):''}
+    ${fl('body',p.kind==='material'?'Описание':'Текст','Можно вставить готовый из Word или Telegram',`<div class="pa-rt"><div class="pa-tb" role="toolbar" aria-label="Оформление">${TB.map(([k,t])=>`<button type="button" data-pt="${k}">${t}</button>`).join('')}</div><div class="pa-tx sp-text" id="pe-body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Текст" data-ph="Пишите здесь…">${postClean(p.body)}</div></div>`)}
+    ${p.kind!=='news'?fl('author','Автор','Можно не указывать',`<input class="input" data-pe="author" maxlength="80" value="${esc(p.author)}">`):''}
+    ${p.kind==='article'?fl('sources','Источники','Каждый с новой строки',`<textarea class="input" data-pe="sources" rows="3">${esc(p.sources)}</textarea>`):''}
+    <div class="err" id="pe-err" role="alert"></div></section>
+   <div class="pa-save"><button type="button" class="btn btn-primary" data-pa="pub" ${S.postBusy?'disabled':''}>${p.status==='published'?'Сохранить изменения':'Показать на сайте'}</button>${p.status==='published'?'':`<button type="button" class="btn btn-soft" data-pa="draft" ${S.postBusy?'disabled':''}>Сохранить черновик</button>`}<button type="button" class="btn btn-soft" data-pa="prev">Посмотреть, как выйдет</button><span class="pa-note">${S.postBusy?'Сохраняем…':''}</span></div>`;
+}
+function peRead(){ const p=S.post; if(!p) return; $$('[data-pe]').forEach(i=>{ p[i.dataset.pe]=i.value; }); const b=document.getElementById('pe-body'); if(b) p.body=postClean(b.innerHTML); pdKeep(); }
+let peT=null; document.addEventListener('input',e=>{ if(S.post && e.target.closest && e.target.closest('.pa-ed')){ clearTimeout(peT); peT=setTimeout(peRead,400); } });
+function peRender(){ const y=scrollY; render(); window.scrollTo(0,y); }
+async function postSave(p, status){
+  const row={}; ['id','kind','div','cat','title','lead','body','author','sources','cover','file','file_name','link'].forEach(k=>row[k]=p[k]||''); row.title=row.title.trim(); row.lead=row.lead.trim(); row.link=row.link.trim();
+  row.status=status; row.published_at = status==='published' ? (p.published_at||new Date().toISOString()) : (p.published_at||null);
+  if(LIVE) await SB.upsert('site_posts',[row]); else await new Promise(r=>setTimeout(r,250));
+  const i=POSTS.findIndex(x=>x.id===p.id), o=Object.assign({}, i>=0?POSTS[i]:{created_at:new Date().toISOString()}, row); if(i>=0) POSTS[i]=o; else POSTS.unshift(o); return o;
+}
+const peErr = e => e.status===404 || /site_posts|relation|bucket/i.test(e.message||'') ? 'Раздел ещё не подключён: в Supabase нужно один раз запустить файл 14-site-posts.sql.' : e.status===401||e.code==='no_session' ? 'Вход устарел. Войдите снова: текст сохранён на этом устройстве.' : e.status===403 || /security|violates/i.test(e.message||'') ? 'Писать на сайт могут только админы.' : 'Не получилось сохранить. Проверьте интернет и попробуйте ещё раз. Текст не пропадёт.';
+async function picSmall(file){ const u=URL.createObjectURL(file); try{ const im=new Image(); im.src=u; await im.decode(); const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)); const c=document.createElement('canvas'); c.width=Math.round(im.naturalWidth*k); c.height=Math.round(im.naturalHeight*k); const x=c.getContext('2d'); x.fillStyle='#FCF3E4'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height);
+  let b=await new Promise(r=>c.toBlob(r,'image/webp',.84)); if(!b||b.type!=='image/webp') b=await new Promise(r=>c.toBlob(r,'image/jpeg',.86)); return b; }finally{ URL.revokeObjectURL(u); } }
+const FT={pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',mp3:'audio/mpeg'};
+document.addEventListener('change', async e=>{ const i=e.target.closest && e.target.closest('[data-pu]'); if(!i || !i.files[0] || !S.post || !guardAdmin()) return; const f=i.files[0], k=i.dataset.pu; peRead(); const p=S.post, lab=i.closest('.pa-up'), er=document.getElementById('pe-err'); er.textContent='';
+  try{ let b=f, ext='webp';
+    if(k==='cover'){ try{ b=await picSmall(f); }catch(_){ er.textContent='Эта картинка не открылась. Возьмите JPG или PNG.'; return; } ext=b.type==='image/webp'?'webp':'jpg'; }
+    else { ext=(f.name.split('.').pop()||'').toLowerCase(); if(!FT[ext]){ er.textContent='Подойдут файлы PDF, DOCX, PPTX или MP3.'; return; } if(f.size>25*1048576){ er.textContent='Файл больше 25 МБ. Уменьшите его или дайте ссылку.'; return; } b=new Blob([f],{type:FT[ext]}); }
+    if(lab){ lab.classList.add('busy'); lab.lastChild.textContent=' Загружаем…'; }
+    const path=`${k}/${p.id}-${Date.now().toString(36)}.${ext}`; if(LIVE) await SB.upload('site',path,b);
+    p[k]=LIVE?path:URL.createObjectURL(b); if(k==='file') p.file_name=f.name.slice(0,160); pdKeep(); if(S.post===p) peRender();
+  }catch(err){ peRender(); const q=document.getElementById('pe-err'); if(q) q.textContent=peErr(err); } });
+document.addEventListener('mousedown',e=>{ if(e.target.closest && e.target.closest('[data-pt]')) e.preventDefault(); });
+document.addEventListener('paste',e=>{ const b=e.target.closest && e.target.closest('#pe-body'); if(!b) return; e.preventDefault(); const h=e.clipboardData.getData('text/html'), t=e.clipboardData.getData('text/plain'); const x = h ? postClean(h) : t.split(/\n\s*\n|\n/).filter(s=>s.trim()).map(s=>`<p>${esc(s)}</p>`).join(''); document.execCommand('insertHTML',false,x.startsWith('<p>')&&x.lastIndexOf('<p>')===0?x.slice(3,-4):x); });
+document.addEventListener('click', async e=>{ const t=e.target; if(!t.closest) return;
+  const pt=t.closest('[data-pt]'); if(pt){ const b=document.getElementById('pe-body'); if(!b) return; if(!b.contains(document.getSelection().anchorNode)) b.focus(); const c=pt.dataset.pt; try{ document.execCommand('defaultParagraphSeparator',false,'p'); }catch(_){}
+    if(c==='h3') document.execCommand('formatBlock',false,'<h3>'); else if(c==='p') document.execCommand('formatBlock',false,'<p>'); else if(c==='quote') document.execCommand('formatBlock',false,'<blockquote>'); else if(c==='bold') document.execCommand('bold'); else if(c==='ul') document.execCommand('insertUnorderedList');
+    else if(c==='link'){ if(document.getSelection().isCollapsed){ toast('Сначала выделите слова, которые станут ссылкой'); return; } const u=(prompt('Вставьте адрес страницы (https://…)')||'').trim(); if(/^https:\/\//i.test(u)) document.execCommand('createLink',false,u); else if(u) toast('Ссылка должна начинаться с https://'); }
+    peRead(); return; }
+  if(t.closest('[data-cn]')){ cnSee(); const s=document.getElementById('ch-school'); if(s && $('.cab-hub')){ s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); return; } S.rdTab='school'; S.rdMenu=false; render(); window.scrollTo(0,0); return; }
+  const cg=t.closest('[data-cngo]'); if(cg){ S.sitePage=cg.dataset.cngo; go('site'); return; }
+  if(t.closest('[data-post-cab]')){ S.postFrom=''; try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){} go('hub'); return; }
+  const cp=t.closest('[data-post-copy]'); if(cp){ postCopy(cp.dataset.postCopy); return; }
+  const op=t.closest('[data-post]'); if(op){ postOpen(op.dataset.post, op.dataset.from); return; }
+  const el=t.closest('[data-pa]'); if(!el) return; const a=el.dataset.pa, id=el.dataset.id, P=POSTS.find(x=>x.id===id);
+  if(a==='pclose' || (el.classList.contains('pa-pv') && t===el)){ const d=document.querySelector('.pa-pv'); d&&d.remove(); document.documentElement.style.overflow=''; return; } if(a==='pv') return;
+  if(!guardAdmin()) return;
+  const top=()=>{ render(); window.scrollTo(0,0); };
+  switch(a){
+    case 'f': S.postF=el.dataset.k; peRender(); break;
+    case 'new': { const go2=()=>{ S.post=postNew(el.dataset.k); pdKeep(); top(); const i=document.getElementById('pe-title'); i&&i.focus({preventScroll:true}); }; const k=pdStored(); if(k && (k.title||k.body)) confirmBox('Начать новую запись?', `Незаконченная запись «${esc(k.title||'Без заголовка')}» не сохранена. Если начать новую, она пропадёт.`, 'Начать новую', go2); else go2(); break; }
+    case 'resume': S.post=pdStored(); top(); break;
+    case 'forget': { const k=pdStored(); S.post=null; pdKeep(); render(); break; }
+    case 'edit': { if(P.body===undefined) await postBody(P); if(P.body===undefined){ P.bodyErr=0; toast('Не получилось открыть текст. Проверьте интернет.'); break; } S.post=Object.assign({},P); pdKeep(); top(); break; }
+    case 'back': peRead(); { const p=S.post; S.post=null; if(p && p._new && !p.title && !p.body && !p.lead) pdKeep(); else if(p && !p._new){ const o=POSTS.find(x=>x.id===p.id); if(o && ['title','lead','cat','div','cover','file','link','author','sources'].every(k=>(o[k]||'')===(p[k]||'')) && postClean(o.body)===postClean(p.body)) pdKeep(); } } top(); break;
+    case 'set': peRead(); S.post[el.dataset.f]=el.dataset.k; pdKeep(); $$(`[data-pa="set"][data-f="${el.dataset.f}"]`).forEach(b=>b.setAttribute('aria-pressed',b===el)); break;
+    case 'clr': peRead(); S.post[el.dataset.f]=''; if(el.dataset.f==='file') S.post.file_name=''; pdKeep(); peRender(); break;
+    case 'prev': { peRead(); const p=S.post, d=document.createElement('div'); d.className='pa-pv site'; d.dataset.pa='pv'; d.innerHTML=`<div class="pa-pvb" role="dialog" aria-modal="true" aria-label="Как выйдет на сайте"><button type="button" class="mh-x" data-pa="pclose" aria-label="Закрыть">${MH_X}</button><div class="sx-article-head"><div class="sx-tags"><span class="sx-ctag">${esc(p.cat)}</span><span class="sx-tag2">${SITE_DIV_NAME[p.div]}</span></div><h1 class="sx-disp">${esc(p.title||'Заголовок')}</h1>${p.lead?`<p class="sx-lead">${esc(p.lead)}</p>`:''}</div>${postHtml(p)}</div>`; document.body.appendChild(d); document.documentElement.style.overflow='hidden'; break; }
+    case 'draft': case 'pub': { if(S.postBusy) break; peRead(); const p=S.post, er=document.getElementById('pe-err'), bad = !p.title.trim() ? 'Напишите заголовок.' : p.link && !/^https:\/\//.test(p.link.trim()) ? 'Ссылка должна начинаться с https://' : a==='pub' && p.kind==='material' && !p.file && !p.link && !p.body ? 'Добавьте файл, ссылку или описание.' : a==='pub' && p.kind!=='material' && !p.body ? 'Напишите текст.' : '';
+      if(bad){ er.textContent=bad; er.scrollIntoView({block:'center'}); break; } S.postBusy=true; el.disabled=true; const nt=$('.pa-note'); if(nt) nt.textContent='Сохраняем…';
+      try{ const was=p.status; await postSave(p, a==='pub'?'published':'draft'); S.postBusy=false; S.post=null; pdKeep(); top(); toast(a==='draft'?'Черновик сохранён':was==='published'?'Изменения сохранены':'Запись вышла на сайте'); }
+      catch(err){ console.warn('post save',err); S.postBusy=false; peRender(); const q=document.getElementById('pe-err'); if(q){ q.textContent=peErr(err); q.scrollIntoView({block:'center'}); } } break; }
+    case 'copy': postCopy(id); break;
+    case 'hide': confirmBox('Убрать с сайта?', `«${esc(P.title)}» перестанет быть видна. Запись останется в черновиках.`, 'Убрать', async ()=>{ try{ if(LIVE){ await SB.ensure(); await SB.req(`/rest/v1/site_posts?id=eq.${encodeURIComponent(id)}`,{method:'PATCH',body:{status:'draft'},headers:{Prefer:'return=minimal'}}); } P.status='draft'; render(); toast('Убрано с сайта, лежит в черновиках'); }catch(err){ toast(peErr(err)); } }); break;
+    case 'del': confirmBox('Удалить запись?', `«${esc(P.title||'Без заголовка')}» удалится навсегда, вместе с картинкой и файлом.`, 'Удалить', async ()=>{ try{ if(LIVE){ await SB.del('site_posts','id',[id]); for(const f of [P.cover,P.file]) if(f && !/^https?:/.test(f)) SB.req('/storage/v1/object/site/'+f,{method:'DELETE'}).catch(()=>{}); } POSTS=POSTS.filter(x=>x.id!==id); render(); toast('Запись удалена'); }catch(err){ toast(peErr(err)); } }); break;
+  }
+});
+/*POSTS-JS-END*/
 function siteDirs(){
   const d = HOME_DIRS.map((x,i)=>`<article class="sx-dir" data-rv><div class="sx-dir-top"><span class="sx-ic">${HI[x.ic]}</span><span class="sx-dir-age">${x.age}</span></div><h3 class="sx-disp">${x.name}</h3><h4>${x.h}</h4><p>${x.p[1]||x.p[0]}</p>${x.note?`<p class="sx-dir-note">${HI.people}<span>${x.note}</span></p>`:''}<button type="button" class="sx-btn sx-btn-navy" data-sp="${x.k}">${x.btn} ${SI.arrow}</button></article>`).join('');
   return sxPageHead('compass','Направления','Три направления MADARIJ',['Четырёхлетний ребёнок только начинает знакомиться с окружающим миром. Девочка школьного возраста уже задаёт другие вопросы, учится рассуждать и постепенно готовится к взрослой жизни. А женщине важно разобраться в вопросах религии, с которыми она сталкивается каждый день.','Мы учитываем эту разницу. Поэтому в MADARIJ существуют три направления: Рауда, Мадраса и Марказ. У каждого — свои программы, предметы и подход к обучению.'])+`<section class="sx-sec"><div class="sx-wrap"><div class="sx-dirs" style="margin-top:0">${d}</div></div></section>`;
@@ -17245,16 +17419,14 @@ function siteSearchIndex(){
   (SITE.deps.markaz.courses||[]).forEach(c=>I.push(['Курс Марказа',c[0],c[1],'markaz']));
   [['about','О центре'],['teachers','Преподаватели'],['learn','Как проходит обучение'],['news','Новости центра'],['journal','Журнал MADARIJ'],['library','Библиотека MADARIJ']].forEach(([k,t])=>I.push(['Раздел',t,'',k]));
   SITE.teachers.forEach(t=>I.push(['Преподаватель',t.n,Object.values(t.deps).join(', '),'teachers']));
-  SITE_JOURNAL.forEach(a=>I.push(['Журнал',a.t,a.rub+' · '+a.a,'journal']));
-  SITE_LIB.filter(b=>b.open).forEach(b=>I.push(['Библиотека',b.t,b.cat+' · '+b.a,'library']));
-  SITE_NEWS.forEach(n=>I.push(['Новости',n.t,n.cat,'news']));
+  postsPub().forEach(p=>I.push([PK[p.kind].n,p.title,[p.cat,p.author].filter(Boolean).join(' · '),'post',p.id]));
   return I;
 }
 function siteSearchRes(){
   const q = (S.siteQ||'').trim().toLowerCase();
   if(q.length<2) return '<p class="sx-kz" style="margin:0">Введите хотя бы две буквы. Ищем по направлениям, курсам, преподавателям, новостям, журналу и открытой библиотеке. Учебные материалы ищутся внутри личного кабинета.</p>';
   const R = siteSearchIndex().filter(r=>(r[1]+' '+r[2]).toLowerCase().includes(q)).slice(0,12);
-  return R.length ? R.map(([k,t,s,p])=>`<button type="button" class="sx-sres" data-sp="${p}"><small>${k}</small><b${/[؀-ۿ]/.test(t)?' lang="ar" dir="rtl"':''}>${t}</b>${s?`<span>${s}</span>`:''}</button>`).join('') : '<p class="sx-kz" style="margin:0">Ничего не нашлось.</p>';
+  return R.length ? R.map(([k,t,s,p,id])=>`<button type="button" class="sx-sres" ${id?`data-post="${id}"`:`data-sp="${p}"`}><small>${k}</small><b${/[؀-ۿ]/.test(t)?' lang="ar" dir="rtl"':''}>${t}</b>${s?`<span>${s}</span>`:''}</button>`).join('') : '<p class="sx-kz" style="margin:0">Ничего не нашлось.</p>';
 }
 function siteSearchBox(){ return `<div class="sx-sbox" id="s-search" role="dialog" aria-label="Поиск по платформе"><div class="sx-wrap">
   <label class="sx-search">${HI.search}<input type="search" data-sin="siteQ" data-sout="s-sres" placeholder="Поиск по платформе" value="${esc(S.siteQ||'')}" aria-label="Поиск по платформе"></label>
@@ -17343,7 +17515,7 @@ function siteTeachers(){
 }
 function viewSite(){
   const p = S.sitePage || 'home';
-  const SP = {news:siteNews, journal:siteJournal, library:siteLibrary, about:siteAbout, dirs:siteDirs};
+  const SP = {news:siteNews, journal:siteJournal, library:siteLibrary, post:sitePost, about:siteAbout, dirs:siteDirs};
   const body = p==='home' ? siteHome() : p==='teachers' ? siteTeachers() : SP[p] ? SP[p]() : SITE_STUB[p] ? siteStub(p) : SITE_EMBED[p] ? siteEmbed(p) : siteDep(p);
   return `<div class="site">${siteHeader(p)}<main class="site-page" id="site-page">${body}</main>${siteFooter()}</div>`;
 }
@@ -17376,7 +17548,7 @@ function siteReveal(root){
 }
 function siteGo(page){
   const cur = document.getElementById('site-page');
-  const doIt = () => { S.sitePage = page; S.siteYear = 0; render(); window.scrollTo(0,0); };
+  const doIt = () => { S.sitePage = page; S.postFrom=''; if(postHash()) try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){} S.siteYear = 0; render(); window.scrollTo(0,0); };
   if(cur && !matchMedia('(prefers-reduced-motion: reduce)').matches){ cur.classList.add('sx-leaving'); setTimeout(doIt, 260); } else doIt();
 }
 function siteBtnFx(root){
@@ -18457,7 +18629,7 @@ function cabSearchIndex(){
     (COURSES_ON?myCourses(a):[]).forEach(k=>{ push('Мой курс',k.title,k.subtitle,{go:'course',courseId:k.id}); k.lessons.forEach((l,i)=>push('Урок курса',l.title,k.title,{go:'course',courseId:k.id})); });
     if(c) (DB.schedule||[]).filter(e=>e.classId===c.id).forEach(e=>push('Расписание',(subj(e.subjectId)||{}).name||'Урок',DAYS[e.day]+' '+e.time,{go:'hub'}));
     const dep = c ? (c.dep==='s'?'sadik':'madrasa') : 'markaz';
-    SITE_LIB.filter(b=>b.open || b.div===dep).forEach(b=>push('Библиотека',b.t,b.cat,{go:'site',page:'library'}));
+    postsPub().forEach(p=>push(PK[p.kind].n,p.title,p.cat,{post:p.id}));
   }
   return I;
 }
@@ -18485,6 +18657,7 @@ document.addEventListener('click', e=>{
   const rb = t.closest && t.closest('[data-crole]'); if(rb){ const me=user(S.me); me.role=rb.dataset.crole; S.hubFor=null; S.adminTab='overview'; S.teacherTab='home'; S.cabSearch=false; toast('Вы вошли как: '+(ROLE_NAME[me.role]||me.role)); go('home'); return; }
   if(t.closest && t.closest('[data-cs-open]')){ S.cabSearch=true; render(); const i=document.getElementById('cs-q'); i&&i.focus(); return; }
   const cr = t.closest && t.closest('[data-cs]'); if(cr){ const r=cabSearchIndex()[+cr.dataset.cs]; S.cabSearch=false; if(!r) return render(); const A=r.act;
+    if(A.post){ postOpen(A.post,'cab'); return; }
     if(A.go==='site'){ S.sitePage=A.page; go('site'); return; }
     if(A.subj){ S.subj=A.subj; S.courseCtx=null; go('home'); return; }
     if(A.courseId){ S.courseId=A.courseId; S.courseCtx=null; go('course'); return; }
@@ -18516,6 +18689,7 @@ if(!LIVE){ try{
 }catch(e){ console.warn('demo results', e); } }
 
 async function boot(){
+  const wantPost = postHash(); if(wantPost){ S.sitePage='post'; S.postId=wantPost; }
   if(!LIVE){ S.me='a0'; S.route='site'; render(); return; }   // демо: открывается главная, «Войти» — сразу в админку
 
   SEED = clone({ classes:DB.classes, subjects:DB.subjects, schedule:DB.schedule, holidays:DB.holidays, quarters:DB.quarters, access:{}, cancels:{}, courses:[], news:[],
@@ -18529,7 +18703,7 @@ async function boot(){
     catch(e){ if(e.code==='no_access') S.loginErr = NO_ACCESS; if(e.status===400 || e.status===401 || e.code==='no_access') await SB.logout();
       else if(!e.status){ S.loginErr = 'Нет связи с сервером. Проверьте интернет и обновите страницу.'; } }
   }
-  S.route = S.loginErr ? 'login' : 'site'; render();   // 19.12: без входа первой открывается главная
+  S.route = S.loginErr ? 'login' : 'site'; render(); postsLoad();   // 19.12: без входа первой открывается главная
 }
 boot();
 /* =========================================================================
