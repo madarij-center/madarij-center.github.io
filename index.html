@@ -3516,6 +3516,8 @@ html[data-cab="site"] body,html[data-cab="site"] .site{background-image:none!imp
 /* подвал */
 .site .mh-ftr{background:var(--ol2);color:#EFE6CF;border-radius:36px 36px 0 0;font-family:var(--mi);padding:36px 0 calc(34px + env(safe-area-inset-bottom))}
 .mh-fg{max-width:1440px;margin:0 auto;padding:0 50px;display:grid;grid-template-columns:388px 190px 190px 190px 1fr 190px;align-items:start;min-height:150px}
+.mh-legal{max-width:1440px;margin:22px auto 0;padding:16px 50px 0;border-top:1px solid rgba(239,230,207,.18);display:flex;flex-wrap:wrap;gap:8px 28px}.mh-legal a{color:#D8CFB4;font:400 14px/1.4 var(--mi);text-decoration:none;padding:5px 0}.mh-legal a:hover{color:#fff;text-decoration:underline}@media (max-width:760px){.mh-legal{padding:16px 22px 0}.mh-legal a{font-size:15px;padding:8px 0}}
+.login-legal{font-size:13px;line-height:1.5;opacity:.75;margin:0}.login-legal a{color:inherit}
 .site .mh-ftr .mh-brand{color:#F7EEDC}.mh-ftr .mh-brand b{font-size:27px}.mh-ftr .mh-brand small{color:#D9CFB3}
 .mh-fg nav b{display:block;font:500 16px/1 var(--mi);color:#FFF6E2;margin:3px 0 15px}.mh-fg nav button{display:block;background:none;border:0;padding:3px 0;font:400 14px/1.1 var(--mi);color:#D8CFB4;cursor:pointer;text-align:left}.mh-fg nav button:hover{color:#fff}
 .site .mh-fc .mh-b{min-height:42px;font-size:14px;width:100%;border-color:#C9A25A;color:#FFF6E2;background:none}.site .mh-fc .mh-b:hover{background:#56581F}
@@ -8432,6 +8434,7 @@ function viewLogin(){
         <input class="input" id="email" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.ru" value="${esc(S.loginEmail)}" required>
       </div>
       <button class="btn btn-primary btn-big" type="submit" ${S.busy?'disabled':''}>${S.busy?'Отправляем…':'Получить код'}</button>
+      <p class="login-legal">Как мы храним данные: <a href="privacy.html">политика конфиденциальности</a></p>
       ${LIVE ? '' : `<div class="demo-box">
         <div class="hint"><b>Демо-входы.</b> В настоящей версии кнопок нет, вход только по почте из журнала.</div>
         <div class="demo-row">
@@ -8444,7 +8447,25 @@ function viewLogin(){
     </form>
   </section></main>`;
 }
+/* 19.12: вход для проверяющих App Store и Google Play. Письмо с кодом им не придёт, поэтому для одной этой почты — пароль.
+   Аккаунт — выдуманный ученик. Пароль задаёт Меля в Supabase, в коде его нет. */
+const REVIEW_MAIL = 'info.madarij.center+review@gmail.com';
+function viewPass(){
+  const locked = S.attempts>=5;
+  return `<main class="login">
+  ${loginArt('MADARIJ','Учимся с любовью — ради довольства Аллаха')}
+  <section class="login-form">
+    <form class="login-card" data-form="pass" novalidate>
+      <button type="button" class="back-link" data-act="to-login">${ICON.back} Другая почта</button>
+      <div><h2>Вход для проверки</h2><p class="lead">App review sign-in: enter the password for <b>${esc(S.loginEmail)}</b>.</p></div>
+      ${locked ? `<div class="alert bad" role="alert">${ICON.lock}<div>Слишком много неверных попыток. Попробуйте позже.</div></div>` : S.codeErr ? `<div class="alert bad" role="alert">${ICON.info}<div>${S.codeErr}</div></div>` : ''}
+      <div class="field"><label for="pw">Пароль / Password</label><input class="input" id="pw" type="password" autocomplete="current-password" ${locked?'disabled':''} required></div>
+      <button class="btn btn-primary btn-big" type="submit" ${locked||S.busy?'disabled':''}>${S.busy?'Проверяем…':'Войти'}</button>
+    </form>
+  </section></main>`;
+}
 function viewCode(){
+  if(LIVE && S.loginEmail===REVIEW_MAIL) return viewPass();
   const locked = S.attempts>=5;
   return `<main class="login">
   ${loginArt('Почти на месте','Код действует 10 минут и подходит только один раз.')}
@@ -8466,6 +8487,7 @@ function submitEmail(email){
   email = cleanEmail(email);
   S.loginEmail = email; S.loginErr=''; S.codeErr=''; S.attempts=0;
   if(!EMAIL_RE.test(email)){ S.loginErr='Проверьте почту: в ней лишний знак или русская буква. Лучше сотрите и наберите заново.'; render(); return; }
+  if(LIVE && email===REVIEW_MAIL) return go('code');
   if(LIVE) return liveSendCode(email);
   const u = DB.users.find(x => x.email.toLowerCase()===email);
   if(!u || !u.active){ S.loginErr='Доступ закрыт. Этой почты нет в журнале центра. Обратитесь к администратору MADARIJ.'; render(); return; }
@@ -16624,6 +16646,7 @@ document.addEventListener('paste', e=>{
 document.addEventListener('submit', e=>{
   e.preventDefault(); const f=e.target; const t=f.dataset.form; const err=$('#m-err');
   if(t==='email') return submitEmail($('#email').value);
+  if(t==='pass'){ const p=$('#pw').value; if(p && S.attempts<5 && !S.busy) liveVerify('', p); return; }
   if(t==='code') return submitCode($$('.code-boxes input').map(x=>x.value).join(''));
   if(t==='cancel'){ const k=f.dataset.key; if(!canEditKey(k)) return; DB.cancels[k]={reason:$('#cn-r').value.trim()}; closeModal(); render(); toast('Урок отменён, ученицы увидят объявление'); return; }
   if(t==='mark'){ const k=f.dataset.key, sid=f.dataset.sid; if(!canEditKey(k)) return;
@@ -16709,6 +16732,7 @@ const SB = {
   async ensure(){ if(SB.sess && SB.sess.expires_at - Date.now()/1000 > 90) return; await SB.refresh(); },
   otp: email => SB.req('/auth/v1/otp', { method:'POST', body:{ email, create_user:true }, anon:true }),
   async verify(email, token){ SB.setSess(await SB.req('/auth/v1/verify', { method:'POST', body:{ type:'email', email, token }, anon:true })); },
+  async password(email, password){ SB.setSess(await SB.req('/auth/v1/token?grant_type=password', { method:'POST', body:{ email, password }, anon:true })); },
   async logout(){ try{ if(SB.sess) await SB.req('/auth/v1/logout', { method:'POST' }); }catch(_){} SB.saveSess(null); },
   async getAll(table, select, order){
     await SB.ensure(); const out = []; const step = 1000;
@@ -16876,10 +16900,10 @@ async function liveSendCode(email, again){
     render();
   }
 }
-async function liveVerify(code){
+async function liveVerify(code, pass){
   S.busy = true; S.codeErr = ''; render();
-  try{ await SB.verify(S.loginEmail, code); }
-  catch(e){ S.busy = false; S.attempts++; S.codeErr = S.attempts>=5 ? '' : `Код не подошёл или устарел. Осталось попыток: ${5-S.attempts}.`; render(); return; }
+  try{ if(pass) await SB.password(S.loginEmail, pass); else await SB.verify(S.loginEmail, code); }
+  catch(e){ S.busy = false; S.attempts++; S.codeErr = S.attempts>=5 ? '' : pass ? `Пароль не подошёл. Осталось попыток: ${5-S.attempts}.` : `Код не подошёл или устарел. Осталось попыток: ${5-S.attempts}.`; render(); return; }
   try{ await liveEnter(); }
   catch(e){ console.warn('enter failed', e); S.busy = false; await SB.logout(); SNAP = null; S.loginErr = e.code==='no_access' ? NO_ACCESS : 'Не получилось загрузить данные. Проверьте интернет и войдите снова.'; go('login'); }
 }
@@ -17057,7 +17081,7 @@ function siteFooter(){
       ${so('yt','YouTube','<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5.4 3-5.4 3z" fill="#F6EAD3"/></svg>')}
       ${so('ig','Instagram','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17" cy="7" r=".7" fill="currentColor"/></svg>')}
     </div></div>
-  </div></footer>`;
+  </div><div class="mh-legal"><a href="privacy.html">Политика конфиденциальности</a><a href="support.html">Помощь и удаление данных</a></div></footer>`;
 }
 /* три папки в ящике: где лежат на картинке 1692×929 и по какому контуру нажимаются */
 const MH_F = {

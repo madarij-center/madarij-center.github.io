@@ -1,6 +1,6 @@
 /* MADARIJ: приложение на телефоне. Страницу всегда берём свежую из сети
    (чтобы правки появлялись сразу), картинки и озвучку — из памяти телефона. */
-const CACHE = 'alh-v5';
+const CACHE = 'alh-v6';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil((async()=>{
   for(const k of await caches.keys()) if(k!==CACHE) await caches.delete(k);
