@@ -3647,6 +3647,26 @@ html[data-cab="rd3-b"]{--cn-t:#fff}
 .panel.cab.jm .jm-decor img{display:block;width:100%;height:auto}
 .panel.cab.jm .jm-decor.pen{width:200px;margin-left:-20px}
 .panel.cab.jm .side-foot{margin-top:18px}
+/* 19.12 (Меля): нижние кнопки меню («Сайт центра», «Выйти») видны всегда, разделы листаются внутри */
+@media (min-width:821px){
+  .panel.cab.jm .side{overflow:hidden!important}
+  .panel.cab.jm .side-brand,.panel.cab.jm .side-foot{flex:none}
+  .panel.cab.jm .side-foot{margin-top:auto}
+  .panel.cab.jm .side .nav{flex:0 1 auto;min-height:96px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(246,235,221,.45) transparent}
+  .panel.cab.jm .side .nav button{flex:none}
+  .panel.cab.jm .jm-logo[data-act]{cursor:pointer}
+  html.side-mini .panel.cab.jm .side:not(:hover):not(:focus-within) .side-foot{display:grid;justify-items:center;padding:0}
+  html.side-mini .panel.cab.jm .side:not(:hover):not(:focus-within) .side-foot>:not(.side-row),
+  html.side-mini .panel.cab.jm .side:not(:hover):not(:focus-within) .side-row>:not([data-act="to-site"]){display:none}
+  html.side-mini .panel.cab.jm .side:not(:hover):not(:focus-within) .side-row .btn{font-size:0;gap:0;padding:0;width:44px;justify-content:center}
+  html.side-mini .panel.cab.jm .side:not(:hover):not(:focus-within) .side-row .btn svg{width:20px;height:20px}
+}
+@media (min-width:821px) and (max-height:1180px){.panel.cab.jm .jm-decor{display:none}}
+@media (min-width:821px) and (max-height:800px){
+  .panel.cab.jm .side{gap:12px;padding-top:14px;padding-bottom:14px}
+  .panel.cab.jm .side-foot{gap:8px}.panel.cab.jm .side .me{padding:6px 10px}
+  .panel.cab.jm .side .btn-sun{min-height:38px}
+}
 .panel.cab.jm .main{background:#F6EBDD;position:relative}
 .panel.cab.jm .main-head{border-bottom:1px solid #E6D4BC}
 .panel.cab.jm .main-head small{color:#A0705A;letter-spacing:.2em}
@@ -17642,7 +17662,7 @@ const jmArrow = JI.arrow;
 function jmDecor(kind){ if(kind==='none') return ''; return `<div class="jm-decor ${kind==='pen'?'pen':''}" aria-hidden="true"><img src="${JM}${kind==='pen'?'pen-side':kind==='ribbon'?'book-ribbon':'book-corner'}.webp" alt=""></div>`; }
 function jmSide(title, nav, foot, decor){
   return `<aside class="side">
-      <div class="side-brand"><span class="jm-logo">${brandImg('z')}<b>MADARIJ</b></span>${title?`<span>${title}</span>`:''}</div>
+      <div class="side-brand"><span class="jm-logo" data-act="to-site" role="button" tabindex="0" title="Сайт центра" aria-label="MADARIJ — на сайт центра">${brandImg('z')}<b>MADARIJ</b></span>${title?`<span>${title}</span>`:''}</div>
       <nav class="nav" aria-label="Разделы">${nav}</nav>
       <div class="side-foot">${foot}</div>
       ${jmDecor(decor)}
