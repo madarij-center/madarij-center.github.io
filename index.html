@@ -4491,6 +4491,12 @@ a.r4-card:hover,.r4-pill:hover,.r4-note:hover,.r4-ann:hover{transform:translateY
 .r4-bell{margin-left:14px}
 .r4-prof{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font:900 17px Nunito,sans-serif;text-decoration:none;box-shadow:var(--sh)}
 .r4-prof img{width:26px;height:26px}
+.rd-out,.r4-outb{cursor:pointer}.r4-outb svg{width:22px;height:22px}.rd-out{font:inherit;font-weight:800}
+.rd-dout{display:flex;align-items:center;gap:14px;width:100%;margin-top:8px;padding:12px 14px;border:0;border-top:1px solid rgba(0,0,0,.1);background:none;color:var(--ink);font:800 17px Nunito,sans-serif;cursor:pointer;text-align:left}.rd-dout svg{width:26px;height:26px}
+.r3-rail2 .r3-rout.r3-rout{margin-top:0}
+@media (max-width:900px){.r4-outb{display:none}}
+@media (min-width:901px) and (max-height:820px){html.r3-on .r3-rail2{gap:10px!important}.r3-rail2 .r3-rlogo.r3-rlogo{margin-bottom:24px}.r3-rail2 .r3-rsearch{margin-top:-12px!important}.r3-rail2 .r3-rout.r3-rout{margin-top:0!important}}
+@media (min-width:901px) and (max-height:730px){html.r3-on .r3-rail2{gap:6px!important;padding-top:14px!important}.r3-rail2 .r3-rlogo.r3-rlogo{margin-bottom:14px}.r3-rail2 a:not(.r3-rlogo),.r3-rail2 .r3-rsearch{height:50px}.r3-rail2 a:not(.r3-rlogo) img,.r3-rail2 .r3-rsearch img{width:42px;height:42px;object-fit:contain}}
 .r4-msearch{display:none!important;width:100%;margin:0}
 /* верх: привет, картинка, цифры */
 .r4-top{display:grid;grid-template-columns:330px minmax(0,1fr) 266px;gap:16px;align-items:start;min-height:200px}
@@ -15729,7 +15735,6 @@ function viewHub(){
       </div>
     </section>
     <div class="cab-body">
-      ${installCard()}
       ${cnPlaque('img/mosque.webp')}
       ${subs.length||extraCards?`<section class="cab-sec" id="ch-subj"><div class="cab-h"><small>Учёба</small><h2>Мой маршрут</h2><span>Каждый предмет — свой путь. Иди по шагам, звёзды копятся.</span></div><div class="cab-tracks">${subjCards}${extraCards}</div></section>`:''}
       ${sched.length?`<section class="cab-sec" id="ch-week"><div class="cab-h"><small>Неделя</small><h2>Расписание</h2><span>Живые уроки с учителем онлайн. Время — по Мекке (как в Москве).</span></div>
@@ -15835,7 +15840,7 @@ function r3View(o){
   if(o.only) return att + body;
   const mtop = `<header class="r3-mtop"><a class="r3-mbrand" href="#" data-rd="home">${I('logo3','r3-mlogo')}<span><b>MADARIJ</b><small>исламский садик · ${c.n} класс</small></span></a>
       <button type="button" class="r3-mi" data-cs-open aria-label="Поиск">${I('i-search')}</button><a class="r3-mi" href="#" data-rd="set" aria-label="Мой профиль">${I(th==='b'?'i-user2':'i-user')}</a>${S.viewAs?'':`<button type="button" class="r3-mi" data-act="logout" aria-label="Выйти">${I('i-exit')}</button>`}</header>`;
-  return `${o.noVab?'':viewAsBar()}<div class="rd rd2 rd-${th} rd2-${th} r3 rd-t-${tab}${o.r4home?` r4h r4h-${th}`:''}"${o.r4home?` data-skin="rd3-${th}"`:''}><main class="r3-main">${mtop}${heroD}${heroM}${att}${tab==='home'?cnPlaque(o.r4home?R4SRC('img/rd3/h-mad.webp'):'img/rd2/'+th+'/d-mad.webp'):''}${body}${tab==='home'?installCard():''}</main></div>`;
+  return `${o.noVab?'':viewAsBar()}<div class="rd rd2 rd-${th} rd2-${th} r3 rd-t-${tab}${o.r4home?` r4h r4h-${th}`:''}"${o.r4home?` data-skin="rd3-${th}"`:''}><main class="r3-main">${mtop}${heroD}${heroM}${att}${tab==='home'?cnPlaque(o.r4home?R4SRC('img/rd3/h-mad.webp'):'img/rd2/'+th+'/d-mad.webp'):''}${body}</main></div>`;
 }
 /* Боковая панель с логотипом — одна и та же на главной, на карте уроков и в играх (садик 1 и 2 класс) */
 function r3Rail(sk){
@@ -15843,7 +15848,7 @@ function r3Rail(sk){
   const cur = S.route==='hub' ? (S.rdTab||'home') : '';
   if(two){ const P=`img/rd2/${th}/`, I=n=>`<img src="${P}${n}.webp" alt="" draggable="false">`;
     const items=[['crs','Мой маршрут','i-book'],['lib','Записи и материалы','i-play'],['prog','Мой прогресс','i-bars'],['msg','Сообщения','i-chat'],['news','Объявления','i-mega'],['school','Наш центр','d-mad']];
-    return `<nav class="r3-rail r3-rail2 r3-rail-${th}" aria-label="Разделы">${SIDE_TOG()}<a class="r3-rlogo" href="#" data-r3="home" aria-label="Главная" title="Главная">${brandImg('s')}<span class="r3-rt">MADARIJ</span></a><button type="button" class="r3-rsearch" data-cs-open aria-label="Поиск" title="Поиск">${I('i-search')}<span class="r3-rt">Поиск</span></button>${items.map(([id,t,ic])=>`<a href="#" data-r3="${id}"${cur===id?' class="on"':''} aria-label="${t}" title="${t}">${I(ic)}<span class="r3-rt">${t}</span></a>`).join('')}</nav>`; }
+    return `<nav class="r3-rail r3-rail2 r3-rail-${th}" aria-label="Разделы">${SIDE_TOG()}<a class="r3-rlogo" href="#" data-r3="home" aria-label="Главная" title="Главная">${brandImg('s')}<span class="r3-rt">MADARIJ</span></a><button type="button" class="r3-rsearch" data-cs-open aria-label="Поиск" title="Поиск">${I('i-search')}<span class="r3-rt">Поиск</span></button>${items.map(([id,t,ic])=>`<a href="#" data-r3="${id}"${cur===id?' class="on"':''} aria-label="${t}" title="${t}">${I(ic)}<span class="r3-rt">${t}</span></a>`).join('')}${S.viewAs?'':`<button type="button" class="r3-rsearch r3-rout" data-act="logout" aria-label="Выйти" title="Выйти">${I('i-exit')}<span class="r3-rt">Выйти</span></button>`}</nav>`; }
   const P=`img/rd/${th}/`, I=n=>`<img src="${P}${n}.webp" alt="" draggable="false">`;
   const items=[['home','Главная','n-home'],['crs','Курсы','n-crs'],['task','Задания','n-task'],['cal','Календарь','n-cal'],['lib','Библиотека','n-lib'],['msg','Сообщения','n-msg'],['ach','Достижения','n-ach'],['school','Наш центр','crs']];
   return `<nav class="r3-rail r3-rail1 r3-rail1-${th}" aria-label="Разделы">${SIDE_TOG()}<a class="r3-rlogo" href="#" data-r3="home" aria-label="Главная" title="Главная">${brandImg('s')}<span class="r3-rt r3-rb">MADARIJ<small>исламский садик</small></span></a>${items.map(([id,t,ic])=>`<a href="#" data-r3="${id}" aria-label="${t}" title="${t}">${I(ic)}<span class="r3-rt">${t}</span></a>`).join('')}${I('wave').replace('<img','<img class="r3-rwave"')}</nav>`;
@@ -15886,7 +15891,7 @@ function r4View(o){
       <a class="r4-brand" href="#" data-rd="home">${I('logo','r4-logo')}<span><b>MADARIJ</b><small>исламский садик</small></span></a>
       <button type="button" class="r4-search" data-cs-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Поиск</span></button>
       <a class="r4-ib r4-bell" href="#" data-rd="news" aria-label="Объявления">${I('i-bell')}</a>
-      <a class="r4-prof" href="#" data-rd="set">${I('i-user')}<span>Мой профиль</span></a></header>
+      <a class="r4-prof" href="#" data-rd="set">${I('i-user')}<span>Мой профиль</span></a>${S.viewAs?'':`<button type="button" class="r4-prof r4-outb" data-act="logout">${ICON.logout}<span>Выйти</span></button>`}</header>
       <button type="button" class="r4-search r4-msearch" data-cs-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Поиск</span></button>`;
   const drawer = `<div class="rd-drawer r4-drawer${S.rdMenu?' open':''}" data-act="rd-menu"><nav aria-label="Разделы">${tabsAll.map(([id,t,ic])=>`<a href="#" data-rd="${id}"${id===tab?' class="on"':''}>${I(ic)}<span>${t}</span></a>`).join('')}${S.viewAs?'':'<button type="button" class="r4-out" data-act="logout">Выйти</button>'}</nav></div>`;
   const stats = `<div class="r4-card r4-stats">${[['s-book',total,plural(total,'урок','урока','уроков')],['s-books',subs.length+nCrs,plural(subs.length+nCrs,'курс','курса','курсов')],['s-star',stars,plural(stars,'звезда','звезды','звёзд')],['s-clock',hrs,'обучения']].map(([ic,n,t])=>`<div class="r4-st">${I(ic)}<div><b class="tnum">${n}</b><small>${t}</small></div></div>`).join('')}</div>`;
@@ -15921,7 +15926,7 @@ function r4View(o){
     const sub = r3View(Object.assign({}, o, {pages2:pages, only:true, r4:true}));
     body = `<div class="r4-subhead">${hello}${stats}</div>${nav}<div class="r4-sub r3">${sub}</div>`;
   }
-  return `${viewAsBar()}<div class="rd rd3 rd3-${th} r4 rd-t-${tab}"><main class="r4-main">${head}${body}${tab==='home'?installCard():''}</main>${drawer}</div>`;
+  return `${viewAsBar()}<div class="rd rd3 rd3-${th} r4 rd-t-${tab}"><main class="r4-main">${head}${body}</main>${drawer}</div>`;
 }
 
 function viewHubRauda(me, c){
@@ -16104,7 +16109,7 @@ function viewHubRauda(me, c){
         <div class="r2-tools"><button type="button" class="r2-ib" data-cs-open aria-label="Поиск">${i2('i-search')}</button><a class="r2-ib" href="#" data-rd="msg" aria-label="Объявления">${i2('i-bell')}</a>
         <a class="r2-prof" href="#" data-rd="set">${i2('i-user')}<span>Мой<br>профиль</span></a>
         <button type="button" class="r2-burger" data-act="rd-menu" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>`;
-    const inner = tab==='home' ? desk + mob + installCard()
+    const inner = tab==='home' ? desk + mob
       : `<section class="r2-sub">${i2('hero','r2-sub-kid')}<div>${hello}<div class="rd-chips"><span class="c1">${esc(className(c))}</span><span class="c2">${stars} ${plural(stars,'звезда','звезды','звёзд')}</span><span class="c3">${done} из ${total} ${plural(total,'урока','уроков','уроков')}</span></div></div></section>` + (pages2[tab]||'');
     return `${viewAsBar()}<div class="rd rd2 rd-${th} rd2-${th} rd-t-${tab}"><main class="r2-main">${topbar}${inner}</main>
       <div class="rd-drawer${S.rdMenu?' open':''}" data-act="rd-menu"><nav aria-label="Разделы">${tabs2.map(([id,t,ic])=>`<a href="#" data-rd="${id}"${id===tab?' class="on"':''}>${i2(ic)}<span>${t}</span></a>`).join('')}</nav></div></div>`;
@@ -16120,10 +16125,10 @@ function viewHubRauda(me, c){
        <a class="rd-mbrand" href="#" data-rd="home">${im('logo')}<span>MADARIJ</span></a>
        <a class="rd-mprof" href="#" data-rd="set">${JI.user}<span>Мой профиль</span></a><a class="rd-mib" href="#" data-rd="msg" aria-label="Объявления">${JI.bell}</a></div>
      <div class="rd-top"><button type="button" class="rd-search" data-cs-open>${ICON.search}<span>Поиск по платформе...</span></button>
-       <a class="rd-ib" href="#" data-rd="msg" aria-label="Объявления">${JI.bell}</a><a class="rd-prof" href="#" data-rd="set">${JI.user}<span>Мой профиль</span></a></div>
-     ${tab==='home' ? heroHome + dash + installCard() : hero02 + `<div class="rd-card rd-attc"><div class="rd-ch"><h3>Журнал · посещение и домашние задания</h3></div>${attMini(me.id)}</div>` + (pages[tab]||'')}
+       <a class="rd-ib" href="#" data-rd="msg" aria-label="Объявления">${JI.bell}</a><a class="rd-prof" href="#" data-rd="set">${JI.user}<span>Мой профиль</span></a>${S.viewAs?'':`<button type="button" class="rd-prof rd-out" data-act="logout">${ICON.logout}<span>Выйти</span></button>`}</div>
+     ${tab==='home' ? heroHome + dash : hero02 + `<div class="rd-card rd-attc"><div class="rd-ch"><h3>Журнал · посещение и домашние задания</h3></div>${attMini(me.id)}</div>` + (pages[tab]||'')}
    </main>
-   <div class="rd-drawer${S.rdMenu?' open':''}" data-act="rd-menu"><nav aria-label="Разделы">${tabNav.map(([id,t,ic])=>`<a href="#" data-rd="${id}"${id===tab?' class="on"':''}>${im(ic)}<span>${t}</span></a>`).join('')}</nav></div></div>`;
+   <div class="rd-drawer${S.rdMenu?' open':''}" data-act="rd-menu"><nav aria-label="Разделы">${tabNav.map(([id,t,ic])=>`<a href="#" data-rd="${id}"${id===tab?' class="on"':''}>${im(ic)}<span>${t}</span></a>`).join('')}${S.viewAs?'':`<button type="button" class="rd-dout" data-act="logout">${ICON.logout}<span>Выйти</span></button>`}</nav></div></div>`;
 }
 document.addEventListener('click', e=>{ const m=e.target.closest && e.target.closest('[data-act="rd-menu"]'); if(m && (m.classList.contains('rd-burger') || m.classList.contains('r2-burger') || e.target===m)){ S.rdMenu=!S.rdMenu; render(); return; }
   const a=e.target.closest && e.target.closest('[data-rd]'); if(!a) return; e.preventDefault(); S.rdMenu=false; S.rdTab=a.dataset.rd; if(S.rdTab==='school') cnSee(); render(); window.scrollTo(0,0); });
@@ -16133,19 +16138,10 @@ function mountHub(){ rdFitNames(); try{ document.fonts && document.fonts.ready.t
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ L.forEach(a=>a.classList.toggle('on', a.dataset.ch===e.target.id.slice(3))); } }),{rootMargin:'-40% 0px -55% 0px'});
   L.forEach(a=>{ const t=document.getElementById('ch-'+a.dataset.ch); if(t) io.observe(t); a.onclick=ev=>{ ev.preventDefault(); t && t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); }; }); }
 /* --- приложение на телефоне: значок на экране, работает как приложение --- */
-let installEvt = null;
 try{ if(LIVE && location.protocol==='https:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
-window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); installEvt=e; if(S.route==='hub') render(); });
-window.addEventListener('appinstalled', ()=>{ installEvt=null; if(S.route==='hub') render(); });
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); });   /* 19.12 (Меля): «Установить приложение» не предлагаем нигде */
 const isStandalone = () => { try{ return matchMedia('(display-mode: standalone)').matches || navigator.standalone===true; }catch(e){ return false; } };
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-function installCard(){
-  if(!LIVE || isStandalone()) return '';
-  const head = `<span class="ha-ic"><img src="icon-192.png?v=2" alt=""></span><div class="ha-t"><b>Приложение MADARIJ</b>`;
-  if(installEvt) return `<section class="hub-app">${head}<small>Значок на экране телефона: уроки в одно касание.</small></div><button class="btn btn-sun" data-act="hub-install">Установить</button></section>`;
-  if(isIOS()) return `<section class="hub-app">${head}<small>Добавьте значок на экран: в Safari нажмите «Поделиться» внизу, затем «На экран „Домой“».</small></div></section>`;
-  return '';
-}
 document.addEventListener('click', e=>{ if(e.target.closest('[data-act="to-site"]')){ e.preventDefault(); go('site'); try{ scrollTo(0,0); }catch(_){} } });
 document.addEventListener('click', e=>{ const d=e.target.closest && e.target.closest('[data-site]'); if(!d) return; e.preventDefault(); S.sitePage=d.dataset.site; S.siteYear=0; go('site'); try{ scrollTo(0,0); }catch(_){} });
 document.addEventListener('click', e=>{
@@ -16155,7 +16151,6 @@ document.addEventListener('click', e=>{
   if(a==='hub-go'){ const me=actor(); S.courseCtx=null; go(me && me.classId ? 'home' : 'courses'); return; }
   if(a==='hub-subj'){ S.subj=el.dataset.id; S.courseCtx=null; go('home'); return; }
   if(a==='hub-crs'){ S.courseCtx=null; go('courses'); return; }
-  if(a==='hub-install' && installEvt){ installEvt.prompt(); installEvt.userChoice.finally(()=>{ installEvt=null; render(); }); return; }
 });
 
 /* --- админка: объявления --- */
