@@ -9589,8 +9589,10 @@ function kRepeat(root, s, next){
   root.innerHTML = kAsk(s.say) + `<div class="k-card k-dua"><span class="ar" lang="ar">${s.ar}</span><b>${esc(s.tr)}</b><p>${esc(s.ru)}</p></div>
     <div class="k-foot"><button class="k-spk big" data-say aria-label="Послушать ещё раз">${ICON.spk}</button>
     <button class="k-go" data-go aria-label="Я повторил">${ICON.check}<span>Повторили!</span></button></div>`;
-  say(s.say); stepProg(.5); pointAt($('[data-go]',root), 9000);
-  kBind(root, ()=>s.say, e=>{ if(e.target.closest('[data-go]')){ say(kPraise()); next(); } });
+  /* 19.12 (Меля): после русской фразы само ду‘а звучит арабским голосом Сары */
+  const full = () => VOICE.files[s.ar] && !(VOICE.parts[s.say]||[]).some(x=>x.startsWith('ar:') && x!=='ar:ﷺ') ? [s.say, 'ar:'+s.ar] : s.say;
+  say(full()); stepProg(.5); pointAt($('[data-go]',root), 9000);
+  kBind(root, full, e=>{ if(e.target.closest('[data-go]')){ say(kPraise()); next(); } });
 }
 
 
