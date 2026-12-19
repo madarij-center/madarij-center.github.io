@@ -63,4 +63,5 @@ for(const it of list){
 }
 fs.writeFileSync(idxPath, JSON.stringify(index));
 console.log(`Готово: новых ${made}, пропущено ${skipped}, ошибок ${failed}, списано символов (по ответу сервиса): ${chars||'нет данных'}`);
+try{ const u=await (await fetch('https://api.elevenlabs.io/v1/user/subscription',{headers:{'xi-api-key':KEY}})).json(); console.log('кредиты:',u.character_count,'из',u.character_limit); }catch(e){}
 if(failed && !made) process.exit(1);
