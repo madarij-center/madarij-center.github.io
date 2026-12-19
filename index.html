@@ -16905,6 +16905,7 @@ async function liveSendCode(email, again){
   }catch(e){
     S.busy = false; const t = (e.message||'') + ' ' + JSON.stringify(e.data||'');
     const msg = /saving new user|not_in_school|signups not allowed|not allowed/i.test(t) ? NO_ACCESS
+      : /email rate limit/i.test(t) ? 'Сейчас входит много людей, и письма временно не отправляются. Попробуйте через несколько минут. Если не поможет, напишите администратору.'
       : (e.status===429 || /security purposes|rate limit/i.test(t)) ? 'Код уже отправлен недавно. Подождите минуту и попробуйте снова.'
       : /validate email|invalid format|email_address_invalid/i.test(t) ? 'Проверьте почту: в ней лишний знак. Сотрите и наберите её заново.'
       : /sending|smtp|email/i.test(t) ? 'Не получилось отправить письмо. Сообщите администратору: ошибка отправки почты.'
@@ -16929,7 +16930,7 @@ async function liveLogout(){
   await SB.logout(); SNAP = null;
   DB.users = []; DB.progress = {}; DB.journal = {};
   let last = ''; try{ last = localStorage.getItem('alh_last_email') || ''; }catch(_){}
-  S.me = null; S.viewAs = null; go('login', { loginEmail:last, loginErr:'', codeErr:'' });
+  S.me = null; S.viewAs = null; S.sitePage = 'home'; S.siteSearch = false; go('site', { loginEmail:last, loginErr:'', codeErr:'' }); try{ scrollTo(0,0); }catch(_){} postsLoad();   // 19.12 (Меля): после выхода — главная
 }
 /*SITE-JS-START*/
 /* ---------- Публичный сайт: главная, отделы, преподавательницы ---------- */
