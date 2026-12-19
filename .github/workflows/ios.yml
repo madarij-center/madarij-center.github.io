@@ -33,7 +33,7 @@ jobs:
       - name: Xcode
         run: |
           # новый репозиторий считает запуски с 1, а Apple нужен номер больше прежних
-          echo "BUILD_NO=$((RUN_NO + 100))" >> $GITHUB_ENV
+          echo "BUILD_NO=$((RUN_NO + 120))" >> $GITHUB_ENV
           ls -d /Applications/Xcode*.app
           # Apple принимает только сборки из Xcode 26 и новее — берём самую новую
           X=$(ls -d /Applications/Xcode_[0-9]*.app | grep -vi beta | sort -V | tail -1)
@@ -56,6 +56,10 @@ jobs:
           PB=/usr/libexec/PlistBuddy
           $PB -c "Add :ITSAppUsesNonExemptEncryption bool false" Info.plist || $PB -c "Set :ITSAppUsesNonExemptEncryption false" Info.plist
           $PB -c "Set :CFBundleDisplayName MADARIJ" Info.plist || $PB -c "Add :CFBundleDisplayName string MADARIJ" Info.plist
+          # запись чтения («Эхо», «Лесенка») и выбор фото: без этих строк iPhone не даёт доступ
+          $PB -c "Add :NSMicrophoneUsageDescription string Микрофон нужен, чтобы ученик записал своё чтение и отправил его учителю." Info.plist
+          $PB -c "Add :NSCameraUsageDescription string Камера нужна, только если вы сами решите сфотографировать и приложить картинку." Info.plist
+          $PB -c "Add :NSPhotoLibraryUsageDescription string Доступ к фото нужен, только если вы сами решите приложить картинку." Info.plist
           $PB -c "Delete :UISupportedInterfaceOrientations~ipad" Info.plist || true
           $PB -c "Add :UIRequiresFullScreen bool true" Info.plist || true
       - name: Ключ App Store Connect
