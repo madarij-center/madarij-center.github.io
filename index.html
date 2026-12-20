@@ -16893,7 +16893,7 @@ async function liveEnter(){
   const id = await loadAll();
   S.me = id; S.viewAs = null; S.adminTab = 'overview'; S.tq = 0; S.busy = false;
   const u = user(id); if(u.role==='student') u.last = new Date().toISOString();
-  if(postHash()){ S.sitePage='post'; S.postId=postHash(); S.postFrom='cab'; go('site'); } else go('home');
+  if(postHash()){ S.sitePage='post'; S.postId=postHash(); S.postFrom='cab'; go('site'); } else if(siteHash()){ S.sitePage=siteHash(); siteHashDone(); go('site'); } else go('home');
   notesStart(); POSTS_ST=''; postsLoad();
 }
 const NO_ACCESS = 'Доступ закрыт. Этой почты нет в журнале центра. Обратитесь к администратору MADARIJ.';
@@ -17536,8 +17536,14 @@ function siteDep(k){
   <section class="sx-cta-band sx-on-dark"><div class="sx-wrap"><div style="display:flex;flex-direction:column;gap:12px;max-width:640px" data-rv><span class="sx-eyebrow sx-gold">Контакты</span><h2 class="sx-disp sx-h2">Запись — через администратора</h2>${d.channel?`<a class="sx-lnk" href="${d.channel}" target="_blank" rel="noopener">Информационный канал: ${d.channelLabel}</a>`:''}<a class="sx-lnk" href="${d.admin}" target="_blank" rel="noopener">Администратор: ${d.adminLabel}</a></div>
     <a class="sx-btn sx-btn-gold" href="${d.admin}" target="_blank" rel="noopener" style="min-height:58px;padding:0 32px;font-size:16px" data-rv>Написать администратору ${SI.arrow}</a></div></section>`;
 }
-/* Садик и мадраса: пока стоят готовые сайты отделов как есть (Джамиля потом переделает в новом стиле) */
-const SITE_EMBED = { sadik:'sites/rauda/index.html', madrasa:'sites/madrasa/index.html' };
+/* Мадраса: пока стоит готовый сайт отдела как есть (Джамиля потом переделает в новом стиле) */
+const SITE_EMBED = { madrasa:'sites/madrasa/index.html' };
+/* 20.12 (Меля): Рауда — новые страницы дизайнера (главная, Основное обучение, Сира). Открываются целиком, не в рамке: в рамке ломаются анимации по прокрутке */
+const SITE_OPEN = { sadik:'sites/rauda/index.html' };
+/* Ссылка с этих страниц на раздел сайта: /#s=home, /#s=madrasa, /#s=markaz, /#s=journal */
+const siteHash = () => { const m=/^#s=(home|about|dirs|madrasa|markaz|learn|teachers|library|journal|news)$/.exec(location.hash||''); return m?m[1]:''; };
+function siteHashDone(){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){} }
+window.addEventListener('hashchange',()=>{ const p=siteHash(); if(p && ['site','hub','login','home'].includes(S.route)){ siteHashDone(); S.sitePage=p; go('site'); } });
 function siteEmbed(k){
   return `<div class="sx-embed-bar"><div class="sx-wrap"><button type="button" class="sx-back" data-sp="home">${SI.back} На главную</button></div></div>
   <iframe class="sx-embed" src="${SITE_EMBED[k]}" title="${esc(SITE.deps[k].full)}" loading="eager" onload="siteEmbedFit(this)"></iframe>`;
@@ -17568,7 +17574,8 @@ function siteTeachers(){
   ${siteContacts()}`;
 }
 function viewSite(){
-  const p = S.sitePage || 'home';
+  let p = S.sitePage || 'home';
+  if(SITE_OPEN[p]){ const u=SITE_OPEN[p]; p = S.sitePage = 'home'; setTimeout(()=>{ location.href = u; }, 0); }
   const SP = {news:siteNews, journal:siteJournal, library:siteLibrary, post:sitePost, about:siteAbout, dirs:siteDirs};
   const body = p==='home' ? siteHome() : p==='teachers' ? siteTeachers() : SP[p] ? SP[p]() : SITE_STUB[p] ? siteStub(p) : SITE_EMBED[p] ? siteEmbed(p) : siteDep(p);
   return `<div class="site">${siteHeader(p)}<main class="site-page" id="site-page">${body}</main>${siteFooter()}</div>`;
@@ -18744,6 +18751,7 @@ if(!LIVE){ try{
 
 async function boot(){
   const wantPost = postHash(); if(wantPost){ S.sitePage='post'; S.postId=wantPost; }
+  const wantSite = siteHash(); if(wantSite) S.sitePage = wantSite;
   if(!LIVE){ S.me='a0'; S.route='site'; render(); return; }   // демо: открывается главная, «Войти» — сразу в админку
 
   SEED = clone({ classes:DB.classes, subjects:DB.subjects, schedule:DB.schedule, holidays:DB.holidays, quarters:DB.quarters, access:{}, cancels:{}, courses:[], news:[],
@@ -18757,6 +18765,7 @@ async function boot(){
     catch(e){ if(e.code==='no_access') S.loginErr = NO_ACCESS; if(e.status===400 || e.status===401 || e.code==='no_access') await SB.logout();
       else if(!e.status){ S.loginErr = 'Нет связи с сервером. Проверьте интернет и обновите страницу.'; } }
   }
+  if(siteHash()) siteHashDone();
   S.route = S.loginErr ? 'login' : 'site'; render(); postsLoad();   // 19.12: без входа первой открывается главная
 }
 boot();

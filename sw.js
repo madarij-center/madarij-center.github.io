@@ -13,7 +13,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(CACHE).then(async c => { const hit = await c.match(req); if(hit) return hit;
       const r = await fetch(req); if(r.ok) c.put(req, r.clone()); return r; }));
   } else {
-    e.respondWith(fetch(req).then(r => { if(r.ok && (req.mode==='navigate')){ const cp=r.clone(); caches.open(CACHE).then(c=>c.put('./', cp)); } return r; })
+    e.respondWith(fetch(req).then(r => { if(r.ok && (req.mode==='navigate')){ const cp=r.clone(); caches.open(CACHE).then(c=>c.put(url.pathname.includes('/sites/') ? req : './', cp)); } return r; })
       .catch(async () => (await caches.match(req)) || (req.mode==='navigate' ? caches.match('./') : Response.error())));
   }
 });
