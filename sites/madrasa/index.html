@@ -154,8 +154,8 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
 .dk-btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.18),0 16px 26px -12px rgba(12,66,77,.8)}
 .dk-btn-s{padding:13px 22px;font-size:15.5px;margin-left:8px}
 /* герой */
-.dk-hero{position:relative;padding:56px 0 96px;background:linear-gradient(180deg,#FFF0E5 0,#FFF0E5 30%,#F8E8DB 100%)}
-.dk-hg{display:grid;grid-template-columns:.92fr 1.2fr;gap:28px;align-items:end}
+.dk-hero{position:relative;padding:52px 0 110px;background:linear-gradient(180deg,#FFF0E5 0,#FFF0E5 30%,#F8E8DB 100%)}
+.dk-hg{display:grid;grid-template-columns:1fr 1.02fr;gap:56px;align-items:center}
 .dk-pill{display:inline-block;padding:9px 20px;border-radius:999px;background:#F6E3D2;box-shadow:inset 0 1px 0 #fff,0 3px 8px -4px rgba(120,70,40,.25);font:500 15px/1 Lora,Georgia,serif;color:#3D4A4C;margin-bottom:22px}
 .dk-hero h1{font-size:clamp(40px,3.7vw,54px);line-height:1.12}
 .dk-hero h1 em{display:block;font-style:normal;font-size:1.72em;line-height:1.05;margin-top:6px}
@@ -163,8 +163,11 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
 .dk-box{display:flex;align-items:center;gap:20px;padding:20px 24px;margin-bottom:32px;border-radius:20px;background:rgba(255,250,244,.75);border:1px solid rgba(160,120,90,.18);box-shadow:0 10px 24px -18px rgba(120,70,40,.4)}
 .dk-box img{width:84px;flex:none}
 .dk-box p{margin:0;font-size:16.5px}
-.dk-hi{position:relative}
-.dk-hi{margin-right:calc(-1 * max(48px,(100vw - 1180px)/2));margin-bottom:-70px;margin-left:-40px}.dk-hill{width:100%}
+.dk-hi{position:relative;padding:12px 12px 12px 0}
+.dk-arch{position:relative;aspect-ratio:1.2;border-radius:50% 50% 34px 34px/40% 40% 34px 34px;overflow:hidden;background:radial-gradient(120% 70% at 50% 18%,#FFF8EF 0,#FAEEE1 48%,#F6E7D8 100%);box-shadow:0 0 0 10px #FFF6EC,0 0 0 11px rgba(190,150,110,.28),0 34px 60px -30px rgba(110,60,30,.45)}
+.dk-arch::before{content:"";position:absolute;inset:0;background:url(img/dk/grain.png);opacity:.3;pointer-events:none}
+.dk-arch .dk-hill{position:absolute;left:-10%;bottom:0;width:122%;max-width:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)}
+.dk-arch-line{position:absolute;inset:16px;border-radius:inherit;border:1.5px solid rgba(201,150,80,.55);pointer-events:none}
 /* разделы-папки */
 .dk-s{position:relative;margin-top:-48px;padding:96px 0 136px;border-radius:44px 44px 0 0;background:var(--bg);box-shadow:0 -14px 30px -18px rgba(70,45,25,.28)}
 .dk-s::before{content:"";position:absolute;inset:0;border-radius:inherit;background:url(img/dk/grain.png);opacity:.5;pointer-events:none}
@@ -260,7 +263,8 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
     <div class="dk-box"><img src="img/book.webp" alt="" width="96" height="66"><p>В Мадрасе MADARIJ дети находят ответы на&nbsp;эти и многие другие вопросы. Нам важно, чтобы, взрослея, они понимали мудрость своей религии и следовали ей по собственному убеждению.</p></div>
     <a class="dk-btn" href="#dk-about" data-dk="dk-about">Познакомиться с Мадрасой <span aria-hidden="true">↓</span></a>
   </div>
-  <div class="dk-hi"><img class="dk-hill" src="img/dk/hero.webp" alt="" width="852" height="530" fetchpriority="high"></div>
+  <div class="dk-hi"><div class="dk-arch"><img class="dk-hill" src="img/dk/hero2.webp" alt="Дорога-лестница через холмы к мечети" width="1704" height="784" fetchpriority="high"><i class="dk-arch-line" aria-hidden="true"></i></div>
+  </div>
 </div></section>
 
 <div class="dk-anc" data-for="dk-about"></div>
