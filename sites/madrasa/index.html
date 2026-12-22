@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F3E9DF">
 <title>Мадраса MADARIJ — онлайн-мадраса для детей</title>
-<link rel="preload" href="img/sec1.webp" as="image">
+<link rel="preload" href="img/sec1.webp" as="image" media="(max-width:999px)">
 <style>@font-face{font-family:Lora;font-weight:500;font-style:normal;font-display:swap;src:url(fonts/lora-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Lora;font-weight:500;font-style:normal;font-display:swap;src:url(fonts/lora-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
 @font-face{font-family:Lora;font-weight:600;font-style:normal;font-display:swap;src:url(fonts/lora-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -116,40 +116,246 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
 .hbtn span{font-size:calc(var(--W)*0.044)}
 /* логотип: подпись с картинки скрыта, ниже — своя (своя подпись) */
 .clipl{display:block;aspect-ratio:1170/728;object-fit:cover;object-position:top}
-.foot p.tagl,p.tagl{margin:.2em 0 .9em;font:600 12px/1.2 "Golos Text",Golos,Montserrat,sans-serif;letter-spacing:.22em;text-align:center}
 .bk{position:absolute;left:0;top:0;height:100%;width:24px;display:flex;align-items:center;justify-content:center;color:#1E3D49;z-index:2}
 .home{left:24px!important;width:calc(45% - 24px)!important}
 .rvb{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:999px;background:#1E4D56;color:#fff;text-decoration:none;font-weight:600}
+.envg .lb{font-size:calc(var(--W)*0.034);white-space:nowrap;left:4%;right:4%}
+.dim{will-change:opacity}
+.sec{contain:layout style}
+.lfc{justify-content:center!important}.lfa{color:#093A44;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px;font-weight:600}
+.dim[style]{-webkit-mask:var(--mt) 0 0/100% auto no-repeat,linear-gradient(#000,#000) 0 calc(var(--W)*var(--mr))/100% 100% no-repeat;mask:var(--mt) 0 0/100% auto no-repeat,linear-gradient(#000,#000) 0 calc(var(--W)*var(--mr))/100% 100% no-repeat}
+/* ===== компьютерная версия главной Мадрасы (от 1000px) ===== */
+.dk{display:none}
+@media (min-width:1000px){
+  .hdr,.col,.final,#menu{display:none!important}
+  html,body{background:#FFF0E5}
+  .dk{display:block;--ink:#0B3A44;--terra:#C2643A;color:var(--ink);font-family:Golos,system-ui,sans-serif;overflow:clip}
+}
+.dk-w{width:min(1180px,calc(100% - 96px));margin:0 auto;position:relative}
+.dk h1,.dk h2,.dk h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);margin:0;letter-spacing:-.005em}
+.dk h1 em,.dk h2 em{font-style:italic;color:var(--terra)}
+.dk h2{font-size:clamp(38px,3.4vw,50px);line-height:1.12;margin-bottom:26px}
+.dk p{font-size:18px;line-height:1.6;margin:0 0 16px;color:#1F3C42}
+.dk a{color:inherit;text-decoration:none}
+.dk img{display:block;max-width:100%;height:auto}
+/* шапка */
+.dk-h{position:sticky;top:0;z-index:50;background:rgba(255,240,229,.94);border-bottom:1px solid rgba(11,58,68,.08)}
+@supports (backdrop-filter:blur(8px)){.dk-h{background:rgba(255,240,229,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}}
+.dk-hin{display:flex;align-items:center;gap:26px;height:78px}
+.dk-back{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-left:-10px;border-radius:50%;color:var(--ink);transition:background .2s}
+.dk-back:hover{background:rgba(11,58,68,.07)}
+.dk-back svg{width:20px;height:20px}
+.dk-logo{font:500 23px/1 Lora,Georgia,serif;letter-spacing:.34em;color:var(--ink);margin-left:-14px}
+.dk-nav{display:flex;gap:4px;margin-left:auto}
+.dk-nav a{white-space:nowrap;padding:10px 13px;border-radius:999px;font-size:15.5px;color:#24474E;transition:background .2s,color .2s}
+.dk-nav a:hover{background:rgba(11,58,68,.07);color:var(--ink)}
+/* кнопка */
+.dk-btn{display:inline-flex;align-items:center;gap:10px;padding:17px 32px;border-radius:999px;background:linear-gradient(180deg,#165C68,#0C424D);color:#F5EFE6!important;font:500 18px/1 Golos,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.18),0 12px 22px -12px rgba(12,66,77,.75);transition:transform .2s,box-shadow .2s}
+.dk-btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.18),0 16px 26px -12px rgba(12,66,77,.8)}
+.dk-btn-s{padding:13px 22px;font-size:15.5px;margin-left:8px}
+/* герой */
+.dk-hero{position:relative;padding:56px 0 96px;background:linear-gradient(180deg,#FFF0E5 0,#FFF0E5 30%,#F8E8DB 100%)}
+.dk-hg{display:grid;grid-template-columns:.92fr 1.2fr;gap:28px;align-items:end}
+.dk-pill{display:inline-block;padding:9px 20px;border-radius:999px;background:#F6E3D2;box-shadow:inset 0 1px 0 #fff,0 3px 8px -4px rgba(120,70,40,.25);font:500 15px/1 Lora,Georgia,serif;color:#3D4A4C;margin-bottom:22px}
+.dk-hero h1{font-size:clamp(40px,3.7vw,54px);line-height:1.12}
+.dk-hero h1 em{display:block;font-style:normal;font-size:1.72em;line-height:1.05;margin-top:6px}
+.dk-q{font:italic 500 20px/1.5 Lora,Georgia,serif!important;color:#1F3C42;margin:22px 0 24px!important}
+.dk-box{display:flex;align-items:center;gap:20px;padding:20px 24px;margin-bottom:32px;border-radius:20px;background:rgba(255,250,244,.75);border:1px solid rgba(160,120,90,.18);box-shadow:0 10px 24px -18px rgba(120,70,40,.4)}
+.dk-box img{width:84px;flex:none}
+.dk-box p{margin:0;font-size:16.5px}
+.dk-hi{position:relative}
+.dk-hi{margin-right:calc(-1 * max(48px,(100vw - 1180px)/2));margin-bottom:-70px;margin-left:-40px}.dk-hill{width:100%}
+/* разделы-папки */
+.dk-s{position:relative;margin-top:-48px;padding:96px 0 136px;border-radius:44px 44px 0 0;background:var(--bg);box-shadow:0 -14px 30px -18px rgba(70,45,25,.28)}
+.dk-s::before{content:"";position:absolute;inset:0;border-radius:inherit;background:url(img/dk/grain.png);opacity:.5;pointer-events:none}
+.dk-s>.dk-w{z-index:1}
+.dk-tab{position:absolute;z-index:1;top:-30px;left:max(48px,calc(50% - 590px));height:46px;padding:0 30px;display:flex;align-items:center;border-radius:20px 20px 0 0;background:var(--bg);font:500 19px/1 Lora,Georgia,serif;color:var(--ink);box-shadow:0 -10px 20px -14px rgba(70,45,25,.3)}
+.dk-blue{--bg:#C1D9E5}.dk-salmon{--bg:#FDD4BB}.dk-green{--bg:#DFE8CC}.dk-sky{--bg:#C8E4F1}.dk-yellow{--bg:#FEEDBC}.dk-peach{--bg:#FCDDCA}
+.dk-g2{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.dk-rev>:first-child{order:0}
+.dk-ill img{width:100%}
+.dk-goal{position:relative;margin-top:28px;padding:30px 34px 28px;background:url(img/card.webp) 0 0/100% 100%;filter:drop-shadow(0 10px 14px rgba(40,60,70,.12))}
+.dk-goal p{margin:0;font-size:17.5px}
+.dk-goal em{font:italic 500 22px Lora,Georgia,serif;color:var(--terra)}
+/* курсы */
+.dk-cards{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:8px}
+.dk-card{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:8px;padding:18px 30px 18px 14px;border-radius:28px;background:var(--cb);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 28px -22px rgba(90,50,30,.55);transition:transform .25s,box-shadow .25s}
+.dk-card:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 22px 34px -22px rgba(90,50,30,.6)}
+.dk-card img{width:100%;transition:transform .4s}
+.dk-card:hover img{transform:scale(1.04) rotate(-1deg)}
+.dk-card h3{font-size:27px;line-height:1.15;margin-bottom:10px}
+.dk-card p{font-size:16px;line-height:1.5;margin-bottom:14px}
+.dk-more{font-size:15.5px;font-weight:500;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+/* работы */
+.dk-head{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:34px}
+.dk-head h2{margin:0}
+.dk-head p{margin:0}
+.dk-rope{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding-top:6px}
+.dk-cord{position:absolute;left:-60px;right:-60px;top:0;width:calc(100% + 120px);height:40px}
+.dk-wk{position:relative;display:block;transform:rotate(var(--r));transform-origin:50% 0;transition:transform .35s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 12px 14px rgba(50,60,30,.18))}
+.dk-wk:hover{transform:rotate(0) translateY(-6px)}
+.dk-wk img{width:100%;border-radius:4px}
+/* отзывы */
+.dk-envs{position:relative;height:470px;margin-top:30px}
+.dk-env{position:absolute;width:60%}
+.dk-env.e1{left:2%;top:70px;transform:rotate(-3deg)}
+.dk-env.e2{right:0;top:260px;transform:rotate(2.5deg)}
+.dk-let{position:absolute;left:9%;right:9%;top:-58%;aspect-ratio:594/460;background-size:100% 100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding-top:15%;transition:transform .5s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 6px 10px rgba(60,40,20,.1))}
+.dk-env:hover .dk-let{transform:translateY(-22px)}
+.dk-let b{font:600 28px/1 Lora,Georgia,serif;color:#093A44}
+.dk-let span{font:italic 500 17px/1 Lora,Georgia,serif;color:var(--terra)}
+.dk-env img{position:relative;width:100%}
+/* семья */
+.dk-fam{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.dk-fc{position:relative;display:flex;flex-direction:column;padding:16px 28px 30px;border-radius:28px;background:var(--cb);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 28px -22px rgba(90,50,30,.55);transition:transform .25s,box-shadow .25s}
+.dk-fc:hover{transform:translateY(-4px)}
+.dk-fc img{width:78%;margin:0 auto 10px;transition:transform .4s}
+.dk-fc:hover img{transform:scale(1.05)}
+.dk-fc h3{font-size:26px;line-height:1.15;margin-bottom:8px}
+.dk-fc p{font-size:16px;margin:0;padding-right:34px}
+.dk-fc i{position:absolute;right:26px;bottom:24px;font:400 26px/1 Golos,sans-serif;font-style:normal;color:var(--ink);transition:transform .25s}
+.dk-fc:hover i{transform:translate(3px,-3px)}
+/* финал */
+.dk-final{position:relative;margin-top:-48px;padding:110px 0 40px;border-radius:44px 44px 0 0;background:url(img/peach.jpg) 0 0/887px auto;box-shadow:0 -14px 30px -18px rgba(70,45,25,.28)}
+.dk-final h2{font-size:clamp(36px,3.1vw,46px)}
+.dk-ayah{padding:56px 54px 48px;background:url(img/card.webp) 0 0/100% 100%;text-align:center;filter:drop-shadow(0 14px 18px rgba(90,50,30,.14))}
+.dk-ayah .ar{font:700 34px/1.9 Amiri,serif;color:var(--ink);margin:0 0 14px}
+.dk-ayah .ayr{font:italic 500 18px/1.55 Lora,Georgia,serif;color:#3A3029;margin:0 0 14px}
+.dk-ayah .ays{font-size:15px;font-weight:600;color:var(--terra);margin:0}
+.dk-foot{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:80px}
+.dk-foot img{width:230px}
+.dk-foot small{font-size:13px;letter-spacing:.08em;color:#5B6A6C}
+/* появление */
+.dk-js .dk-rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.dk-js .dk-rv.in{opacity:1;transform:none}
+.dk-cards .dk-rv:nth-child(2),.dk-fam .dk-rv:nth-child(2){transition-delay:.08s}
+.dk-cards .dk-rv:nth-child(3),.dk-fam .dk-rv:nth-child(3){transition-delay:.16s}
+.dk-cards .dk-rv:nth-child(4){transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){.dk-js .dk-rv{opacity:1;transform:none;transition:none}}
+@media (min-width:1000px) and (max-width:1180px){.dk-nav a{padding:9px 9px;font-size:14.5px}.dk-hin{gap:16px}.dk-btn-s{padding:12px 16px;font-size:14.5px}.dk-card{grid-template-columns:40% 1fr;padding-right:22px}.dk-card h3{font-size:24px}}
+@media (min-width:1000px) and (max-width:1150px){.dk-nav a:nth-child(n+5){display:none}}
 </style></head>
 <body>
+<div class="dk" id="dk">
+<header class="dk-h"><div class="dk-w dk-hin">
+  <a class="dk-back" href="../../#s=home" aria-label="На главный сайт MADARIJ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="dk-logo" href="#dk-top" data-dk="dk-top">MADARIJ</a>
+  <nav class="dk-nav" aria-label="Разделы"><a href="#dk-about" data-dk="dk-about">О мадрасе</a><a href="#dk-courses" data-dk="dk-courses">Курсы</a><a href="#dk-works" data-dk="dk-works">Работы учеников</a><a href="#dk-reviews" data-dk="dk-reviews">Отзывы</a><a href="#dk-articles" data-dk="dk-articles">Статьи</a><a href="#dk-family" data-dk="dk-family">Для всей семьи</a></nav>
+  <a class="dk-btn dk-btn-s" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener">Связаться с менеджером</a>
+</div></header>
+
+<section class="dk-hero" id="dk-top"><div class="dk-w dk-hg">
+  <div class="dk-ht">
+    <span class="dk-pill">Для детей от 8 лет</span>
+    <h1>А знает ли ваш ребёнок, почему он исповедует <em>Ислам?</em></h1>
+    <p class="dk-q">Для чего Аллах создал нас?<br>Почему мы поклоняемся только Ему?<br>Для чего совершаем намаз?</p>
+    <div class="dk-box"><img src="img/book.webp" alt="" width="96" height="66"><p>В Мадрасе MADARIJ дети находят ответы на&nbsp;эти и многие другие вопросы. Нам важно, чтобы, взрослея, они понимали мудрость своей религии и следовали ей по собственному убеждению.</p></div>
+    <a class="dk-btn" href="#dk-about" data-dk="dk-about">Познакомиться с Мадрасой <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="dk-hi"><img class="dk-hill" src="img/dk/hero.webp" alt="" width="852" height="530" fetchpriority="high"></div>
+</div></section>
+
+<section class="dk-s dk-blue" id="dk-about" style="z-index:2"><span class="dk-tab">О мадрасе</span><div class="dk-w dk-g2">
+  <div class="dk-rv">
+    <h2>Кто мы и каковы <em>наши цели?</em></h2>
+    <p>Почему ребёнок знает, как совершать намаз, но без напоминания мамы его оставляет? Возможно, ему так и не объяснили, для чего он совершает намаз и перед Кем предстаёт пять раз в день.</p>
+    <p>В Мадрасе MADARIJ собралась команда преподавательниц, обладающих шариатскими и педагогическими знаниями, с опытом работы с детьми.</p>
+    <div class="dk-goal"><p><em>Наша цель —</em> чтобы наши дети понимали свою религию, полюбили её и самостоятельно стремились поступать в соответствии с полученными знаниями, даже когда мамы нет рядом.</p></div>
+  </div>
+  <div class="dk-rv dk-ill"><img src="img/dk/arch.webp" alt="" width="792" height="372" loading="lazy"></div>
+</div></section>
+
+<section class="dk-s dk-salmon" id="dk-courses" style="z-index:3"><span class="dk-tab">Курсы</span><div class="dk-w">
+  <h2 class="dk-rv">Выберите путь обучения <em>вашего ребёнка</em></h2>
+  <div class="dk-cards">
+    <a class="dk-card dk-rv" href="obuchenie/index.html" style="--cb:#CDE3EF"><img src="img/dk/c1.webp" alt="" width="328" height="300" loading="lazy"><div><h3>Основное обучение</h3><p>Последовательное обучение по классам: от первых основ к более глубокому пониманию религии.</p><span class="dk-more">Подробнее о классах →</span></div></a>
+    <a class="dk-card dk-rv" href="sira/index.html" style="--cb:#F8E0CB"><img src="img/dk/c2.webp" alt="" width="335" height="292" loading="lazy"><div><h3>Сира</h3><p>Жизнь Пророка ﷺ через последовательные уроки и важные события исламской истории.</p><span class="dk-more">Перейти к курсу Сиры →</span></div></a>
+    <a class="dk-card dk-rv" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener" style="--cb:#FDE8C1"><img src="img/dk/c3.webp" alt="" width="335" height="265" loading="lazy"><div><h3>Летний курс</h3><p>Лето с пользой: познавательные занятия, новые знания и интересные задания.</p><span class="dk-more">Узнать о программе →</span></div></a>
+    <a class="dk-card dk-rv" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener" style="--cb:#E1E8D3"><img src="img/dk/c4.webp" alt="" width="335" height="300" loading="lazy"><div><h3>Прекрасные Имена Аллаха</h3><p>Знакомство с Именами Аллаха и их смыслами, чтобы ребёнок лучше узнавал своего Господа и любил Его.</p><span class="dk-more">Перейти к курсу →</span></div></a>
+  </div>
+</div></section>
+
+<section class="dk-s dk-green" id="dk-works" style="z-index:4"><span class="dk-tab">Работы учеников</span><div class="dk-w">
+  <div class="dk-head dk-rv"><h2>Это сделали <em>наши ученики!</em></h2><p>Каждая работа — шаг в обучении, старании и познании. Здесь мы делимся результатами занятий, творческими заданиями и достижениями наших учеников.</p></div>
+  <div class="dk-rope dk-rv">
+    <svg class="dk-cord" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q250 46 500 22 T1000 18" fill="none" stroke="#B7915F" stroke-width="3" stroke-linecap="round"/></svg>
+    <a href="#" class="dk-wk" data-work="0" aria-label="Работа ученика 1" style="--r:-2.5deg"><img src="img/work1.jpg" alt="" width="398" height="459" loading="lazy"></a>
+    <a href="#" class="dk-wk" data-work="1" aria-label="Работа ученика 2" style="--r:1.8deg"><img src="img/work2.jpg" alt="" width="387" height="459" loading="lazy"></a>
+    <a href="#" class="dk-wk" data-work="2" aria-label="Работа ученика 3" style="--r:-1.2deg"><img src="img/work3.jpg" alt="" width="395" height="440" loading="lazy"></a>
+    <a href="#" class="dk-wk" data-work="3" aria-label="Работа ученика 4" style="--r:2.4deg"><img src="img/work4.jpg" alt="" width="382" height="440" loading="lazy"></a>
+  </div>
+</div></section>
+
+<section class="dk-s dk-sky" id="dk-reviews" style="z-index:5"><span class="dk-tab">Отзывы</span><div class="dk-w dk-g2">
+  <div class="dk-rv">
+    <h2>Что говорят <em>родители?</em></h2>
+    <p>Скоро здесь появятся отзывы мам наших учеников, ин ша Аллах.</p>
+    <p>Будем рады, если и вы поделитесь впечатлениями о занятиях.</p>
+    <a class="dk-btn" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener">Оставить отзыв →</a>
+  </div>
+  <div class="dk-rv dk-envs">
+    <div class="dk-env e1"><div class="dk-let" style="background-image:url(img/letter1.webp)"><b>Отзывы мам</b><span>скоро здесь</span></div><img src="img/env1-front.webp" alt="" width="730" height="350" loading="lazy"></div>
+    <div class="dk-env e2"><div class="dk-let" style="background-image:url(img/letter2.webp)"><b>Ваш отзыв</b><span>будем рады</span></div><img src="img/env2-front.webp" alt="" width="730" height="357" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="dk-s dk-yellow" id="dk-articles" style="z-index:6"><span class="dk-tab">Статьи</span><div class="dk-w dk-g2 dk-rev">
+  <div class="dk-rv dk-ill"><img src="img/dk/note.webp" alt="" width="760" height="860" loading="lazy"></div>
+  <div class="dk-rv">
+    <h2>Растим детей <em>с любовью к религии</em></h2>
+    <p>Полезные материалы для родителей о мусульманском воспитании, развитии благого нрава, обучении детей и формировании любви к религии.</p>
+    <a class="dk-btn" href="../../#s=journal">Читать статьи →</a>
+  </div>
+</div></section>
+
+<section class="dk-s dk-peach" id="dk-family" style="z-index:7"><span class="dk-tab">Для всей семьи</span><div class="dk-w">
+  <h2 class="dk-rv">Образование <em>для всей семьи</em></h2>
+  <div class="dk-fam">
+    <a class="dk-fc dk-rv" href="../rauda/index.html" style="--cb:#FDEAB8"><img src="img/dk/f1.webp" alt="" width="398" height="340" loading="lazy"><h3>Онлайн-садик MADARIJ</h3><p>Для детей от 4 до 7 лет.</p><i aria-hidden="true">↗</i></a>
+    <a class="dk-fc dk-rv" href="../../#s=home" style="--cb:#CEDBDC"><img src="img/dk/f2.webp" alt="" width="418" height="345" loading="lazy"><h3>Главный сайт MADARIJ</h3><p>Познакомиться с образовательным центром и всеми направлениями.</p><i aria-hidden="true">↗</i></a>
+    <a class="dk-fc dk-rv" href="../../#s=markaz" style="--cb:#E1E1C0"><img src="img/dk/f3.webp" alt="" width="418" height="333" loading="lazy"><h3>Курсы для мам</h3><p>Познакомиться с программами для взрослых.</p><i aria-hidden="true">↗</i></a>
+  </div>
+</div></section>
+
+<section class="dk-final" style="z-index:8"><div class="dk-w dk-g2">
+  <div class="dk-rv">
+    <h2>Начните путь вашего ребёнка <em>к осознанной вере</em> вместе с Мадрасой MADARIJ</h2>
+    <p>Чтобы ребёнок не просто знал, как поклоняться Аллаху, а понимал, для чего он это делает.</p>
+    <a class="dk-btn" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener">Связаться с менеджером →</a>
+  </div>
+  <div class="dk-rv dk-ayah"><p class="ar" dir="rtl" lang="ar">رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ</p><p class="ayr">«Господи! Сделай меня совершающим молитву (постоянно и надлежащим образом) и из моего потомства. Господь наш! И прими мою мольбу!»</p><p class="ays">Сура «Ибрахим», 40-й аят</p></div>
+</div>
+<footer class="dk-foot"><img class="clipl" src="img/logo-madrasa.webp" alt="MADARIJ" width="1170" height="728" loading="lazy"><small>© MADARIJ</small></footer>
+</section>
+</div>
 <header class="hdr"><img src="img/header.webp" alt="MADARIJ"><button class="burger" aria-label="Меню"></button><a class="home" href="#" data-go="1" aria-label="В начало"></a><a class="bk" href="../../#s=home" aria-label="На главный сайт MADARIJ"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></header>
 <main class="col">
-<div class="anc" id="a1"></div><section class="sec s1" data-n="1" style="--H:2.058685;z-index:1"><img class="bgi" src="img/sec1.webp" alt=""  decoding="async"><div class="hero" style="top:calc(var(--W)*0.457746);height:calc(var(--W)*0.612676)"><p class="hq">Для чего Аллах создал нас?<br>Почему мы поклоняемся только Ему?<br>Для чего совершаем намаз?</p><div class="hbox"><img class="hbook" src="img/book.webp" alt=""><p>В Мадрасе MADARIJ дети находят ответы на&nbsp;эти и многие другие вопросы. Нам важно, чтобы, взрослея, они понимали мудрость своей религии и следовали ей по собственному убеждению.</p></div><a class="btn3d hbtn" href="#" data-go="2"><span>Познакомиться с Мадрасой ↓</span></a></div><a class="hit" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*1.564554);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.205399)" data-go="2" aria-label="О мадрасе"></a><a class="hit" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*1.769953);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.138498)" data-go="3" aria-label="Курсы"></a><a class="hit" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*1.908451);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.150235)" data-go="4" aria-label="Работы учеников"></a><i class="dim" style="-webkit-mask-image:url(img/sec1.webp);mask-image:url(img/sec1.webp)"></i></section>
-<div class="anc" id="a2"></div><section class="sec s2" data-n="2" style="--H:2.092723;margin-top:calc(var(--W)*-0.028169);z-index:2"><img class="bgi" src="img/sec2.webp" alt=""  decoding="async"><span class="arw" style="left:calc(var(--W)*0.894366);top:calc(var(--W)*0.079812);width:calc(var(--W)*0.032864);height:calc(var(--W)*0.042254)"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 2v31M3 24l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="hit tab" data-tab="2" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*0.028169);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.138498)" aria-label="О мадрасе"></a><i class="dim" style="-webkit-mask-image:url(img/sec2.webp);mask-image:url(img/sec2.webp)"></i></section>
-<div class="anc" id="a3"></div><section class="sec s3" data-n="3" style="--H:2.151011;margin-top:calc(var(--W)*-0.192734);z-index:3"><img class="bgi" src="img/sec3.webp" alt="" loading="lazy" decoding="async"><span class="arw" style="left:calc(var(--W)*0.896552);top:calc(var(--W)*0.078478);width:calc(var(--W)*0.030916);height:calc(var(--W)*0.040428)"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 2v31M3 24l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="hit tab" data-tab="3" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*0.028537);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.140309)" aria-label="Курсы"></a><a class="hit" style="left:calc(var(--W)*0.026159);top:calc(var(--W)*0.432818);width:calc(var(--W)*0.948870);height:calc(var(--W)*0.376932)" href="obuchenie/index.html" aria-label="Основное обучение"></a><a class="hit" style="left:calc(var(--W)*0.026159);top:calc(var(--W)*0.837099);width:calc(var(--W)*0.948870);height:calc(var(--W)*0.348395)" href="sira/index.html" aria-label="Сира"></a><a class="hit" style="left:calc(var(--W)*0.026159);top:calc(var(--W)*1.211653);width:calc(var(--W)*0.948870);height:calc(var(--W)*0.342449)" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener" aria-label="Летний курс"></a><a class="hit" style="left:calc(var(--W)*0.026159);top:calc(var(--W)*1.580262);width:calc(var(--W)*0.948870);height:calc(var(--W)*0.401902)" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener" aria-label="Прекрасные имена Аллаха"></a><i class="dim" style="-webkit-mask-image:url(img/sec3.webp);mask-image:url(img/sec3.webp)"></i></section>
-<div class="anc" id="a4"></div><section class="sec s4" data-n="4" style="--H:2.152200;margin-top:calc(var(--W)*-0.172100);z-index:4"><img class="bgi" src="img/sec4.webp" alt="" loading="lazy" decoding="async"><span class="arw" style="left:calc(var(--W)*0.895363);top:calc(var(--W)*0.078478);width:calc(var(--W)*0.030916);height:calc(var(--W)*0.041617)"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 2v31M3 24l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="hit tab" data-tab="4" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*0.028537);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.140309)" aria-label="Работы учеников"></a><a class="hit work" style="left:calc(var(--W)*0.021403);top:calc(var(--W)*0.712247);width:calc(var(--W)*0.473246);height:calc(var(--W)*0.545779)" data-work="0" aria-label="Работа ученика 1"></a><a class="hit work" style="left:calc(var(--W)*0.512485);top:calc(var(--W)*0.712247);width:calc(var(--W)*0.460166);height:calc(var(--W)*0.545779)" data-work="1" aria-label="Работа ученика 2"></a><a class="hit work" style="left:calc(var(--W)*0.021403);top:calc(var(--W)*1.340071);width:calc(var(--W)*0.469679);height:calc(var(--W)*0.523187)" data-work="2" aria-label="Работа ученика 3"></a><a class="hit work" style="left:calc(var(--W)*0.512485);top:calc(var(--W)*1.340071);width:calc(var(--W)*0.454221);height:calc(var(--W)*0.523187)" data-work="3" aria-label="Работа ученика 4"></a><a class="hit work" style="left:calc(var(--W)*0.303210);top:calc(var(--W)*1.904875);width:calc(var(--W)*0.101070);height:calc(var(--W)*0.071344)" data-work="prev" aria-label="Предыдущая работа"></a><a class="hit work" style="left:calc(var(--W)*0.416171);top:calc(var(--W)*1.904875);width:calc(var(--W)*0.166468);height:calc(var(--W)*0.071344)" data-work="0" aria-label="Все работы"></a><a class="hit work" style="left:calc(var(--W)*0.594530);top:calc(var(--W)*1.904875);width:calc(var(--W)*0.107015);height:calc(var(--W)*0.071344)" data-work="1" aria-label="Следующая работа"></a><i class="dim" style="-webkit-mask-image:url(img/sec4.webp);mask-image:url(img/sec4.webp)"></i></section>
-<div class="anc" id="a5"></div><section class="sec s5" data-n="5" style="--H:2.153389;margin-top:calc(var(--W)*-0.171889);z-index:5"><img class="bgi" src="img/sec5.webp" alt="" loading="lazy" decoding="async"><span class="arw" style="left:calc(var(--W)*0.894174);top:calc(var(--W)*0.079667);width:calc(var(--W)*0.030916);height:calc(var(--W)*0.040428)"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 2v31M3 24l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="hit tab" data-tab="5" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*0.028537);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.140309)" aria-label="Отзывы"></a><div class="envg" style="z-index:2" data-start="1">
+<div class="anc" id="a1"></div><section class="sec s1" data-n="1" style="--H:2.058685;z-index:1"><img class="bgi" src="img/sec1.webp" alt=""  decoding="async"><div class="hero" style="top:calc(var(--W)*0.457746);height:calc(var(--W)*0.612676)"><p class="hq">Для чего Аллах создал нас?<br>Почему мы поклоняемся только Ему?<br>Для чего совершаем намаз?</p><div class="hbox"><img class="hbook" src="img/book.webp" alt=""><p>В Мадрасе MADARIJ дети находят ответы на&nbsp;эти и многие другие вопросы. Нам важно, чтобы, взрослея, они понимали мудрость своей религии и следовали ей по собственному убеждению.</p></div><a class="btn3d hbtn" href="#" data-go="2"><span>Познакомиться с Мадрасой ↓</span></a></div><a class="hit" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*1.564554);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.205399)" data-go="2" aria-label="О мадрасе"></a><a class="hit" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*1.769953);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.138498)" data-go="3" aria-label="Курсы"></a><a class="hit" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*1.908451);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.150235)" data-go="4" aria-label="Работы учеников"></a><i class="dim"></i></section>
+<div class="anc" id="a2"></div><section class="sec s2" data-n="2" style="--H:2.092723;margin-top:calc(var(--W)*-0.028169);z-index:2"><img class="bgi" src="img/sec2.webp" alt=""  decoding="async"><span class="arw" style="left:calc(var(--W)*0.894366);top:calc(var(--W)*0.079812);width:calc(var(--W)*0.032864);height:calc(var(--W)*0.042254)"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 2v31M3 24l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="hit tab" data-tab="2" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*0.028169);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.138498)" aria-label="О мадрасе"></a><i class="dim" style="--mt:url(img/m/t2.png);--mr:0.09542"></i></section>
+<div class="anc" id="a3"></div><section class="sec s3" data-n="3" style="--H:2.151011;margin-top:calc(var(--W)*-0.192734);z-index:3"><img class="bgi" src="img/sec3.webp" alt="" decoding="async" fetchpriority="low"><span class="arw" style="left:calc(var(--W)*0.896552);top:calc(var(--W)*0.078478);width:calc(var(--W)*0.030916);height:calc(var(--W)*0.040428)"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 2v31M3 24l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="hit tab" data-tab="3" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*0.028537);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.140309)" aria-label="Курсы"></a><a class="hit" style="left:calc(var(--W)*0.026159);top:calc(var(--W)*0.432818);width:calc(var(--W)*0.948870);height:calc(var(--W)*0.376932)" href="obuchenie/index.html" aria-label="Основное обучение"></a><a class="hit" style="left:calc(var(--W)*0.026159);top:calc(var(--W)*0.837099);width:calc(var(--W)*0.948870);height:calc(var(--W)*0.348395)" href="sira/index.html" aria-label="Сира"></a><a class="hit" style="left:calc(var(--W)*0.026159);top:calc(var(--W)*1.211653);width:calc(var(--W)*0.948870);height:calc(var(--W)*0.342449)" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener" aria-label="Летний курс"></a><a class="hit" style="left:calc(var(--W)*0.026159);top:calc(var(--W)*1.580262);width:calc(var(--W)*0.948870);height:calc(var(--W)*0.401902)" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener" aria-label="Прекрасные имена Аллаха"></a><i class="dim" style="--mt:url(img/m/t3.png);--mr:0.09194"></i></section>
+<div class="anc" id="a4"></div><section class="sec s4" data-n="4" style="--H:2.152200;margin-top:calc(var(--W)*-0.172100);z-index:4"><img class="bgi" src="img/sec4.webp" alt="" decoding="async" fetchpriority="low"><span class="arw" style="left:calc(var(--W)*0.895363);top:calc(var(--W)*0.078478);width:calc(var(--W)*0.030916);height:calc(var(--W)*0.041617)"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 2v31M3 24l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="hit tab" data-tab="4" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*0.028537);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.140309)" aria-label="Работы учеников"></a><a class="hit work" style="left:calc(var(--W)*0.021403);top:calc(var(--W)*0.712247);width:calc(var(--W)*0.473246);height:calc(var(--W)*0.545779)" data-work="0" aria-label="Работа ученика 1"></a><a class="hit work" style="left:calc(var(--W)*0.512485);top:calc(var(--W)*0.712247);width:calc(var(--W)*0.460166);height:calc(var(--W)*0.545779)" data-work="1" aria-label="Работа ученика 2"></a><a class="hit work" style="left:calc(var(--W)*0.021403);top:calc(var(--W)*1.340071);width:calc(var(--W)*0.469679);height:calc(var(--W)*0.523187)" data-work="2" aria-label="Работа ученика 3"></a><a class="hit work" style="left:calc(var(--W)*0.512485);top:calc(var(--W)*1.340071);width:calc(var(--W)*0.454221);height:calc(var(--W)*0.523187)" data-work="3" aria-label="Работа ученика 4"></a><a class="hit work" style="left:calc(var(--W)*0.303210);top:calc(var(--W)*1.904875);width:calc(var(--W)*0.101070);height:calc(var(--W)*0.071344)" data-work="prev" aria-label="Предыдущая работа"></a><a class="hit work" style="left:calc(var(--W)*0.416171);top:calc(var(--W)*1.904875);width:calc(var(--W)*0.166468);height:calc(var(--W)*0.071344)" data-work="0" aria-label="Все работы"></a><a class="hit work" style="left:calc(var(--W)*0.594530);top:calc(var(--W)*1.904875);width:calc(var(--W)*0.107015);height:calc(var(--W)*0.071344)" data-work="1" aria-label="Следующая работа"></a><i class="dim" style="--mt:url(img/m/t4.png);--mr:0.09194"></i></section>
+<div class="anc" id="a5"></div><section class="sec s5" data-n="5" style="--H:2.153389;margin-top:calc(var(--W)*-0.171889);z-index:5"><img class="bgi" src="img/sec5.webp" alt="" decoding="async" fetchpriority="low"><span class="arw" style="left:calc(var(--W)*0.894174);top:calc(var(--W)*0.079667);width:calc(var(--W)*0.030916);height:calc(var(--W)*0.040428)"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 2v31M3 24l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="hit tab" data-tab="5" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*0.028537);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.140309)" aria-label="Отзывы"></a><div class="envg" style="z-index:2" data-start="1">
 <div class="letter" style="left:calc(var(--W)*0.133175);top:calc(var(--W)*0.488704);width:calc(var(--W)*0.706302);height:calc(var(--W)*0.546968);background-image:url(img/letter1.webp)" role="button" tabindex="0" aria-label="Открыть отзыв">
  <div class="lc closed"><span class="lt" style="top:calc(var(--W)*0.173603);left:calc(var(--W)*0.130797);width:calc(var(--W)*0.475624)">Отзыв мамы</span><span class="ll" style="top:calc(var(--W)*0.262782);left:calc(var(--W)*0.130797);width:calc(var(--W)*0.475624)"><u>Прочитать</u> →</span></div>
- <div class="lc open"><span class="lt2" style="top:calc(var(--W)*0.133175)">Отзыв мамы</span><span class="lb" style="top:calc(var(--W)*0.190250)">Здесь отзывы мам</span><span class="lf" style="top:calc(var(--W)*0.287753)"><b class="num">1 из 5</b><span class="dots"></span><u class="nx">Дальше →</u></span></div>
+ <div class="lc open"><span class="lt2" style="top:calc(var(--W)*0.133175)">Отзывы мам</span><span class="lb" style="top:calc(var(--W)*0.190250)">Скоро появятся здесь, ин ша Аллах.</span><span class="lf lfc" style="top:calc(var(--W)*0.268)"><a class="lfa" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener">Оставить отзыв →</a></span></div>
 </div>
 <img class="front" src="img/env1-front.webp" alt="" style="left:calc(var(--W)*0.071344);top:calc(var(--W)*0.673008);width:calc(var(--W)*0.868014);height:calc(var(--W)*0.416171)">
 </div><div class="envg" style="z-index:3" data-start="6">
 <div class="letter" style="left:calc(var(--W)*0.147444);top:calc(var(--W)*1.167658);width:calc(var(--W)*0.713436);height:calc(var(--W)*0.546968);background-image:url(img/letter2.webp)" role="button" tabindex="0" aria-label="Открыть отзыв">
  <div class="lc closed"><span class="lt" style="top:calc(var(--W)*0.173603);left:calc(var(--W)*0.116528);width:calc(var(--W)*0.475624)">Отзыв мамы</span><span class="ll" style="top:calc(var(--W)*0.262782);left:calc(var(--W)*0.116528);width:calc(var(--W)*0.475624)"><u>Прочитать</u> →</span></div>
- <div class="lc open"><span class="lt2" style="top:calc(var(--W)*0.133175)">Отзыв мамы</span><span class="lb" style="top:calc(var(--W)*0.190250)">Здесь отзывы мам</span><span class="lf" style="top:calc(var(--W)*0.287753)"><b class="num">1 из 5</b><span class="dots"></span><u class="nx">Дальше →</u></span></div>
+ <div class="lc open"><span class="lt2" style="top:calc(var(--W)*0.133175)">Ваш отзыв</span><span class="lb" style="top:calc(var(--W)*0.190250)">Будем рады вашим впечатлениям.</span><span class="lf lfc" style="top:calc(var(--W)*0.268)"><a class="lfa" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener">Оставить отзыв →</a></span></div>
 </div>
 <img class="front" src="img/env2-front.webp" alt="" style="left:calc(var(--W)*0.071344);top:calc(var(--W)*1.355529);width:calc(var(--W)*0.868014);height:calc(var(--W)*0.424495)">
-</div><a class="hit" style="left:calc(var(--W)*0.140309);top:calc(var(--W)*1.853746);width:calc(var(--W)*0.718193);height:calc(var(--W)*0.099881)" data-modal="reviews" aria-label="Посмотреть все отзывы"></a><i class="dim" style="-webkit-mask-image:url(img/sec5.webp);mask-image:url(img/sec5.webp)"></i></section>
-<div class="anc" id="a6"></div><section class="sec s6" data-n="6" style="--H:2.154578;margin-top:calc(var(--W)*-0.171878);z-index:6"><img class="bgi" src="img/sec6.webp" alt="" loading="lazy" decoding="async"><span class="arw" style="left:calc(var(--W)*0.894174);top:calc(var(--W)*0.077289);width:calc(var(--W)*0.029727);height:calc(var(--W)*0.041617)"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 2v31M3 24l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="hit tab" data-tab="6" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*0.028537);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.140309)" aria-label="Статьи"></a><a class="hit" style="left:calc(var(--W)*0.137931);top:calc(var(--W)*1.812128);width:calc(var(--W)*0.722949);height:calc(var(--W)*0.110583)" href="../../#s=journal" aria-label="Читать статьи"></a><i class="dim" style="-webkit-mask-image:url(img/sec6.webp);mask-image:url(img/sec6.webp)"></i></section>
-<div class="anc" id="a7"></div><section class="sec s7" data-n="7" style="--H:1.721533;margin-top:calc(var(--W)*-0.193128);z-index:7"><img class="bgi" src="img/sec7.webp" alt="" loading="lazy" decoding="async"><span class="arw" style="left:calc(var(--W)*0.901917);top:calc(var(--W)*0.074408);width:calc(var(--W)*0.028185);height:calc(var(--W)*0.039459)"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 2v31M3 24l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="hit tab" data-tab="7" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*0.027057);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.133033)" aria-label="Образование для всей семьи"></a><a class="hit" style="left:calc(var(--W)*0.022548);top:calc(var(--W)*0.385569);width:calc(var(--W)*0.952649);height:calc(var(--W)*0.414882)" href="../rauda/index.html" aria-label="Онлайн-садик MADARIJ"></a><a class="hit" style="left:calc(var(--W)*0.022548);top:calc(var(--W)*0.830891);width:calc(var(--W)*0.952649);height:calc(var(--W)*0.420519)" href="../../#s=home" aria-label="Главный сайт MADARIJ"></a><a class="hit" style="left:calc(var(--W)*0.022548);top:calc(var(--W)*1.281849);width:calc(var(--W)*0.952649);height:calc(var(--W)*0.405862)" href="../../#s=markaz" aria-label="Курсы для мам"></a><i class="dim" style="-webkit-mask-image:url(img/sec7.webp);mask-image:url(img/sec7.webp)"></i></section>
+</div><a class="hit" style="left:calc(var(--W)*0.140309);top:calc(var(--W)*1.853746);width:calc(var(--W)*0.718193);height:calc(var(--W)*0.099881)" data-modal="reviews" aria-label="Посмотреть все отзывы"></a><i class="dim" style="--mt:url(img/m/t5.png);--mr:0.09312"></i></section>
+<div class="anc" id="a6"></div><section class="sec s6" data-n="6" style="--H:2.154578;margin-top:calc(var(--W)*-0.171878);z-index:6"><img class="bgi" src="img/sec6.webp" alt="" decoding="async" fetchpriority="low"><span class="arw" style="left:calc(var(--W)*0.894174);top:calc(var(--W)*0.077289);width:calc(var(--W)*0.029727);height:calc(var(--W)*0.041617)"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 2v31M3 24l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="hit tab" data-tab="6" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*0.028537);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.140309)" aria-label="Статьи"></a><a class="hit" style="left:calc(var(--W)*0.137931);top:calc(var(--W)*1.812128);width:calc(var(--W)*0.722949);height:calc(var(--W)*0.110583)" href="../../#s=journal" aria-label="Читать статьи"></a><i class="dim" style="--mt:url(img/m/t6.png);--mr:0.09312"></i></section>
+<div class="anc" id="a7"></div><section class="sec s7" data-n="7" style="--H:1.721533;margin-top:calc(var(--W)*-0.193128);z-index:7"><img class="bgi" src="img/sec7.webp" alt="" decoding="async" fetchpriority="low"><span class="arw" style="left:calc(var(--W)*0.901917);top:calc(var(--W)*0.074408);width:calc(var(--W)*0.028185);height:calc(var(--W)*0.039459)"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M12 2v31M3 24l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="hit tab" data-tab="7" style="left:calc(var(--W)*0.000000);top:calc(var(--W)*0.027057);width:calc(var(--W)*1.000000);height:calc(var(--W)*0.133033)" aria-label="Образование для всей семьи"></a><a class="hit" style="left:calc(var(--W)*0.022548);top:calc(var(--W)*0.385569);width:calc(var(--W)*0.952649);height:calc(var(--W)*0.414882)" href="../rauda/index.html" aria-label="Онлайн-садик MADARIJ"></a><a class="hit" style="left:calc(var(--W)*0.022548);top:calc(var(--W)*0.830891);width:calc(var(--W)*0.952649);height:calc(var(--W)*0.420519)" href="../../#s=home" aria-label="Главный сайт MADARIJ"></a><a class="hit" style="left:calc(var(--W)*0.022548);top:calc(var(--W)*1.281849);width:calc(var(--W)*0.952649);height:calc(var(--W)*0.405862)" href="../../#s=markaz" aria-label="Курсы для мам"></a><i class="dim" style="--mt:url(img/m/t7.png);--mr:0.08819"></i></section>
 <div class="final" id="final">
 <div class="flight"><svg class="trail" viewBox="0 0 390 120" preserveAspectRatio="none" aria-hidden="true"><path id="trailp" d="M18 104 C70 110 120 98 150 82 C175 68 168 34 148 34 C126 34 128 72 160 86 C200 102 236 80 262 60" fill="none" stroke="#A9845A" stroke-opacity="0" /><path class="tp" d="M18 104 C70 110 120 98 150 82 C175 68 168 34 148 34 C126 34 128 72 160 86 C200 102 236 80 262 60" fill="none" stroke="#A9845A" stroke-width="1.6" stroke-dasharray="4 4"/></svg><img class="plane" src="img/plane.webp" alt=""></div>
 <h2 class="fh">Начните путь вашего ребёнка <em>к осознанной вере</em> вместе с Мадрасой MADARIJ</h2>
 <p class="fp">Чтобы ребёнок не просто знал, как поклоняться Аллаху, а понимал, для чего он это делает.</p>
 <a class="btn3d" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener"><span>Связаться с менеджером →</span></a>
 <div class="ayah"><p class="ar" dir="rtl" lang="ar">رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ</p><p class="ayr">«Господи! Сделай меня совершающим молитву (постоянно и надлежащим образом) и из моего потомства. Господь наш! И прими мою мольбу!»</p><p class="ays">Сура «Ибрахим», 40-й аят</p></div>
-<div class="foot"><img class="logo clipl" src="img/logo-madrasa.webp" alt="MADARIJ — мадраса для детей от 8 лет"><p class="tagl" style="color:#1E3D49">МАДРАСА ДЛЯ ДЕТЕЙ ОТ 8 ЛЕТ</p><small>© MADARIJ</small></div>
+<div class="foot"><img class="logo clipl" src="img/logo-madrasa.webp" alt="MADARIJ — мадраса для детей от 8 лет"><small>© MADARIJ</small></div>
 </div>
 </main>
 <div class="modal" id="menu" aria-hidden="true"><div class="sheet menu-sheet"><button class="x" aria-label="Закрыть">×</button><nav><a href="#" data-go="2">О мадрасе</a><a href="#" data-go="3">Курсы</a><a href="#" data-go="4">Работы учеников</a><a href="#" data-go="5">Отзывы</a><a href="#" data-go="6">Статьи</a><a href="#" data-go="7">Образование для всей семьи</a><a class="tg" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener">Связаться с менеджером</a></nav></div></div>
@@ -172,8 +378,10 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
   }
   /* ---------- folder stacking ---------- */
   var ticking = false;
+  var lastP = [];
   function update(){
     ticking = false;
+    if (!hdr.getClientRects().length) return; /* компьютерная версия: стопка не нужна */
     var vh = innerHeight, H = hh();
     for (var i = 0; i < secs.length; i++) {
       var s = secs[i], next = secs[i + 1];
@@ -181,8 +389,10 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
       var nt = next.getBoundingClientRect().top;
       var p = Math.min(1, Math.max(0, (vh - nt) / (vh * 0.9)));
       if (!next.classList.contains('final') || true) {
-        s.style.transform = p > 0 ? 'scale(' + (1 - 0.06 * p).toFixed(4) + ')' : '';
-        s.querySelector('.dim').style.opacity = (0.28 * p).toFixed(3);
+        var pr = Math.round(p * 400) / 400;
+        if (lastP[i] !== pr) { lastP[i] = pr;
+          s.style.transform = pr > 0 ? 'scale(' + (1 - 0.06 * pr).toFixed(4) + ')' : '';
+          s.querySelector('.dim').style.opacity = (0.28 * pr).toFixed(3); }
       }
       if (i > 0) s.classList.toggle('up', s.getBoundingClientRect().top <= H + 4);
     }
@@ -230,19 +440,14 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
   document.querySelectorAll('.envg').forEach(function(g){
     var start = +g.dataset.start, k = 0, N = 5, busy = false;
     var letter = g.querySelector('.letter'), front = g.querySelector('.front');
-    var num = g.querySelector('.num'), dots = g.querySelector('.dots');
-    for (var i = 0; i < N; i++) dots.appendChild(document.createElement('i'));
-    function paint(){ num.textContent = 'Отзыв ' + (start + k) + ' из 10';
-      [].forEach.call(dots.children, function(d, j){ d.classList.toggle('on', j === k); }); }
-    paint();
+    function paint(){}
     function step(dir){
       if (busy) return; busy = true;
       g.classList.add('swap');
       setTimeout(function(){ k = (k + dir + N) % N; paint(); g.classList.remove('swap'); setTimeout(function(){ busy = false; }, 500); }, 330);
     }
     letter.addEventListener('click', function(){
-      if (!g.classList.contains('open')) { g.classList.add('open'); return; }
-      step(1);
+      g.classList.toggle('open');
     });
     letter.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); letter.click(); } });
     front.addEventListener('click', function(){ g.classList.toggle('open'); });
@@ -251,7 +456,7 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
     letter.addEventListener('touchend', function(e){
       if (sx === null || !g.classList.contains('open')) return;
       var d = e.changedTouches[0].clientX - sx;
-      if (Math.abs(d) > 40) { e.preventDefault(); step(d < 0 ? 1 : -1); }
+      
       sx = null;
     });
   });
@@ -300,4 +505,14 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
   addEventListener('resize', function(){ if (flown) place(1); });
 })();
 </script>
-</body></html>
+<script>(function(){var d=document.getElementById('dk');if(!d)return;
+var H=function(){var h=d.querySelector('.dk-h');return h?h.offsetHeight:0};
+d.addEventListener('click',function(e){var a=e.target.closest('[data-dk]');if(!a)return;var t=document.getElementById(a.dataset.dk);if(!t)return;e.preventDefault();
+var y=a.dataset.dk==='dk-top'?0:t.getBoundingClientRect().top+scrollY-H()+(t.classList.contains('dk-s')?-30:0);scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+if('IntersectionObserver' in window){d.classList.add('dk-js');var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+d.querySelectorAll('.dk-rv').forEach(function(x){io.observe(x)})}
+})();
+/* картинки разделов декодируем заранее, чтобы прокрутка не дёргалась */
+addEventListener('load',function(){var L=[].slice.call(document.querySelectorAll(getComputedStyle(document.getElementById('dk')).display==='none'?'.col img':'.dk img'));
+var i=0;function nx(){if(i>=L.length)return;var im=L[i++];im.loading='eager';(im.decode?im.decode():Promise.resolve()).catch(function(){}).then(function(){(window.requestIdleCallback||setTimeout)(nx)})}nx()});
+</script></body></html>
