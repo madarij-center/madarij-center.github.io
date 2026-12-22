@@ -2,7 +2,7 @@
 <html lang="ru">
 <meta charset="utf-8"><script id="madarij-inside">/* страница отдела всегда открывается внутри главного сайта MADARIJ */try{if(window.top===window)location.replace('../../#d='+encodeURIComponent('sites/markaz/index.html'))}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>body{margin:0}</style>
+<style id="mj-foot">.mj-foot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 16px 40px;text-align:center;color:var(--mj-ink);clear:both}.mj-foot .mj-mark{display:block;height:var(--mj-h);width:auto;margin-top:calc(var(--mj-h)*var(--mj-up)*-1)}.mj-foot b{display:block;margin-top:4px;font:600 21px/1 "MJ Corm",Georgia,serif;letter-spacing:.3em;margin-right:-.3em;color:var(--mj-ink)}.mj-foot small{display:block;font:600 10px/1 "MJ Inter",system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--mj-acc)}.mj-foot i{display:block;margin-top:6px;font:500 11.5px/1 "MJ Inter",system-ui,sans-serif;font-style:normal;color:var(--mj-ink);opacity:.55}</style><style id="mj-brand">@font-face{font-family:"MJ Corm";font-weight:300 700;font-display:swap;src:url(../../fonts/cormorant-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0400-045F}@font-face{font-family:"MJ Corm";font-weight:300 700;font-display:swap;src:url(../../fonts/cormorant-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}@font-face{font-family:"MJ Inter";font-weight:100 900;font-display:swap;src:url(../../fonts/inter-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0400-045F}@font-face{font-family:"MJ Inter";font-weight:100 900;font-display:swap;src:url(../../fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}:root{--mj-ink:#F3E6CF;--mj-acc:#D9B98A;--mj-h:36px;--mj-up:0}.mj-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none!important;color:var(--mj-ink)!important;flex:none;line-height:1;padding:0!important;background:none!important;border:0!important;margin:0}.mj-brand .mj-back{width:20px;height:20px;flex:none;margin-right:-2px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.mj-brand .mj-mark{display:block;height:var(--mj-h)!important;width:auto!important;max-width:none;margin:calc(var(--mj-h)*var(--mj-up)*-1) 0 0!important;flex:none}.mj-brand .mj-t{display:flex;flex-direction:column;gap:6px;text-align:left;padding:0!important}.mj-brand .mj-t b{display:block;font:600 22px/1 "MJ Corm",Georgia,serif!important;letter-spacing:.3em!important;color:var(--mj-ink)!important;margin:0!important;white-space:nowrap}.mj-brand .mj-t small{display:block;font:600 10px/1 "MJ Inter",system-ui,sans-serif!important;letter-spacing:.15em!important;text-transform:uppercase;color:var(--mj-acc)!important;margin:0!important;white-space:nowrap;opacity:1}@media (max-width:899px){.mj-brand{gap:9px}.mj-brand .mj-back{width:17px;height:17px}.mj-brand{--mj-h:calc(36px*.76)}.mj-brand .mj-t{gap:5px}.mj-brand .mj-t b{font-size:17px!important;letter-spacing:.26em!important}.mj-brand .mj-t small{font-size:8.6px!important;letter-spacing:.12em!important}}</style><style>body{margin:0}</style>
 <title>Марказ MADARIJ — для сестёр</title>
 <meta name="claude:search" content="Лендинг образовательного центра MADARIJ для сестёр: таджвид, арабский язык, библиотека и журнал. Книга раскрывается при прокрутке, программы открываются по нажатию.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -25,7 +25,7 @@ a,button{color:inherit;font:inherit}
 .stage{position:sticky;top:env(safe-area-inset-top,0px);container-type:inline-size}
 .scene{position:relative;height:251cqw;background:#1a1208}
 .desk{position:absolute;top:0;left:0;width:100%}
-header{position:absolute;inset:5cqw 6cqw auto;display:flex;justify-content:space-between;align-items:flex-start;z-index:4}
+header{position:absolute;inset:0 16px auto;height:64px;display:flex;justify-content:space-between;align-items:center;z-index:4}
 .brand{display:flex;align-items:center;gap:3cqw}
 .brand img{height:8.8cqw;width:auto}
 .brand b{display:block;font:400 5.4cqw/1.2 var(--serif);letter-spacing:.62em}
@@ -143,7 +143,7 @@ details[open]>summary .sign::after{display:none}
 <main class="page">
 <div class="track" id="track">
  <div class="dk-hero">
-  <a class="dk-brand" href="../../#s=home" aria-label="На главный сайт MADARIJ"><span class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><img src="a/logo.webp" alt=""><span><b>MADARIJ</b><span>Марказ для сестёр</span></span></a>
+  <a class="mj-brand dk-brand" href="../../#s=home" aria-label="На главный сайт MADARIJ"><svg class="mj-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><img class="mj-mark" src="a/mj-mark.webp" alt="Логотип MADARIJ"><span class="mj-t"><b>MADARIJ</b><small>Марказ · для сестёр</small></span></a>
   <h1><span style="--i:0"><em>Понимать</em></span> <span style="--i:1">Коран</span><br><span style="--i:2">на</span> <span style="--i:3">языке,</span> <span style="--i:4">на</span> <span style="--i:5">котором</span><br><span style="--i:6">он</span> <span style="--i:7">ниспослан</span></h1>
   <div class="rule"></div>
   <p>Таджвид, арабский язык и понимание смысла Корана для сестёр с любым уровнем подготовки.</p>
@@ -154,7 +154,7 @@ details[open]>summary .sign::after{display:none}
   <div class="scene">
    <img class="desk" src="a/desk.webp" alt="">
    <header>
-    <div class="brand"><a class="back" href="../../#s=home" aria-label="На главный сайт MADARIJ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><img src="a/logo.webp" alt="Логотип MADARIJ"><div><b>MADARIJ</b><span>Марказ для сестёр</span></div></div>
+    <a class="mj-brand" href="../../#s=home" aria-label="На главный сайт MADARIJ"><svg class="mj-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><img class="mj-mark" src="a/mj-mark.webp" alt="Логотип MADARIJ"><span class="mj-t"><b>MADARIJ</b><small>Марказ · для сестёр</small></span></a>
     <details class="menu" id="menu"><summary aria-label="Меню"><i></i><i></i></summary>
      <nav><a href="#goal">Наша цель</a><a href="#programs">Что изучают сёстры</a><a href="#library">Библиотека и журнал</a></nav>
     </details>
@@ -220,7 +220,7 @@ details[open]>summary .sign::after{display:none}
   <a href="../madrasa/index.html">Мадраса — для детей от 8 лет →</a>
   <a href="../../#s=home">← Вернуться на главную страницу</a>
  </div>
-</section>
+<div class="mj-foot"><img class="mj-mark" src="a/mj-mark.webp" alt="MADARIJ" loading="lazy"><b>MADARIJ</b><small>Марказ · для сестёр</small><i>© MADARIJ, 2026</i></div></section>
 
 </main>
 
