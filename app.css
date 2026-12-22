@@ -5816,3 +5816,32 @@ html .login h2{color:#31331B}
 html .login{color:#31331B;--navy:#31331B;--navy-2:#4B4C2A;--navy-soft:#62634A}
 html[data-cab="pp"]{--navy:#0F4F55;--navy-2:#E53A22;--navy-soft:#4C6E70;--milk:#F3E3D0;--paper:#F7EBDC;--white:#FFF8EE;--line:#E5D2B8;--line-2:#D9C3A6;--sun:#FDD86A}
 html[data-cab="site"] .toast{background:#4A4C17;color:#FDF6E8}html[data-cab="site"] .toast svg{color:#C9A27C}
+
+/* 22.12: страницы отделов поверх главной */
+#dept{position:fixed;inset:0;z-index:9000;background:#FBF0E5;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
+#dept.on{visibility:visible;opacity:1;transition:opacity .25s}
+#dept iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#FBF0E5;opacity:0;transition:opacity .3s}
+#dept.ready iframe{opacity:1}
+#dept .dept-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#dept .dept-load i{width:44px;height:44px;border-radius:50%;border:3px solid rgba(83,90,36,.18);border-top-color:#535A24;animation:deptspin .8s linear infinite}
+#dept.ready .dept-load{display:none}
+@keyframes deptspin{to{transform:rotate(360deg)}}
+html.dept-on,html.dept-on body{overflow:hidden}
+
+/* 22.12: цифры в карточках кабинета садика не вылезают за рамку на телефоне */
+@media (max-width:560px){.rd-stat b{white-space:normal!important;line-height:1.15;overflow-wrap:normal;font-size:15px!important}}
+/* 22.12: Сира садика на телефоне — все вкладки видны, шаги урока одной строкой с прокруткой */
+@media (max-width:560px){
+  .pp-nav{flex-wrap:wrap!important;row-gap:6px}
+  .pp-nav .pp-vl{display:none!important}
+  .pp-nav .pp-cab{margin-left:auto!important;order:2}
+  .pp-nav .pp-srch{order:1;margin-left:auto}
+  .pp-nav .pp-cab{margin-left:8px!important}
+  .pp-nav .pp-cab span{display:none}
+  .pp-nav .pp-brand b{font-size:19px}
+  .pp-tabs{order:5;flex:1 1 100%!important;width:100%;justify-content:space-between;gap:2px!important}
+  .pp-tabs>*{flex:1 1 auto;min-width:0;padding-left:4px!important;padding-right:4px!important;font-size:14px!important;text-align:center}
+  .sk-steps{flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sk-steps::-webkit-scrollbar{display:none}
+  .sk-steps>*{flex:none!important;white-space:nowrap}
+}

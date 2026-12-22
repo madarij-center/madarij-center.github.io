@@ -11101,7 +11101,9 @@ async function syncNow(){
   }
 }
 ['click','change','submit','input'].forEach(ev => document.addEventListener(ev, () => { if(LIVE && SNAP) scheduleSync(); }));
-window.addEventListener('beforeunload', e => { if(LIVE && SNAP && (syncTimer || syncing)){ syncNow(); e.preventDefault(); e.returnValue=''; } });
+/* 22.12: без вопроса «покинуть сайт?» — просто дописываем изменения */
+window.addEventListener('pagehide', () => { if(LIVE && SNAP && (syncTimer || syncing)){ try{ syncNow(); }catch(_){ } } });
+document.addEventListener('visibilitychange', () => { if(document.visibilityState==='hidden' && LIVE && SNAP && syncTimer){ try{ syncNow(); }catch(_){ } } });
 document.addEventListener('visibilitychange', async () => {
   if(!LIVE || !SNAP || S.viewAs || document.visibilityState!=='visible' || S.route!=='home' || $('.modal') || syncing || syncTimer) return;
   if(Date.now() - lastLoad < 60000) return;
@@ -11797,9 +11799,36 @@ function siteTeachers(){
   </div></section>
   ${siteContacts()}`;
 }
+/* 22.12 (Меля): страницы Рауды и Мадрасы открываются внутри сайта, поверх главной — без перехода, без перезагрузки и без вопроса «покинуть сайт?» */
+let deptEl=null;
+function deptOpen(u){
+  if(!deptEl){
+    deptEl=document.createElement('div'); deptEl.id='dept';
+    deptEl.innerHTML='<div class="dept-load" aria-hidden="true"><i></i></div><iframe title="MADARIJ" allow="autoplay; fullscreen"></iframe>';
+    document.body.appendChild(deptEl);
+    const f=deptEl.querySelector('iframe');
+    f.addEventListener('load',()=>{ deptEl.classList.add('ready'); try{ const d=f.contentDocument; if(!d) return;
+      d.addEventListener('click',e=>{ const a=e.target.closest && e.target.closest('a[href]'); if(!a || a.target==='_blank') return;
+        let url; try{ url=new URL(a.href, d.baseURI); }catch(_){ return; }
+        if(url.origin!==location.origin) return;
+        const root=location.pathname.replace(/index\.html$/,'');
+        if(url.pathname===root || url.pathname===root+'index.html'){ e.preventDefault(); const m=/^#s=(\w+)$/.exec(url.hash||''); deptClose(true); S.sitePage=m?m[1]:'home'; go('site'); }
+      }, true);
+    }catch(_){ } });
+  }
+  const f=deptEl.querySelector('iframe'), abs=new URL(u, location.href).href;
+  let cur=''; try{ cur=f.contentWindow && f.contentWindow.location.href; }catch(_){ }
+  if(cur!==abs){ deptEl.classList.remove('ready'); try{ if(cur && cur!=='about:blank') f.contentWindow.location.replace(abs); else f.src=abs; }catch(_){ f.src=abs; } }
+  if(!deptEl.classList.contains('on')){ deptEl.classList.add('on'); document.documentElement.classList.add('dept-on'); try{ history.pushState({dept:1},'',location.pathname+location.search); }catch(_){ } }
+}
+function deptClose(pop){ if(!deptEl || !deptEl.classList.contains('on')) return; deptEl.classList.remove('on'); document.documentElement.classList.remove('dept-on'); if(pop && history.state && history.state.dept){ deptSkip=true; try{ history.back(); }catch(_){ deptSkip=false; } } }
+let deptSkip=false;
+window.addEventListener('popstate',()=>{ if(deptSkip){ deptSkip=false; return; } if(deptEl && deptEl.classList.contains('on')) deptClose(); });
+/* заранее подгружаем страницы отделов, чтобы открывались сразу */
+setTimeout(()=>{ try{ Object.values(SITE_OPEN).forEach(u=>{ const l=document.createElement('link'); l.rel='prefetch'; l.href=u; document.head.appendChild(l); }); }catch(_){ } }, 4000);
 function viewSite(){
   let p = S.sitePage || 'home';
-  if(SITE_OPEN[p]){ const u=SITE_OPEN[p]; p = S.sitePage = 'home'; setTimeout(()=>{ location.href = u; }, 0); }
+  if(SITE_OPEN[p]){ const u=SITE_OPEN[p]; p = S.sitePage = 'home'; setTimeout(()=>deptOpen(u), 0); }
   const SP = {news:siteNews, journal:siteJournal, library:siteLibrary, post:sitePost, about:siteAbout, dirs:siteDirs};
   const body = p==='home' ? siteHome() : p==='teachers' ? siteTeachers() : SP[p] ? SP[p]() : SITE_STUB[p] ? siteStub(p) : SITE_EMBED[p] ? siteEmbed(p) : siteDep(p);
   return `<div class="site">${siteHeader(p)}<main class="site-page" id="site-page">${body}</main>${siteFooter()}</div>`;
