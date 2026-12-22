@@ -167,8 +167,93 @@ section+section{margin-top:44px}
 .sb ul.lst li.qh{padding:10px 0 3px;font-weight:600;color:var(--terra);list-style:none}
 /* логотип: подпись с картинки скрыта, ниже — своя (своя подпись) */
 .clipl{display:block;aspect-ratio:1170/728;object-fit:cover;object-position:top}
+/* ===== компьютерная версия «Обучение по классам» (от 1000px) ===== */
+.dnav{display:none}
+section{scroll-margin-top:96px}
+@media (min-width:1000px){
+  :root{--W:100%}
+  .hdr{width:100%;height:78px;padding:0 max(48px,calc(50% - 590px));border-bottom:1px solid rgba(14,58,65,.08)}
+  .brand{font-size:23px}
+  .burger{display:none}
+  .dnav{display:flex;align-items:center;gap:4px;margin-left:auto}
+  .dnav a{padding:10px 15px;border-radius:999px;font:500 16.5px/1 Lora,Georgia,serif;color:var(--ink);text-decoration:none;transition:background .2s}
+  .dnav a:hover{background:rgba(14,58,65,.07)}
+  .dnav a.dtg{margin-left:12px;padding:13px 24px;background:linear-gradient(#C7683A,#B2552B);color:#FCF3EA;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 16px -8px rgba(160,80,40,.6)}
+  .dnav a.dtg:hover{background:linear-gradient(#CF7243,#B95C30)}
+  .col{width:min(1180px,calc(100% - 96px));padding:0 0 70px;overflow:visible}
+  section+section{margin-top:120px}
+  h2{font-size:48px}
+  .btn{width:auto;padding:18px 36px;font-size:20px;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 22px rgba(160,80,40,.3)}
+  /* первый экран */
+  .hero{display:grid;grid-template-columns:1fr 1.08fr;grid-template-rows:auto auto auto auto;grid-template-areas:"h s" "l s" "c s" "b s";column-gap:70px;align-content:center;text-align:left;padding-top:54px;min-height:min(680px,calc(100vh - 78px))}
+  .hero h1{grid-area:h;font-size:clamp(64px,5.6vw,84px);line-height:1;align-self:end}
+  .lead{grid-area:l;max-width:500px;margin:26px 0 28px;font-size:20px;line-height:1.55}
+  .shelf{grid-area:s;align-self:center;margin:0}
+  .chips{grid-area:c;max-width:440px;margin:0 0 26px;gap:14px}
+  .chip{padding:15px 18px;font-size:17px}
+  .hero .btn{grid-area:b;justify-self:start}
+  /* выбор класса */
+  .classes{display:grid;grid-template-columns:.8fr 1.2fr;column-gap:70px;align-items:start}
+  .classes h2{grid-column:1;grid-row:1;text-align:left;margin:90px 0 14px;position:sticky;top:120px}
+  .pick{grid-column:1;grid-row:2;text-align:left;font-size:18px;max-width:380px;position:sticky;top:248px}
+  .classes .book{grid-column:2;grid-row:1/4;margin:0}
+  .ph h3{font-size:42px}.ph p{font-size:18px}
+  .sh{padding:14px 0}.sh b{font-size:21px}.sh small{font-size:15.5px}.sh .pl{width:38px;height:38px}
+  .sb p{font-size:16px}.sb ol,.sb ul.lst{font-size:15.5px}
+  .hint{font-size:16px}
+  /* как проходит */
+  .how h2{margin-bottom:34px}
+  .hgrid{grid-template-columns:repeat(3,1fr);gap:18px}
+  .hc{padding:24px 24px;gap:16px;border-radius:22px}
+  .hc svg{width:36px;height:36px}
+  .hc b{font-size:20px}.hc span{font-size:15.5px;margin-top:5px}
+  /* для кого */
+  .who{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .who h2{grid-column:1/3;margin-bottom:8px}
+  .who hr{display:none}
+  .wrow,.wrow.rev{flex-direction:column-reverse;align-items:stretch;gap:0;padding:34px 38px 38px;border-radius:30px;background:rgba(255,253,249,.55);box-shadow:inset 0 1px 0 #fff,0 18px 34px -26px rgba(120,70,40,.45)}
+  .wrow.rev{flex-direction:column}
+  .wimg,.wimg.boy,.wrow.rev .wimg{flex:none;width:72%;margin:0 auto 18px}
+  .wrow.rev .wt{padding-left:0}
+  .wt h3{font-size:38px;margin-bottom:10px}
+  .wt p{font-size:18px;line-height:1.55}
+  /* подход и цель */
+  .approach{max-width:1000px;margin:0 auto;gap:70px}
+  .stack{width:27%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+  .at .kick,.kick{font-size:13px}
+  .at h2{font-size:48px}
+  .at p{margin-top:18px;font-size:19px;line-height:1.6;max-width:600px}
+  .goal{margin-top:60px!important}
+  .gbox{max-width:860px;margin:0 auto;padding:46px 56px 42px;border-radius:28px}
+  .gbox p{font-size:20px;line-height:1.6}
+  .clip{width:70px;top:-50px;right:30px}
+  /* с нуля */
+  .zero{max-width:1000px;margin-inline:auto;padding:30px 0 40px}
+  .zero h2{font-size:48px}
+  .zero p:last-child{width:52%;font-size:19px;line-height:1.6}
+  .road{width:36%;right:0;top:0}
+  /* вопросы */
+  .faq{max-width:860px;margin-inline:auto}
+  .faq h2{margin-bottom:22px}
+  .mag{width:60px}
+  .fq summary{padding:20px 0;font-size:19px}
+  .fq summary i{width:32px;height:32px}
+  .fq p{font-size:17px;padding-right:50px}
+  /* конец */
+  .end{display:grid;grid-template-columns:1.05fr 1fr;grid-template-areas:"e h" "e p" "e b" "e b2" "f f";column-gap:70px;align-items:center;align-content:center;text-align:left}
+  .end h2{grid-area:h;text-align:left;align-self:end}
+  .envw{grid-area:e;margin:0}
+  .ep{grid-area:p;margin:20px 0 28px;font-size:19px;max-width:460px}
+  .end .btn{grid-area:b;justify-self:start}
+  .btn2{grid-area:b2;justify-self:start;margin-top:14px;padding:15px 30px;transition:background .2s}
+  .btn2:hover{background:rgba(14,58,65,.06)}
+  .foot{grid-area:f;margin-top:80px;text-align:center}
+  .foot img{width:240px}
+}
+@media (min-width:1000px) and (max-width:1150px){.dnav a{padding:9px 10px;font-size:15px}.hero{column-gap:40px}.classes{column-gap:40px}}
 </style></head><body>
-<header class="hdr"><a href="../index.html" class="brand" aria-label="Назад на главную Мадрасы" style="display:inline-flex;align-items:center;gap:6px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>MADARIJ</a><button class="burger" aria-label="Меню"><i></i><i></i></button></header>
+<header class="hdr"><a href="../index.html" class="brand" aria-label="Назад на главную Мадрасы" style="display:inline-flex;align-items:center;gap:6px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>MADARIJ</a><nav class="dnav" aria-label="Разделы"><a href="#classes">Классы</a><a href="#how">Как проходит</a><a href="#who">Для кого</a><a href="#faq">Вопросы</a><a class="dtg" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener">Связаться с менеджером</a></nav><button class="burger" aria-label="Меню"><i></i><i></i></button></header>
 <main class="col" id="top">
 <section class="hero">
  <h1>Обучение<br><em>по классам</em></h1>
@@ -188,7 +273,7 @@ section+section{margin-top:44px}
  </div>
 </section>
 <section class="how" id="how"><h2>Как проходит <em>обучение</em></h2><div class="hgrid"><div class="hc g"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14" r=".6"/><circle cx="12" cy="14" r=".6"/><circle cx="15.5" cy="14" r=".6"/><circle cx="8.5" cy="17" r=".6"/><circle cx="12" cy="17" r=".6"/></svg><div><b>2 учебных дня</b><span>в неделю, по 2 урока</span></div></div><div class="hc p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14" r=".6"/><circle cx="12" cy="14" r=".6"/><circle cx="15.5" cy="14" r=".6"/><circle cx="8.5" cy="17" r=".6"/><circle cx="12" cy="17" r=".6"/></svg><div><b>Один класс</b><span>5 месяцев</span></div></div><div class="hc b"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><div><b>Урок</b><span>35–40 минут</span></div></div><div class="hc g"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="M15.5 10.5l5-3v9l-5-3"/></svg><div><b>Записи уроков</b><span>можно смотреть в любое время</span></div></div><div class="hc p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><circle cx="12" cy="18" r=".8"/></svg><div><b>Личный кабинет</b><span>тесты, викторины и игры для повторения</span></div></div><div class="hc b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="1.5"/><path d="M4 7h3M4 11h3M4 15h3M9.5 8h5M9.5 11.5h5"/></svg><div><b>Рабочие тетради</b><span>для заданий к урокам</span></div></div></div></section>
-<section class="who"><h2>Для кого <em>обучение</em></h2>
+<section class="who" id="who"><h2>Для кого <em>обучение</em></h2>
  <div class="wrow"><div class="wt"><h3 class="girls">Девочки</h3><p>Занимаются с преподавательницей на живых онлайн-уроках и получают доступ к платформе.</p></div><img class="wimg" src="img/girls.webp" alt=""></div>
  <hr>
  <div class="wrow rev"><img class="wimg boy" src="img/boys.webp" alt=""><div class="wt"><h3 class="boys">Мальчики</h3><p>Смотрят записи уроков и выполняют задания в личном кабинете.</p></div></div>
@@ -196,7 +281,7 @@ section+section{margin-top:44px}
 <section class="approach"><img class="stack" src="img/stack.webp" alt=""><div class="at"><p class="kick">Наш подход</p><h2>Понимать,<br><em>а не просто выполнять</em></h2><p>В Мадрасе MADARIJ мы стараемся раскрыть каждую тему так, чтобы ребёнок понял её мудрость: почему Аллах повелел то или иное действие и почему запретил другое.</p></div></section>
 <section class="goal"><div class="gbox"><img class="clip" src="img/deco-clip.webp" alt=""><p>Наша цель — не в том, чтобы ребёнок совершал молитву только потому, что так сказали родители. Мы хотим, чтобы он сам увидел её ценность и важность и сам стремился к ней, как и к другим видам поклонения.</p></div></section>
 <section class="zero"><img class="road" src="img/deco-road.webp" alt=""><p class="kick">С какого уровня можно начать</p><h2>Можно прийти <em>с нуля</em></h2><p>Мы принимаем детей с разным уровнем подготовки. Знать арабские буквы и уметь читать по-арабски для поступления не обязательно.</p></section>
-<section class="faq"><h2><img class="mag" src="img/deco-magnifier.webp" alt="">Частые <em>вопросы</em></h2><details class="fq"><summary>Нужно ли знать арабский язык?<i></i></summary><p>Нет. Ребёнок может начать с нуля, буквы и чтение изучаются на уроках.</p></details><details class="fq"><summary>Есть ли запись урока?<i></i></summary><p>Да. После каждого урока открывается запись, к ней можно вернуться в любое время.</p></details><details class="fq"><summary>Могут ли учиться мальчики?<i></i></summary><p>Да, через платформу: они смотрят записи уроков и выполняют задания в личном кабинете. Живые онлайн-уроки проводятся для девочек.</p></details><details class="fq"><summary>Сколько длится урок?<i></i></summary><p>35–40 минут. В неделю 4 урока: два учебных дня по два урока.</p></details><details class="fq"><summary>Сколько длится обучение в одном классе?<i></i></summary><p>5 месяцев.</p></details><details class="fq"><summary>Как ребёнок повторяет материал?<i></i></summary><p>По рабочим тетрадям и в личном кабинете на платформе: там тесты, викторины и игры.</p></details><details class="fq"><summary>С какого класса начать?<i></i></summary><p>Напишите менеджеру, и он поможет подобрать класс по уровню ребёнка.</p></details></section>
+<section class="faq" id="faq"><h2><img class="mag" src="img/deco-magnifier.webp" alt="">Частые <em>вопросы</em></h2><details class="fq"><summary>Нужно ли знать арабский язык?<i></i></summary><p>Нет. Ребёнок может начать с нуля, буквы и чтение изучаются на уроках.</p></details><details class="fq"><summary>Есть ли запись урока?<i></i></summary><p>Да. После каждого урока открывается запись, к ней можно вернуться в любое время.</p></details><details class="fq"><summary>Могут ли учиться мальчики?<i></i></summary><p>Да, через платформу: они смотрят записи уроков и выполняют задания в личном кабинете. Живые онлайн-уроки проводятся для девочек.</p></details><details class="fq"><summary>Сколько длится урок?<i></i></summary><p>35–40 минут. В неделю 4 урока: два учебных дня по два урока.</p></details><details class="fq"><summary>Сколько длится обучение в одном классе?<i></i></summary><p>5 месяцев.</p></details><details class="fq"><summary>Как ребёнок повторяет материал?<i></i></summary><p>По рабочим тетрадям и в личном кабинете на платформе: там тесты, викторины и игры.</p></details><details class="fq"><summary>С какого класса начать?<i></i></summary><p>Напишите менеджеру, и он поможет подобрать класс по уровню ребёнка.</p></details></section>
 <section class="end" id="end"><h2>Выберите класс<br><em>для вашего ребёнка</em></h2>
  <div class="envw"><img class="e-base" src="img/end-env.webp" alt="">
   <img class="ecard c1" src="img/end-card1.webp" alt=""><img class="ecard c4" src="img/end-card4.webp" alt=""><img class="ecard c2" src="img/end-card2.webp" alt=""><img class="ecard c3" src="img/end-card3.webp" alt="">

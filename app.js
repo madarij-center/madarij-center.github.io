@@ -11351,12 +11351,12 @@ function siteHome(){
     <div class="mh-txt"><small>ОБРАЗОВАТЕЛЬНАЯ ПЛАТФОРМА</small><h1>MADARIJ</h1><p class="mh-ay">«Скажи: разве равны<br>знающие и незнающие?»</p><cite class="mh-ay-s">Коран, 39:9</cite>
       <div class="mh-ct"><button type="button" class="mh-b gl" data-sto="start">Начать обучение ${SI.arrow}</button><button type="button" class="mh-b ln" data-sp="about">О платформе</button></div></div>
     <div class="mh-stage" id="mh-stage">
-      <div class="mh-open"><img class="mh-full" src="${MH}scene.webp" alt="">
-        ${MH_ORD.map(k=>{ const b=MH_F[k].b; return `<div class="mh-f" data-mf="${k}" style="${mhPct(...b)}"><div><img class="g" style="left:${-40/b[2]*100}%;top:${-40/b[3]*100}%;width:${(b[2]+80)/b[2]*100}%;height:${(b[3]+40)/b[3]*100}%" src="${MH}${k}-glow.webp" alt=""><img src="${MH}${k}.webp" alt=""></div></div>`; }).join('')}
-        <img src="${MH}wall.webp" alt="" style="${mhPct(1220,255,300,595)}"></div>
-      <img class="mh-full" id="mh-cab" src="${MH}cab.webp" alt="" style="opacity:0">
-      <img class="mh-front" id="mh-front" src="${MH}front.webp" alt="" style="${mhPct(340,366.2,950,430)};visibility:hidden">
-      <img class="mh-full" id="mh-closed" src="${MH}closed.webp" alt="" fetchpriority="high">
+      <div class="mh-open"><img class="mh-full" src="${MH}scene.webp" srcset="${MH}scene.webp 1692w, ${MH}scene-2x.webp 3384w" sizes="(max-width:760px) 140vw, 100vw" alt="">
+        ${MH_ORD.map(k=>{ const b=MH_F[k].b; return `<div class="mh-f" data-mf="${k}" style="${mhPct(...b)}"><div><img class="g" style="left:${-40/b[2]*100}%;top:${-40/b[3]*100}%;width:${(b[2]+80)/b[2]*100}%;height:${(b[3]+40)/b[3]*100}%" src="${MH}${k}-glow.webp" alt=""><img src="${MH}${k}.webp" srcset="${MH}${k}.webp ${MH_W[k]}w, ${MH}${k}-2x.webp ${MH_W[k]*2}w" sizes="(max-width:760px) calc(140vw * ${(MH_W[k]/1692).toFixed(4)}), calc(100vw * ${(MH_W[k]/1692).toFixed(4)})" alt=""></div></div>`; }).join('')}
+        <img src="${MH}wall.webp" srcset="${MH}wall.webp 300w, ${MH}wall-2x.webp 600w" sizes="(max-width:760px) calc(140vw * .1773), calc(100vw * .1773)" alt="" style="${mhPct(1220,255,300,595)}"></div>
+      <img class="mh-full" id="mh-cab" src="${MH}cab.webp" srcset="${MH}cab.webp 1692w, ${MH}cab-2x.webp 3384w" sizes="(max-width:760px) 140vw, 100vw" alt="" style="opacity:0">
+      <img class="mh-front" id="mh-front" src="${MH}front.webp" srcset="${MH}front.webp 950w, ${MH}front-2x.webp 1900w" sizes="(max-width:760px) calc(140vw * .5615), calc(100vw * .5615)" alt="" style="${mhPct(340,366.2,950,430)};visibility:hidden">
+      <img class="mh-full" id="mh-closed" src="${MH}closed.webp" srcset="${MH}closed.webp 1692w, ${MH}closed-2x.webp 3384w" sizes="(max-width:760px) 140vw, 100vw" alt="" fetchpriority="high">
       <i class="mh-sheen"></i>
       ${MH_ORD.map(k=>`<button type="button" class="mh-hit fl" data-mh="${k}" aria-label="${MH_INFO[k][1]}. ${MH_INFO[k][2]}" style="left:0;top:-6.33%;width:100%;height:100%;${clip(MH_F[k].h)}"></button>`).join('')}
       <button type="button" class="mh-hit mh-drawer" data-mhdrawer aria-expanded="false" aria-label="Открыть ящик с направлениями"></button>
@@ -11410,6 +11410,7 @@ function mhToggle(open){
   mhRaf=requestAnimationFrame(step);
 }
 /* --- карусель --- */
+const MH_W = {rauda:730,madrasa:730,markaz:690};
 let mhCur = 1;
 function mhCar(){
   const c=document.getElementById('mh-car'); if(!c) return; const L=[...c.children], n=L.length, W=c.clientWidth, ph=innerWidth<=760; mhCur=(mhCur%n+n)%n;
@@ -11426,10 +11427,11 @@ function mhDlg(html, label){ mhClose(); mhBack=document.activeElement; const d=d
   app.querySelector('.site').appendChild(d); document.documentElement.style.overflow='hidden'; d.querySelector('.mh-x').focus({preventScroll:true}); }
 function mhClose(){ const d=document.getElementById('mh-dlg'); if(!d) return; d.remove(); document.documentElement.style.overflow=''; if(mhBack && document.body.contains(mhBack)) mhBack.focus({preventScroll:true}); }
 function mhFolder(k){ const [p,n,a]=MH_INFO[k], h=HOME_DIRS.find(x=>x.k===p);
-  mhDlg(`<div class="mh-box"><button type="button" class="mh-x" data-mhx aria-label="Закрыть">${MH_X}</button><div class="mh-pic"><img src="${MH}${k}.webp" alt="" style="transform:translateY(${MH_PK[k]}%)"><div class="mh-pk${k==='markaz'?'':' lg'}">${k==='markaz'?MH_MARK:brandImg(k==='rauda'?'s':'m')}</div></div><div class="mh-in"><span class="mh-eb">Направление MADARIJ</span><h2>${n}</h2><div class="ag">${a}</div><p class="ds hi">${MH_HI[k][0]}</p><p class="ds">${MH_HI[k][1]}</p><div class="mh-tg">${mhSub(k).map(t=>`<span>${t}</span>`).join('')}</div><button type="button" class="mh-b ol" data-sp="${p}">Узнать о занятиях ${SI.arrow}</button></div></div>`, n); }
+  mhDlg(`<div class="mh-box"><button type="button" class="mh-x" data-mhx aria-label="Закрыть">${MH_X}</button><div class="mh-pic"><img src="${MH}${k}.webp" srcset="${MH}${k}.webp 1x, ${MH}${k}-2x.webp 2x" alt="" style="transform:translateY(${MH_PK[k]}%)"><div class="mh-pk${k==='markaz'?'':' lg'}">${k==='markaz'?MH_MARK:brandImg(k==='rauda'?'s':'m')}</div></div><div class="mh-in"><span class="mh-eb">Направление MADARIJ</span><h2>${n}</h2><div class="ag">${a}</div><p class="ds hi">${MH_HI[k][0]}</p><p class="ds">${MH_HI[k][1]}</p><div class="mh-tg">${mhSub(k).map(t=>`<span>${t}</span>`).join('')}</div><button type="button" class="mh-b ol" data-sp="${p}">Узнать о занятиях ${SI.arrow}</button></div></div>`, n); }
 function mhContact(){ const a=(u,t,s)=>`<a href="${u}" target="_blank" rel="noopener"><span><b>${t}</b>${s}</span>${SI.arrow}</a>`;
   mhDlg(`<div class="mh-box sm"><button type="button" class="mh-x" data-mhx aria-label="Закрыть">${MH_X}</button><div class="mh-in"><span class="mh-eb">Контакты</span><h2>Связаться с нами</h2><div class="ag">Напишите администратору своего направления в Telegram</div><div class="mh-cn">${a(SITE_ADM.s,'Рауда и Мадраса','Для детей 4–7 лет и девочек от 8 лет')}${a(SITE_ADM.z,'Марказ','Для женщин')}</div><div class="ag" style="margin-top:24px">Наши каналы в Telegram</div><div class="mh-cn" style="margin-top:12px">${a(SITE.deps.markaz.channel,'Центр MADARIJ','Новости всего центра')}${a(SITE.deps.sadik.channel,'Рауда','Детский сад')}${a(SITE.deps.madrasa.channel,'Мадраса','Для родителей и учениц')}</div></div></div>`,'Связаться с нами'); }
 function mhMount(root){
+  setTimeout(()=>{ root.querySelectorAll('.mh-stage img').forEach(i=>{ try{ i.decode().catch(()=>{}); }catch(e){} }); }, 600);
   mhP=0; mhClose(); document.documentElement.style.overflow=''; document.documentElement.dataset.cab='site'; themeColor();
   const h=root.querySelector('#mh-hero'); if(!h) return;
   const dr=h.querySelector('[data-mhdrawer]'); dr.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') h.classList.add('hv'); }); dr.addEventListener('pointerleave',()=>h.classList.remove('hv'));
