@@ -113,6 +113,71 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg 
 .login-card{width:100%;max-width:400px;display:grid;gap:22px}
 .login-card h2{font-size:28px}
 .login-card .lead{color:var(--navy-soft);margin:6px 0 0}
+/* 22.12: вход «Почти на месте» — макет дизайнера, два варианта (lgv1 / lgv2) */
+.lg2{position:relative;min-height:100vh;min-height:100dvh;overflow:hidden;background:#EFE2D6;color:#2E2419;font-family:"MH Inter",Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center}
+.lg2.lgv2{background:#ECE1D0}
+.lg2-bg{position:absolute;inset:-40px;background:url(img/login/v1.webp) center/cover no-repeat;filter:blur(26px) saturate(1.05);opacity:.9}
+.lgv2 .lg2-bg{background-image:url(img/login/v2.webp)}
+.lg2-stage{--sw:min(100vw,calc(100vh*1.7768));--sw:min(100vw,calc(100dvh*1.7768));position:relative;width:var(--sw);aspect-ratio:1672/941;background:url(img/login/v1.webp) center/100% 100% no-repeat;container-type:inline-size;box-shadow:0 0 80px rgba(80,50,20,.12)}
+.lgv2 .lg2-stage{background-image:url(img/login/v2.webp);aspect-ratio:1536/864}
+.lg2-art{position:absolute;left:28.4%;top:8.5%;transform:translateX(-50%);width:38%;text-align:center;display:flex;flex-direction:column;align-items:center}
+.lgv2 .lg2-art{left:20.8%;top:7.6%;width:34%}
+.lg2-mark{display:block;width:12.6cqw;color:#2E2A24}
+.lgv2 .lg2-mark{width:16.4cqw;color:#4E5A12}
+.lg2-mark svg{display:block;width:100%;height:auto}
+.lg2-art h1{margin:2.2cqw 0 0;font:600 5.5cqw/0.98 "MH Corm","Cormorant Garamond",Georgia,serif;color:#3A281B;letter-spacing:.005em}
+.lg2-art h1 span,.lg2-art h1 em{display:block}
+.lg2-art h1 em{font-style:normal;color:#8A5C3B}
+.lg2-div{display:flex;align-items:center;gap:1.4cqw;width:19cqw;margin:2.1cqw 0 1.6cqw}
+.lg2-div::before,.lg2-div::after{content:"";flex:1;height:1px;background:#8A6A4F}
+.lg2-div b{width:1cqw;height:1cqw;background:#5A3E2A;transform:rotate(45deg)}
+.lg2-art p{margin:0;font-size:max(13px,1.32cqw);line-height:1.45;color:#3B2F25}
+.lg2-art p b{font-weight:700}
+.lg2-glass{position:absolute;left:54.6%;top:13.6%;width:35.4%;max-height:80%;overflow:auto;scrollbar-width:none}
+.lgv2 .lg2-glass{left:53.2%;top:14.4%;width:35.6%;max-height:66%}
+.lg2-form{display:flex;flex-direction:column;gap:max(12px,1.55cqw)}
+.lg2-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:.6cqw;padding:max(7px,.75cqw) max(14px,1.4cqw);border:0;border-radius:999px;background:rgba(255,255,255,.62);box-shadow:0 2px 10px rgba(120,80,40,.08);font:600 max(13px,1.08cqw) "MH Inter",Inter,sans-serif;color:#2E2419;cursor:pointer}
+.lg2-pill svg{width:max(13px,1.05cqw);height:max(13px,1.05cqw)}
+.lg2-form h2{margin:0;font:800 max(26px,3.2cqw)/1.05 "MH Inter",Inter,sans-serif;color:#2B2119;letter-spacing:-.005em}
+.lgv2 .lg2-form h2{color:#2C2E14}
+.lg2-form .lead{margin:max(8px,1cqw) 0 0;font-size:max(14px,1.3cqw);line-height:1.5;color:#3B2F25}
+.lg2-form .lead b{color:#1F1913}
+.lg2-code{display:grid!important;grid-template-columns:repeat(var(--n,8),1fr);gap:max(5px,.62cqw)!important}
+.lg2-code input{height:max(48px,4.5cqw)!important;border-radius:max(10px,1cqw)!important;border:1.5px solid rgba(160,130,100,.28)!important;background:rgba(255,251,245,.78)!important;font:700 max(20px,1.9cqw) "MH Inter",Inter,sans-serif!important;color:#2B2119;box-shadow:inset 0 1px 2px rgba(120,80,40,.06)}
+.lg2-code input:focus{border:2px solid #5A5E2A!important;box-shadow:0 0 0 3px rgba(90,94,42,.16)!important;outline:none}
+.lg2 .field label{font-weight:600;font-size:max(13px,1.1cqw);color:#3B2F25}
+.lg2 .input{background:rgba(255,251,245,.85);border-color:rgba(160,130,100,.35);height:max(48px,4.3cqw);border-radius:max(12px,1.1cqw);font-size:max(16px,1.35cqw)}
+.lg2 .input:focus{border-color:#5A5E2A;box-shadow:0 0 0 3px rgba(90,94,42,.16)}
+.lg2-btn{display:flex;align-items:center;justify-content:center;gap:1cqw;height:max(52px,5.1cqw);border:0;border-radius:999px;background:linear-gradient(180deg,#5C602A,#45491D);color:#FFF8EA;font:700 max(17px,1.85cqw) "MH Inter",Inter,sans-serif;box-shadow:0 10px 22px -10px rgba(60,58,20,.7),inset 0 1px 0 rgba(255,255,255,.18);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.lgv2 .lg2-btn{background:linear-gradient(180deg,#56631F,#3F4A15)}
+.lg2-btn:hover{transform:translateY(-1px);box-shadow:0 14px 26px -10px rgba(60,58,20,.75)}
+.lg2-btn:disabled{opacity:.6;cursor:default;transform:none}
+.lg2-btn svg{width:max(18px,1.8cqw);height:max(18px,1.8cqw)}
+.lg2-resend{align-self:center;background:none;border:0;border-bottom:1.5px solid #4A3626;padding:0 .2cqw .35cqw;font:700 max(14px,1.22cqw) "MH Inter",Inter,sans-serif;color:#3A281B;cursor:pointer}
+.lgv2 .lg2-resend{align-self:flex-start;color:#3F4A15;border-color:#3F4A15}
+.lg2-legal{margin:0;font-size:max(12px,1cqw);color:#6B5A4A}.lg2-legal a{color:inherit}
+.lg2 .alert{font-size:max(13px,1.15cqw)}
+.lg2 .demo-box{background:rgba(255,255,255,.55);border-radius:14px}
+@media (max-width:860px),(max-aspect-ratio:11/10){
+  .lg2{display:block}
+  .lg2-stage{width:100%;aspect-ratio:auto;background:none;box-shadow:none;container-type:normal;padding-bottom:28px}
+  .lg2-bg{inset:0 0 auto 0;height:min(118vw,520px);filter:none;opacity:1;background-size:auto 100%;background-position:8% bottom;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+  .lgv2 .lg2-bg{background-position:4% bottom}
+  .lg2-art{position:relative;left:auto;top:auto;transform:none;width:auto;padding:34px 20px 0;margin-bottom:min(46vw,210px)}
+  .lgv2 .lg2-art{left:auto;top:auto;width:auto}
+  .lg2-mark{width:92px}.lgv2 .lg2-mark{width:110px}
+  .lg2-art h1{margin-top:14px;font-size:46px}
+  .lg2-div{width:150px;gap:10px;margin:14px 0 10px}.lg2-div b{width:7px;height:7px}
+  .lg2-art p{font-size:15px}
+  .lg2-glass{position:relative;left:auto;top:auto;width:auto;max-height:none;overflow:visible;margin:0 14px;padding:22px 18px 24px;border-radius:28px;background:rgba(255,251,246,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1.5px solid rgba(255,255,255,.9);box-shadow:0 20px 40px -20px rgba(90,60,30,.35)}
+  .lg2-form{gap:14px}
+  .lg2-code{gap:5px!important}
+  .lgv2 .lg2-glass{left:auto;top:auto;width:auto;max-height:none}
+  .lgv2 .lg2-art{margin-bottom:min(40vw,180px)}
+}
+
+.lg2 .alert.info{background:rgba(120,98,60,.09);border:1px solid rgba(120,98,60,.18);color:#4a3b25}.lg2 .alert.info svg{color:#8a6a35}
+.lg2 .hint{background:rgba(120,98,60,.09);border-color:rgba(120,98,60,.18);color:#4a3b25}
 .code-boxes{display:flex;gap:8px}
 .code-boxes input{width:100%;min-width:0;height:58px;text-align:center;font-size:24px;font-weight:700;border-radius:14px;border:1.5px solid var(--line-2);background:var(--white);font-family:var(--f-display)}
 .code-boxes input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px rgba(125,181,207,.35)}
@@ -8449,20 +8514,26 @@ function viewAsBar(){
 function sunSVG(){
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="spin">${Array.from({length:12},(_,i)=>`<rect x="48" y="2" width="4" height="16" rx="2" fill="#F6C94B" transform="rotate(${i*30} 50 50)"/>`).join('')}</g><circle cx="50" cy="50" r="24" fill="#F6C94B"/></svg>`;
 }
+
+/* 22.12 (Меля): вход по макету «Почти на месте». LOGIN_V — вариант дизайна (1 или 2) */
+const LOGIN_V = 1;
+function lgPage(t1, t2, sub, form){
+  return `<main class="lg2 lgv${LOGIN_V}"><div class="lg2-bg" aria-hidden="true"></div><div class="lg2-stage">
+    <div class="lg2-art"><span class="lg2-mark">${LOGO}</span><h1><span>${t1}</span>${t2?`<em>${t2}</em>`:''}</h1><i class="lg2-div" aria-hidden="true"><b></b></i><p>${sub}</p></div>
+    <section class="lg2-glass">${form}</section></div></main>`;
+}
 function viewLogin(){
-  return `<main class="login">
-  ${loginArt('MADARIJ','Учимся с любовью — ради довольства Аллаха')}
-  <section class="login-form">
-    <form class="login-card" data-form="email" novalidate>
-      <button type="button" class="back-link" data-act="to-site">${ICON.back} На главную</button>
+  return lgPage('Добро', 'пожаловать', 'Войдите в личный кабинет<br>по почте — код придёт письмом.', `
+    <form class="lg2-form" data-form="email" novalidate>
+      <button type="button" class="lg2-pill" data-act="to-site">${ICON.back} На главную</button>
       <div><h2>Вход</h2><p class="lead">Введите почту, которую вы дали центру. Код придёт письмом на эту почту.</p></div>
       ${S.loginErr ? `<div class="alert bad" role="alert">${ICON.lock}<div>${S.loginErr}${LIVE && S.errDetail ? `<div style="font-size:12px;opacity:.7;margin-top:6px;word-break:break-word">Для администратора: ${esc(S.errDetail)}</div>` : ''}</div></div>` : ''}
       <div class="field">
         <label for="email">Электронная почта</label>
         <input class="input" id="email" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.ru" value="${esc(S.loginEmail)}" required>
       </div>
-      <button class="btn btn-primary btn-big" type="submit" ${S.busy?'disabled':''}>${S.busy?'Отправляем…':'Получить код'}</button>
-      <p class="login-legal">Как мы храним данные: <a href="privacy.html">политика конфиденциальности</a></p>
+      <button class="lg2-btn" type="submit" ${S.busy?'disabled':''}>${S.busy?'Отправляем…':'Получить код'} ${SI.arrow}</button>
+      <p class="lg2-legal">Как мы храним данные: <a href="privacy.html">политика конфиденциальности</a></p>
       ${LIVE ? '' : `<div class="demo-box">
         <div class="hint"><b>Демо-входы.</b> В настоящей версии кнопок нет, вход только по почте из журнала.</div>
         <div class="demo-row">
@@ -8470,46 +8541,38 @@ function viewLogin(){
           <button type="button" class="btn btn-soft btn-sm" data-act="demo" data-email="maryam.teacher@example.com">${ICON.teacher} Учитель</button>
           <button type="button" class="btn btn-soft btn-sm" data-act="demo" data-email="aisha.family@mail.ru">${ICON.kids} Ученица</button>
         </div>
-        <div class="hint">Чтобы увидеть закрытый доступ, введите любую незнакомую почту или <b>tagirovy@gmail.com</b>.</div>
       </div>`}
-    </form>
-  </section></main>`;
+    </form>`);
 }
 /* 19.12: вход для проверяющих App Store и Google Play. Письмо с кодом им не придёт, поэтому для одной этой почты — пароль.
    Аккаунт — выдуманный ученик. Пароль задаёт Меля в Supabase, в коде его нет. */
 const REVIEW_MAIL = 'info.madarij.center+review@gmail.com';
 function viewPass(){
   const locked = S.attempts>=5;
-  return `<main class="login">
-  ${loginArt('MADARIJ','Учимся с любовью — ради довольства Аллаха')}
-  <section class="login-form">
-    <form class="login-card" data-form="pass" novalidate>
-      <button type="button" class="back-link" data-act="to-login">${ICON.back} Другая почта</button>
-      <div><h2>Вход для проверки</h2><p class="lead">App review sign-in: enter the password for <b>${esc(S.loginEmail)}</b>.</p></div>
+  return lgPage('Вход', 'для проверки', 'App review sign-in.', `
+    <form class="lg2-form" data-form="pass" novalidate>
+      <button type="button" class="lg2-pill" data-act="to-login">${ICON.back} Другая почта</button>
+      <div><h2>Пароль</h2><p class="lead">Enter the password for <b>${esc(S.loginEmail)}</b>.</p></div>
       ${locked ? `<div class="alert bad" role="alert">${ICON.lock}<div>Слишком много неверных попыток. Попробуйте позже.</div></div>` : S.codeErr ? `<div class="alert bad" role="alert">${ICON.info}<div>${S.codeErr}</div></div>` : ''}
       <div class="field"><label for="pw">Пароль / Password</label><input class="input" id="pw" type="password" autocomplete="current-password" ${locked?'disabled':''} required></div>
-      <button class="btn btn-primary btn-big" type="submit" ${locked||S.busy?'disabled':''}>${S.busy?'Проверяем…':'Войти'}</button>
-    </form>
-  </section></main>`;
+      <button class="lg2-btn" type="submit" ${locked||S.busy?'disabled':''}>${S.busy?'Проверяем…':'Войти'} ${SI.arrow}</button>
+    </form>`);
 }
 function viewCode(){
   if(LIVE && S.loginEmail===REVIEW_MAIL) return viewPass();
   const locked = S.attempts>=5;
-  return `<main class="login">
-  ${loginArt('Почти на месте','Код действует 10 минут и подходит только один раз.')}
-  <section class="login-form">
-    <form class="login-card" data-form="code" novalidate>
-      <button type="button" class="back-link" data-act="to-login">${ICON.back} Другая почта</button>
-      <div><h2>Введите код</h2><p class="lead">Мы отправили ${CODE_LEN} цифр на <b>${esc(S.loginEmail)}</b>. Письмо придёт с почты <b>info.madarij.center@gmail.com</b>. Если его нет во «Входящих», загляните в «Спам».</p></div>
+  return lgPage('Почти', 'на месте', 'Код действует <b>10 минут</b><br>и подходит только один раз.', `
+    <form class="lg2-form" data-form="code" novalidate>
+      <button type="button" class="lg2-pill" data-act="to-login">${ICON.back} Другая почта</button>
+      <div><h2>Введите код</h2><p class="lead">Мы отправили ${CODE_LEN} цифр на <b>${esc(S.loginEmail)}</b>. Письмо придёт с почты <b>info.madarij.center@gmail.com</b>.<br>Если его нет во «Входящих», загляните в «Спам».</p></div>
       ${locked ? `<div class="alert bad" role="alert">${ICON.lock}<div>Слишком много неверных попыток. Вход для этой почты закрыт на 15 минут.</div></div>`
         : S.codeErr ? `<div class="alert bad" role="alert">${ICON.info}<div>${S.codeErr}</div></div>` : ''}
-      <div class="code-boxes" role="group" aria-label="Код из письма" ${CODE_LEN>6?'style="gap:5px"':''}>
+      <div class="code-boxes lg2-code" role="group" aria-label="Код из письма" style="--n:${CODE_LEN}">
         ${Array.from({length:CODE_LEN},(_,i)=>`<input id="c${i}" inputmode="numeric" autocomplete="one-time-code" maxlength="${CODE_LEN}" aria-label="Цифра ${i+1}" ${locked?'disabled':''}>`).join('')}
       </div>
-      <button class="btn btn-primary btn-big" type="submit" ${locked||S.busy?'disabled':''}>${S.busy?'Проверяем…':'Войти'}</button>
-      ${LIVE ? `<button type="button" class="back-link" data-act="resend" style="align-self:center">Прислать код ещё раз</button>` : `<div class="alert info">${ICON.info}<div>Демо: код <b>123456</b>. В настоящей версии он приходит письмом.</div></div>`}
-    </form>
-  </section></main>`;
+      <button class="lg2-btn" type="submit" ${locked||S.busy?'disabled':''}>${S.busy?'Проверяем…':'Войти'} ${SI.arrow}</button>
+      ${LIVE ? `<button type="button" class="lg2-resend" data-act="resend">Прислать код ещё раз</button>` : `<div class="alert info">${ICON.info}<div>Демо: код <b>123456</b>. В настоящей версии он приходит письмом.</div></div>`}
+    </form>`);
 }
 function submitEmail(email){
   email = cleanEmail(email);
@@ -17536,10 +17599,10 @@ function siteDep(k){
   <section class="sx-cta-band sx-on-dark"><div class="sx-wrap"><div style="display:flex;flex-direction:column;gap:12px;max-width:640px" data-rv><span class="sx-eyebrow sx-gold">Контакты</span><h2 class="sx-disp sx-h2">Запись — через администратора</h2>${d.channel?`<a class="sx-lnk" href="${d.channel}" target="_blank" rel="noopener">Информационный канал: ${d.channelLabel}</a>`:''}<a class="sx-lnk" href="${d.admin}" target="_blank" rel="noopener">Администратор: ${d.adminLabel}</a></div>
     <a class="sx-btn sx-btn-gold" href="${d.admin}" target="_blank" rel="noopener" style="min-height:58px;padding:0 32px;font-size:16px" data-rv>Написать администратору ${SI.arrow}</a></div></section>`;
 }
-/* Мадраса: пока стоит готовый сайт отдела как есть (Джамиля потом переделает в новом стиле) */
-const SITE_EMBED = { madrasa:'sites/madrasa/index.html' };
+/* 22.12: Мадраса тоже на новых страницах дизайнера (главная, обучение по классам, Сира) */
+const SITE_EMBED = {};
 /* 20.12 (Меля): Рауда — новые страницы дизайнера (главная, Основное обучение, Сира). Открываются целиком, не в рамке: в рамке ломаются анимации по прокрутке */
-const SITE_OPEN = { sadik:'sites/rauda/index.html' };
+const SITE_OPEN = { sadik:'sites/rauda/index.html', madrasa:'sites/madrasa/index.html' };
 /* Ссылка с этих страниц на раздел сайта: /#s=home, /#s=madrasa, /#s=markaz, /#s=journal */
 const siteHash = () => { const m=/^#s=(home|about|dirs|madrasa|markaz|learn|teachers|library|journal|news)$/.exec(location.hash||''); return m?m[1]:''; };
 function siteHashDone(){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){} }
