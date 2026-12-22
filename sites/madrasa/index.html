@@ -139,8 +139,8 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
 .dk a{color:inherit;text-decoration:none}
 .dk img{display:block;max-width:100%;height:auto}
 /* шапка */
-.dk-h{position:sticky;top:0;z-index:50;background:rgba(255,240,229,.94);border-bottom:1px solid rgba(11,58,68,.08)}
-@supports (backdrop-filter:blur(8px)){.dk-h{background:rgba(255,240,229,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}}
+.dk-h{position:sticky;top:0;z-index:50;background:#FFF0E5;border-bottom:1px solid rgba(11,58,68,.08)}
+
 .dk-hin{display:flex;align-items:center;gap:26px;height:78px}
 .dk-back{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-left:-10px;border-radius:50%;color:var(--ink);transition:background .2s}
 .dk-back:hover{background:rgba(11,58,68,.07)}
@@ -234,6 +234,14 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
 @media (prefers-reduced-motion:reduce){.dk-js .dk-rv{opacity:1;transform:none;transition:none}}
 @media (min-width:1000px) and (max-width:1180px){.dk-nav a{padding:9px 9px;font-size:14.5px}.dk-hin{gap:16px}.dk-btn-s{padding:12px 16px;font-size:14.5px}.dk-card{grid-template-columns:40% 1fr;padding-right:22px}.dk-card h3{font-size:24px}}
 @media (min-width:1000px) and (max-width:1150px){.dk-nav a:nth-child(n+5){display:none}}
+/* папки наезжают друг на друга, как в телефонной версии */
+.dk-anc{height:0}
+.dk-dim{position:absolute;inset:0;z-index:3;border-radius:inherit;background:#2A2018;opacity:0;pointer-events:none;will-change:opacity}
+@media (min-width:1000px){
+  .dk-st{position:sticky;top:var(--st,78px);transform-origin:50% 0;will-change:transform}
+  .dk-hero{z-index:1}
+}
+@media (prefers-reduced-motion:reduce){.dk-st{position:relative;top:auto}}
 </style></head>
 <body>
 <div class="dk" id="dk">
@@ -244,7 +252,7 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
   <a class="dk-btn dk-btn-s" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener">Связаться с менеджером</a>
 </div></header>
 
-<section class="dk-hero" id="dk-top"><div class="dk-w dk-hg">
+<section class="dk-hero dk-st" id="dk-top"><i class="dk-dim" aria-hidden="true"></i><div class="dk-w dk-hg">
   <div class="dk-ht">
     <span class="dk-pill">Для детей от 8 лет</span>
     <h1>А знает ли ваш ребёнок, почему он исповедует <em>Ислам?</em></h1>
@@ -255,7 +263,8 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
   <div class="dk-hi"><img class="dk-hill" src="img/dk/hero.webp" alt="" width="852" height="530" fetchpriority="high"></div>
 </div></section>
 
-<section class="dk-s dk-blue" id="dk-about" style="z-index:2"><span class="dk-tab">О мадрасе</span><div class="dk-w dk-g2">
+<div class="dk-anc" data-for="dk-about"></div>
+<section class="dk-st dk-s dk-blue" id="dk-about" style="z-index:2"><i class="dk-dim" aria-hidden="true"></i><span class="dk-tab">О мадрасе</span><div class="dk-w dk-g2">
   <div class="dk-rv">
     <h2>Кто мы и каковы <em>наши цели?</em></h2>
     <p>Почему ребёнок знает, как совершать намаз, но без напоминания мамы его оставляет? Возможно, ему так и не объяснили, для чего он совершает намаз и перед Кем предстаёт пять раз в день.</p>
@@ -265,7 +274,8 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
   <div class="dk-rv dk-ill"><img src="img/dk/arch.webp" alt="" width="792" height="372" loading="lazy"></div>
 </div></section>
 
-<section class="dk-s dk-salmon" id="dk-courses" style="z-index:3"><span class="dk-tab">Курсы</span><div class="dk-w">
+<div class="dk-anc" data-for="dk-courses"></div>
+<section class="dk-st dk-s dk-salmon" id="dk-courses" style="z-index:3"><i class="dk-dim" aria-hidden="true"></i><span class="dk-tab">Курсы</span><div class="dk-w">
   <h2 class="dk-rv">Выберите путь обучения <em>вашего ребёнка</em></h2>
   <div class="dk-cards">
     <a class="dk-card dk-rv" href="obuchenie/index.html" style="--cb:#CDE3EF"><img src="img/dk/c1.webp" alt="" width="328" height="300" loading="lazy"><div><h3>Основное обучение</h3><p>Последовательное обучение по классам: от первых основ к более глубокому пониманию религии.</p><span class="dk-more">Подробнее о классах →</span></div></a>
@@ -275,7 +285,8 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
   </div>
 </div></section>
 
-<section class="dk-s dk-green" id="dk-works" style="z-index:4"><span class="dk-tab">Работы учеников</span><div class="dk-w">
+<div class="dk-anc" data-for="dk-works"></div>
+<section class="dk-st dk-s dk-green" id="dk-works" style="z-index:4"><i class="dk-dim" aria-hidden="true"></i><span class="dk-tab">Работы учеников</span><div class="dk-w">
   <div class="dk-head dk-rv"><h2>Это сделали <em>наши ученики!</em></h2><p>Каждая работа — шаг в обучении, старании и познании. Здесь мы делимся результатами занятий, творческими заданиями и достижениями наших учеников.</p></div>
   <div class="dk-rope dk-rv">
     <svg class="dk-cord" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q250 46 500 22 T1000 18" fill="none" stroke="#B7915F" stroke-width="3" stroke-linecap="round"/></svg>
@@ -286,7 +297,8 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
   </div>
 </div></section>
 
-<section class="dk-s dk-sky" id="dk-reviews" style="z-index:5"><span class="dk-tab">Отзывы</span><div class="dk-w dk-g2">
+<div class="dk-anc" data-for="dk-reviews"></div>
+<section class="dk-st dk-s dk-sky" id="dk-reviews" style="z-index:5"><i class="dk-dim" aria-hidden="true"></i><span class="dk-tab">Отзывы</span><div class="dk-w dk-g2">
   <div class="dk-rv">
     <h2>Что говорят <em>родители?</em></h2>
     <p>Скоро здесь появятся отзывы мам наших учеников, ин ша Аллах.</p>
@@ -299,7 +311,8 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
   </div>
 </div></section>
 
-<section class="dk-s dk-yellow" id="dk-articles" style="z-index:6"><span class="dk-tab">Статьи</span><div class="dk-w dk-g2 dk-rev">
+<div class="dk-anc" data-for="dk-articles"></div>
+<section class="dk-st dk-s dk-yellow" id="dk-articles" style="z-index:6"><i class="dk-dim" aria-hidden="true"></i><span class="dk-tab">Статьи</span><div class="dk-w dk-g2 dk-rev">
   <div class="dk-rv dk-ill"><img src="img/dk/note.webp" alt="" width="760" height="860" loading="lazy"></div>
   <div class="dk-rv">
     <h2>Растим детей <em>с любовью к религии</em></h2>
@@ -308,7 +321,8 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
   </div>
 </div></section>
 
-<section class="dk-s dk-peach" id="dk-family" style="z-index:7"><span class="dk-tab">Для всей семьи</span><div class="dk-w">
+<div class="dk-anc" data-for="dk-family"></div>
+<section class="dk-st dk-s dk-peach" id="dk-family" style="z-index:7"><i class="dk-dim" aria-hidden="true"></i><span class="dk-tab">Для всей семьи</span><div class="dk-w">
   <h2 class="dk-rv">Образование <em>для всей семьи</em></h2>
   <div class="dk-fam">
     <a class="dk-fc dk-rv" href="../rauda/index.html" style="--cb:#FDEAB8"><img src="img/dk/f1.webp" alt="" width="398" height="340" loading="lazy"><h3>Онлайн-садик MADARIJ</h3><p>Для детей от 4 до 7 лет.</p><i aria-hidden="true">↗</i></a>
@@ -317,7 +331,7 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
   </div>
 </div></section>
 
-<section class="dk-final" style="z-index:8"><div class="dk-w dk-g2">
+<section class="dk-st dk-final" style="z-index:8"><i class="dk-dim" aria-hidden="true"></i><div class="dk-w dk-g2">
   <div class="dk-rv">
     <h2>Начните путь вашего ребёнка <em>к осознанной вере</em> вместе с Мадрасой MADARIJ</h2>
     <p>Чтобы ребёнок не просто знал, как поклоняться Аллаху, а понимал, для чего он это делает.</p>
@@ -508,7 +522,15 @@ body{font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#EADFD3 
 <script>(function(){var d=document.getElementById('dk');if(!d)return;
 var H=function(){var h=d.querySelector('.dk-h');return h?h.offsetHeight:0};
 d.addEventListener('click',function(e){var a=e.target.closest('[data-dk]');if(!a)return;var t=document.getElementById(a.dataset.dk);if(!t)return;e.preventDefault();
-var y=a.dataset.dk==='dk-top'?0:t.getBoundingClientRect().top+scrollY-H()+(t.classList.contains('dk-s')?-30:0);scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+var an=d.querySelector('.dk-anc[data-for="'+a.dataset.dk+'"]');var y=a.dataset.dk==='dk-top'?0:(an?an.getBoundingClientRect().top+scrollY-48-H()-30:t.getBoundingClientRect().top+scrollY-H());scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+/* стопка папок: высота каждой — чтобы длинная папка сначала прокручивалась целиком, потом прилипала */
+var st=[].slice.call(d.querySelectorAll('.dk-st')),last=[],tk=false,red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function on(){return getComputedStyle(d).display!=='none'&&!red}
+function tops(){if(!on())return;var h=H(),vh=innerHeight;st.forEach(function(x){x.style.setProperty('--st',Math.min(h,vh-x.offsetHeight)+'px')});upd()}
+function upd(){tk=false;if(!on())return;var vh=innerHeight,hh=H();for(var i=0;i<st.length-1;i++){var nt=st[i+1].getBoundingClientRect().top,cov=nt<=hh+1;if(st[i].__c!==cov){st[i].__c=cov;st[i].style.visibility=cov?'hidden':''}var p=Math.min(1,Math.max(0,(vh-nt)/(vh*.9)));p=Math.round(p*400)/400;if(last[i]!==p){last[i]=p;st[i].style.transform=p>0?'scale('+(1-.05*p).toFixed(4)+')':'';st[i].querySelector('.dk-dim').style.opacity=(.26*p).toFixed(3)}}}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
+addEventListener('resize',tops);addEventListener('load',tops);tops();
+if(window.ResizeObserver){var ro=new ResizeObserver(function(){tops()});st.forEach(function(x){ro.observe(x)})}
 if('IntersectionObserver' in window){d.classList.add('dk-js');var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
 d.querySelectorAll('.dk-rv').forEach(function(x){io.observe(x)})}
 })();
