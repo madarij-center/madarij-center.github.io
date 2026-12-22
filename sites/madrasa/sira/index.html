@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сира Пророка ﷺ</title>
+<meta name="claude:search" content="Лендинг онлайн-курса сиры для детей от 8 лет в мадрасе. Описывает формат: 90 видеоуроков в трёх частях, задания для закрепления после каждого урока, раскрывающуюся программу всех трёх частей, три части курса, стоимость и запись через Telegram. Тёплая пергаментная страница с иллюстрациями пустынных селений, книги, шатра и гор, тёмно-зелёные кнопки с золотой каймой.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script>document.documentElement.classList.add("js")</script>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый, достойный, для родителей; повторяет макет школы
+   IDEA: старинный пергамент с парящими островками-селениями — стоянки пути
+   PICTURE: иллюстрации из макета, края растворены в пергаменте
+   COLOUR/TYPE: пергамент, тёмно-зелёный с золотой каймой, коричневые чернила; PT Serif + Amiri
+   LAYOUT: на компьютере две колонки, на телефоне одна по центру */
+:root{color-scheme:light;--bg:#f3e2cd;--paper:#f7ecdc;--ink:#2a1a10;--text:#3b2a1e;--mute:#6e5844;--gold:#c19a4f;--gold2:#e0c27f;--green:#0f3324;--green2:#1a5238}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color:var(--text);font:17px/1.6 "PT Serif",Georgia,serif;overflow-x:clip;background:radial-gradient(120% 60% at 50% 0%,#fbf3e7 0%,transparent 60%),linear-gradient(180deg,#f7ecdd,#f6e9d8 55%,#f9f1e6)}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;font-weight:700;color:var(--ink);line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,5vw,48px)}
+p{margin:0 0 14px}
+.s{font-family:Amiri,serif;font-weight:400;font-size:1.05em;line-height:1}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 34px;border-radius:999px;background:linear-gradient(180deg,var(--green2),var(--green));color:#f3e6c8;font-size:clamp(19px,2.4vw,24px);text-decoration:none;border:2px solid var(--gold);box-shadow:0 0 0 3px #f3e2cd,0 0 0 4.5px var(--gold),0 10px 22px -10px #3b2a1e99}
+.btn:focus-visible,.pill:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:5px}
+.arr{width:.9em;height:.9em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pill{gap:8px}
+.rule{display:flex;align-items:center;gap:14px;margin:12px auto 22px;max-width:420px}.rule::before,.rule::after{content:"";flex:1;height:1px;background:var(--gold)}.rule i{width:10px;height:10px;background:var(--gold);transform:rotate(45deg);flex:none}
+.feather{-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{display:flex;align-items:center;gap:18px;padding-top:18px;flex-wrap:wrap}
+.nav{justify-content:space-between}
+.logo{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--green);flex:none}
+.logo img{height:74px;width:auto;display:block}
+.logo span{font-size:15px;font-weight:700;letter-spacing:.32em;margin-right:-.32em;color:#3f4a12}
+.logo img{height:70px}
+.brand{font-size:20px;color:var(--ink);flex:1;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.brand::after{content:"";flex:1;height:1px;background:var(--gold);min-width:20px}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{min-height:44px;display:inline-flex;align-items:center;padding:0 22px;border-radius:999px;border:1.5px solid var(--gold);color:var(--ink);text-decoration:none;font-size:17px;background:var(--paper)}
+.pill.g{background:var(--green);color:#f3e6c8}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:center;padding-block:10px 30px}
+.hero .k{font-style:italic;font-size:clamp(19px,2.4vw,26px);color:var(--text)}
+.hero h1{font-size:clamp(44px,7vw,86px);margin:6px 0 8px}
+.hero .sub{font-style:italic;font-size:clamp(20px,2.6vw,28px);line-height:1.25;color:var(--text)}
+.hero .rule{margin:16px 0 18px;max-width:none}
+.hero .lead{font-size:18px;max-width:34em;margin-bottom:26px}
+.hero .pic img{width:100%;display:block}
+@media(max-width:820px){
+ .nav{flex-direction:column;gap:12px;text-align:center}.brand{flex:none;font-size:18px;white-space:normal;justify-content:center}.brand::after{display:none}.pills{justify-content:center}.pill{padding:0 16px;font-size:15px}
+ .hero{grid-template-columns:1fr;text-align:center}.hero .pic{order:-1}.hero .rule{margin-inline:auto;max-width:260px}.hero .lead{margin-inline:auto}
+}
+</style>
+<header class="wrap">
+  <nav class="nav">
+    <a class="logo" href="../index.html" aria-label="Назад на главную Мадрасы" style="position:relative"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;left:-26px;top:50%;transform:translateY(-50%)"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1F3B2C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="img/logo.png" alt="Логотип MADARIJ"><span>MADARIJ</span></a>
+    <div class="pills">
+      <a class="pill" href="#kak">Как проходит курс</a>
+      <a class="pill" href="#zadaniya">Задания</a>
+      <a class="pill" href="#programma">Программа</a>
+      <a class="pill g" href="#zapis">Запись <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </div>
+  </nav>
+  <div class="hero">
+    <div>
+      <div class="k">Курс для детей от 8 лет</div>
+      <h1>Сира Пророка <span class="s">ﷺ</span></h1>
+      <div class="sub">Полный курс: 90 уроков в трёх частях</div>
+      <div class="rule"><i></i></div>
+      <p class="lead">Каждый день открывается новый урок. От мира до ислама и детства Пророка <span class="s">ﷺ</span> до хиджры, Бадра, завоевания Мекки и последних дней его жизни — по одной стоянке в день.</p>
+      <a class="btn" href="#zapis">Записаться на курс <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </div>
+    <div class="pic"><div class="dust" aria-hidden="true"></div><img class="feather" src="img/hero.jpg" alt="Древнее селение среди гор и пальм"></div>
+  </div>
+</header>
+
+<style>
+.ttl{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+.ttl::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols p{padding:0 26px;border-left:1px solid var(--gold);margin:0}.cols p:first-child{padding-left:0;border:0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.card{position:relative;border-radius:24px;background:linear-gradient(160deg,#f8ecdb,#ecd6b9);border:1.5px solid #d8bf98;box-shadow:inset 0 0 0 5px #f6e9d6,0 12px 24px -16px #5a3b1e88;overflow:hidden;display:flex;flex-direction:column;text-align:center}
+.card .ic{width:52px;height:34px;margin:16px auto 0;border-radius:12px;background:var(--green);border:1.5px solid var(--gold);display:grid;place-items:center}
+.card .ic svg{width:20px;height:20px;fill:none;stroke:#f3e6c8;stroke-width:1.8}
+.card b{display:block;font-size:clamp(28px,3.4vw,44px);color:var(--ink);line-height:1.1;margin-top:8px;padding:0 10px}
+.card .tag{display:block;font-style:italic;font-size:14px;color:var(--green);margin:6px 14px 0;line-height:1.3}
+.card b.w{font-size:clamp(22px,2.4vw,32px)}
+.card span{display:block;padding:4px 16px 0;color:var(--text);font-size:16px;line-height:1.35}
+.card img{width:100%;display:block;margin-top:auto;padding-top:10px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
+@media(max-width:820px){
+ .ttl{justify-content:center}.ttl::after{display:none}
+ .ttl h2{background:linear-gradient(180deg,var(--green2),var(--green));color:#f3e6c8;padding:10px 28px;border-radius:14px;border:2px solid var(--gold);font-size:30px}
+ .cols{grid-template-columns:1fr;background:linear-gradient(160deg,#f8ecdb,#ecd6b9);border-radius:24px;padding:22px 22px 8px;border:1.5px solid #d8bf98;box-shadow:inset 0 0 0 5px #f6e9d6}
+ .cols p{padding:0 0 16px;border:0;margin-bottom:16px;border-bottom:1px solid var(--gold2)}.cols p:last-child{border:0;margin:0}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .card span{font-size:15px;padding:4px 10px 0}.card .tag{display:block;font-style:italic;font-size:14px;color:var(--green);margin:6px 14px 0;line-height:1.3}
+.card b.w{font-size:21px}
+}
+</style>
+<section class="wrap" id="kak" style="padding-top:20px">
+  <div class="ttl"><h2>Как проходит курс</h2></div>
+  <div class="cols">
+    <p>Ребёнок смотрит урок на платформе центра в удобное для семьи время: утром, днём или перед сном. Урок можно пересматривать в течение дня два-три раза или сколько захочется — ограничений на просмотры нет.</p>
+    <p>Новый урок открывается каждый день. Материалы не выдаются сразу, чтобы ребёнок проходил темы постепенно и вдумчиво. После каждого урока на платформе ждут задания для закрепления, о них подробнее ниже.</p>
+    <p>Видео выдержаны в спокойном историческом стиле. В них не изображаются Пророк <span class="s">ﷺ</span> и его сподвижники, нет изображений людей.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#f3e6c8"/></svg></div><b>90</b><span>видеоуроков в трёх частях, по одному в день</span><img src="img/c1.jpg" alt=""></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></div><b>8+</b><span>лет, возраст учеников</span><img src="img/c2.jpg" alt=""></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></div><b class="w">Свой кабинет</b><span>у каждого ребёнка на платформе центра</span><em class="tag">интерактивные задания для закрепления</em><img src="img/c3.jpg" alt=""></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6.5 8.5c-2.5 0-4 1.6-4 3.5s1.5 3.5 4 3.5c3.5 0 7.5-7 11-7 2.5 0 4 1.6 4 3.5s-1.5 3.5-4 3.5c-3.5 0-7.5-7-11-7z"/></svg></div><b class="w">Без ограничений</b><span>урок можно пересматривать сколько нужно</span><img src="img/c4.jpg" alt=""></div>
+  </div>
+</section>
+
+<style>
+.plat{padding-top:70px}
+.plat .intro{font-style:italic;font-size:19px;max-width:46em;margin:10px 0 0}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:26px}
+.shot{margin:0}
+.frame{border-radius:18px;background:#fbf4e8;border:1.5px solid var(--gold);box-shadow:inset 0 0 0 4px #fbf4e8,0 18px 34px -20px #3b2a1e99;padding:8px;overflow:hidden}
+.bar{display:flex;gap:6px;padding:4px 6px 9px}.bar i{width:9px;height:9px;border-radius:50%;background:var(--gold2)}
+.frame img{display:block;width:100%;border-radius:10px}
+.shot figcaption{text-align:center;font-style:italic;margin-top:12px;color:var(--text)}
+@media(max-width:760px){.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px;margin-inline:calc(-1*max(4vw,18px));padding-inline:max(4vw,18px)}.shot{flex:0 0 86%;scroll-snap-align:center}.plat h2,.plat .intro{text-align:center}.swipe{display:block!important}}
+.swipe{display:none;text-align:center;font-size:14px;color:var(--mute);margin-top:4px}
+</style>
+<section class="wrap plat" id="platforma">
+  <h2>Так выглядит платформа</h2>
+  <p class="intro">У каждого ребёнка свой кабинет: урок дня, путь из 30 остановок в каждой части, игры после каждого урока, карта путешествия и награды.</p>
+  <div class="shots">
+    <figure class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="img/pl_home.jpg" alt="Главная страница кабинета ученика" loading="lazy"></div><figcaption>Кабинет ученика: урок дня и «Мой путь»</figcaption></figure>
+    <figure class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="img/pl_lesson.jpg" alt="Викторина после урока" loading="lazy"></div><figcaption>Викторина после урока</figcaption></figure>
+    <figure class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="img/pl_path.jpg" alt="Путь Пророка из 30 остановок" loading="lazy"></div><figcaption>Путь Пророка <span class="s">ﷺ</span>: 30 остановок</figcaption></figure>
+    <figure class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="img/pl_games.jpg" alt="Игры, карта и награды" loading="lazy"></div><figcaption>Игры, карта путешествия и награды</figcaption></figure>
+  </div>
+  <div class="swipe">листайте в сторону →</div>
+</section>
+
+<style>
+.zad{padding-top:70px}
+.zad .intro{font-style:italic;font-size:19px;max-width:46em;margin:10px 0 0}
+.zgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:26px;align-items:start}
+.zwhy{border-radius:26px;background:radial-gradient(120% 120% at 50% 0%,var(--green2),var(--green));border:2px solid var(--gold);box-shadow:inset 0 0 0 5px var(--green),inset 0 0 0 6.5px var(--gold2),0 14px 26px -14px #2a1a10aa;padding:28px 28px 24px;color:#f3e6c8}
+.zwhy h3{color:#f3e6c8;font-size:clamp(22px,2.4vw,28px);margin-bottom:12px}
+.zwhy p{margin:0 0 12px;font-size:17px}.zwhy p:last-child{margin:0}
+.zwhy b{color:#f6dfa8}
+.zlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.zlist li{border-radius:20px;border:1.5px solid #d8bf98;background:linear-gradient(160deg,#f8ecdb,#efdcc2);box-shadow:inset 0 0 0 4px #f6e9d6,0 8px 18px -14px #5a3b1e88;padding:16px 16px 14px}
+.zlist svg{width:34px;height:34px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:6px}
+.zlist b{display:block;color:var(--ink);font-size:18px;line-height:1.2;margin-bottom:4px}
+.zlist span{font-size:15.5px;line-height:1.45;display:block}
+@media(max-width:900px){.zgrid{grid-template-columns:1fr}}
+@media(max-width:480px){.zlist{grid-template-columns:1fr}.zad h2,.zad .intro{text-align:center}}
+</style>
+<section class="wrap zad" id="zadaniya">
+  <h2 class="rise" data-r="1">Задания для закрепления</h2>
+  <p class="intro rise" data-r="1">Урок не заканчивается на видео. После каждого урока в кабинете ребёнка открываются задания к нему.</p>
+  <div class="zgrid">
+    <div class="zwhy rise" data-r="1">
+      <h3>Почему это важно</h3>
+      <p>Историю, которую ребёнок один раз послушал, через неделю он помнит смутно. Когда он сам расставляет события по порядку, ищет пары и отвечает на вопрос «почему?», урок остаётся с ним надолго.</p>
+      <p>После каждого ответа в викторине ребёнок видит объяснение, и при верном ответе, и при неверном. В объяснении <b>главная мысль урока</b>: почему сподвижники поступили так и чему это учит нас.</p>
+      <p>Задания составлены строго по тексту урока, ничего лишнего. За каждую игру ребёнок получает звёзды, а в кабинете копятся награды.</p>
+    </div>
+    <ul class="zlist">
+      <li class="rise" data-r="1" style="--d:.05s"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z M8 10h8M8 14h8M8 18h5"/></svg><b>Что мы узнали</b><span>Короткий итог урока в двух-трёх предложениях.</span></li>
+      <li class="rise" data-r="1" style="--d:.15s"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z M8 9h8M8 12h5"/></svg><b>Задание дня</b><span>Вопрос для размышления, который ребёнок обсуждает с мамой.</span></li>
+      <li class="rise" data-r="1" style="--d:.25s"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><b>Викторина «Почему?»</b><span>Вопросы о причинах поступков, а не только о датах и именах.</span></li>
+      <li class="rise" data-r="1" style="--d:.35s"><svg viewBox="0 0 24 24"><path d="M5 6h3M5 12h3M5 18h3M11 6h8M11 12h8M11 18h8"/></svg><b>По порядку</b><span>Расставить события урока так, как они шли одно за другим.</span></li>
+      <li class="rise" data-r="1" style="--d:.45s"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h4v10"/></svg><b>Найди пару</b><span>Соединить сподвижника и его поступок, событие и его причину.</span></li>
+      <li class="rise" data-r="1" style="--d:.55s"><svg viewBox="0 0 24 24"><path d="M4 4h7v3a2 2 0 1 0 0 4v2H4z M13 4h7v9h-3a2 2 0 1 0-4 0z M4 15h7v5H4z M13 15h7v5h-7z"/></svg><b>Собери картинку</b><span>Пазл из места событий, а после сборки вопрос по уроку.</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-top:70px;align-items:start}
+.cent{text-align:center}
+.ar{font-family:Amiri,serif;font-size:clamp(28px,3.4vw,38px);color:var(--ink);direction:rtl}
+.teach p{font-size:17px}
+.bookrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:10px;align-items:end;margin-top:6px}
+.bookrow img{width:100%;display:block}
+.bookrow img.bk{filter:drop-shadow(0 14px 12px #5a3b1e40)}
+.vill{width:100%;display:block;margin-top:8px}
+.prog h2{margin-top:2px}
+.acc details{margin-bottom:14px;border-radius:22px;border:1.5px solid #d8bf98;background:linear-gradient(160deg,#f8ecdb,#efdcc2);box-shadow:inset 0 0 0 4px #f6e9d6,0 8px 18px -14px #5a3b1e88;overflow:hidden}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 16px 14px 24px;min-height:64px}
+.acc summary::-webkit-details-marker{display:none}
+.acc h3{font-size:clamp(20px,2.3vw,26px);flex:1}
+.acc .u{font-style:italic;color:var(--text);border-left:1.5px solid var(--gold);padding-left:16px;white-space:nowrap;font-size:18px}
+.pm{width:40px;height:40px;border-radius:50%;background:var(--green);border:2px solid var(--gold);position:relative;flex:none}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:15px;height:2px;background:#f3e6c8;transform:translate(-50%,-50%)}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s}
+.acc details[open]>summary{background:linear-gradient(180deg,var(--green2),var(--green));border-bottom:2px solid var(--gold)}
+.acc details[open] h3,.acc details[open] .u{color:#f3e6c8}
+.acc details[open] .pm{background:transparent}
+.acc details[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.acc ol{list-style:none;margin:0;padding:16px 24px 18px;display:grid;gap:8px}
+.acc li{display:grid;grid-template-columns:2em 1fr;gap:6px;font-size:17px;line-height:1.4}
+.acc li i{font-style:normal;color:var(--gold);font-weight:700}
+.ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 10px}
+.ptabs button{font:inherit;cursor:pointer;border-radius:16px;border:1.5px solid #d8bf98;background:linear-gradient(160deg,#f8ecdb,#efdcc2);box-shadow:inset 0 0 0 3px #f6e9d6,0 6px 14px -12px #5a3b1e88;padding:10px 8px;color:var(--ink);font-size:17px;line-height:1.2;display:grid;justify-items:center;gap:2px;transition:background .3s,color .3s,transform .2s}
+.ptabs button em{font-style:normal;color:var(--gold);font-weight:700}
+.ptabs button small{font-style:italic;font-size:14px;color:var(--text)}
+.ptabs button:hover{transform:translateY(-2px)}
+.ptabs button[aria-selected=true]{background:linear-gradient(180deg,var(--green2),var(--green));border-color:var(--gold);color:#f3e6c8;box-shadow:0 0 0 2px #f3e2cd,0 0 0 3.5px var(--gold)}
+.ptabs button[aria-selected=true] small{color:#e9d9b6}
+.ptabs button:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.pnote{font-style:italic;text-align:center;margin:0 0 14px;color:var(--text)}
+.acc.sw details{animation:swin .5s both;animation-delay:var(--d,0s)}
+@keyframes swin{from{opacity:0;transform:translateY(14px)}}
+.part .pd{margin:6px auto 0;max-width:22em;font-size:16px;line-height:1.4}
+.part .po{display:inline-block;margin-top:10px;padding:7px 16px;border-radius:999px;border:1.5px solid var(--gold);color:var(--green);font-style:italic;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap;transition:background .3s,color .3s}
+.part .po:hover{background:var(--green);color:#f3e6c8}
+@media(max-width:560px){.ptabs{gap:6px}.ptabs button{font-size:14px;padding:8px 4px}.ptabs button small{font-size:12px}}
+@media(max-width:700px){.part .pd{margin-left:0}}
+@media(max-width:900px){.two{grid-template-columns:1fr;padding-top:50px}}
+@media(max-width:560px){.acc summary{padding-left:18px;gap:10px}.acc .u{padding-left:10px;font-size:15px}.bookrow{grid-template-columns:1fr}.bookrow img{max-width:320px;margin:0 auto}}
+</style>
+<section class="wrap two">
+  <div class="teach">
+    <div class="cent"><div class="ar" lang="ar">سيرة خاتم النبيين <span class="s">ﷺ</span></div><div class="rule"><i></i></div><h2>Чему и как учим</h2></div>
+    <div class="bookrow" style="margin-top:22px">
+      <p>За основу взята книга «Сира Хатам ан-Набиййин» — «Жизнеописание Печати пророков <span class="s">ﷺ</span>». Её дополняют материалы из других достоверных источников, адаптированные для детей.</p>
+      <img class="bk" src="img/book.webp" alt="Старинная книга в зелёном переплёте">
+    </div>
+    <p>Сложные слова объясняем понятным языком, а повествование остаётся серьёзным и живым: это не сказка и не сухая лекция.</p>
+    <p>Цель каждого урока — научить ребёнка думать, анализировать и размышлять, а не только запоминать события. Поэтому в каждом уроке есть вопросы для размышления. Мы объясняем, почему люди поступали так, как поступали, и почему Пророк <span class="s">ﷺ</span> в той или иной ситуации поступил именно так.</p>
+    <p>Мальчики увидят мужество и ответственность сподвижников, девочки — верность, стыдливость и мудрость праведных женщин.</p>
+    <img class="vill feather" src="img/mvill.jpg" alt="">
+  </div>
+  <div class="prog" id="programma">
+    <div class="cent"><h2>Программа курса</h2><div class="rule"><i></i></div></div>
+    <div class="ptabs" id="ptabs" role="tablist"><button role="tab" data-p="0"><em>I</em>Часть первая<small>уроки 1–30</small></button><button role="tab" data-p="1"><em>II</em>Часть вторая<small>уроки 31–60</small></button><button role="tab" data-p="2"><em>III</em>Часть третья<small>уроки 61–90</small></button></div>
+    <p class="pnote" id="pnote"></p>
+    <div class="acc" id="acc"></div>
+  </div>
+</section>
+
+<style>
+.parts-s{padding-top:60px}
+.parts-s .intro{font-style:italic;font-size:19px;max-width:44em}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px;position:relative}
+.parts::before{content:"";position:absolute;left:16%;right:16%;top:24%;height:2px;background:var(--gold);opacity:.7}
+.part{text-align:center;position:relative}
+.part img{width:100%;max-width:400px;display:block;margin:0 auto}
+.part h3{font-size:clamp(22px,2.4vw,30px);margin-top:8px}
+.part h3 em{font-style:normal;color:var(--mute);margin-right:10px}
+.part span{font-style:italic;color:var(--text)}
+@media(max-width:700px){
+ .parts{grid-template-columns:1fr;gap:6px}.parts::before{left:22%;right:auto;top:6%;bottom:12%;width:2px;height:auto}
+ .part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;text-align:left;gap:12px}
+ .part h3 em{display:inline-block;background:var(--green);color:#f3e6c8;border:1.5px solid var(--gold);border-radius:12px;padding:0 12px;margin:0 0 6px;font-size:20px}
+ .part h3{font-size:24px}.part h3 em{display:table}
+}
+</style>
+<section class="wrap parts-s">
+  <h2>Три части курса</h2>
+  <p class="intro" style="margin-top:10px">Полный курс — 90 уроков в трёх частях. Сейчас открыта запись на первую часть. Каждая следующая часть приобретается отдельно.</p>
+  <div class="parts"><span class="walker" aria-hidden="true"></span>
+    <div class="part"><img class="feather" src="img/p1.jpg" alt=""><div><h3><em>I</em>Часть первая</h3><span>30 уроков · Рамадан · сейчас</span><p class="pd">От мира до ислама до битвы при Ухуде</p><a class="po" href="#programma" data-p="0">Смотреть уроки</a></div></div>
+    <div class="part"><img class="feather" src="img/p2.jpg" alt=""><div><h3><em>II</em>Часть вторая</h3><span>30 уроков · после Рамадана</span><p class="pd">От Ухуда до похода в Муту: Ров, Худайбия, письма царям, Хайбар</p><a class="po" href="#programma" data-p="1">Смотреть уроки</a></div></div>
+    <div class="part"><img class="feather" src="img/p3.jpg" alt=""><div><h3><em>III</em>Часть третья</h3><span>30 уроков · завершение</span><p class="pd">Завоевание Мекки, Хунайн, Табук, прощальный хадж и последние дни Пророка <span class="s">ﷺ</span></p><a class="po" href="#programma" data-p="2">Смотреть уроки</a></div></div>
+  </div>
+</section>
+
+
+<style>
+.join{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:60px}
+.join .left img{width:100%;display:block;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent),linear-gradient(0deg,#000 80%,transparent);mask-image:radial-gradient(ellipse 90% 80% at 30% 60%,#000 60%,transparent 100%)}
+.join .mid{text-align:center}
+.join .mid h2{font-size:clamp(30px,3.6vw,44px)}
+.join .mid .q{font-style:italic;font-size:19px;margin:14px 0 20px}
+.inf{display:grid;gap:16px;width:fit-content;margin:0 auto;justify-items:start}
+.inf div{display:grid;grid-template-columns:40px auto;gap:16px;align-items:center;text-align:left}
+.inf svg{width:38px;height:38px;fill:none;stroke:var(--gold);stroke-width:1.6;justify-self:center}
+.inf b{display:block;color:var(--ink)}.inf span{font-style:italic}
+.right{display:grid;gap:16px;justify-items:center;text-align:center}
+.plaque{width:100%;max-width:440px;border-radius:30px;background:radial-gradient(120% 120% at 50% 0%,var(--green2),var(--green));border:2px solid var(--gold);box-shadow:inset 0 0 0 5px var(--green),inset 0 0 0 6.5px var(--gold2),0 14px 26px -14px #2a1a10aa;padding:22px 16px;color:#f3e6c8}
+.plaque b{display:block;font-size:clamp(48px,6vw,68px);line-height:1;white-space:nowrap}
+.plaque span{font-style:italic;font-size:18px}
+.disc{border:1.5px solid var(--gold);border-radius:999px;padding:10px 22px;background:var(--paper);font-size:17px}
+.disc b{white-space:nowrap;font-size:20px;color:var(--ink)}
+.mgr{font-style:italic;margin:0}
+.tg{display:inline-flex;align-items:center;gap:10px;color:var(--green);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--gold2);padding-bottom:2px;font-size:16px;overflow-wrap:anywhere}
+.tg svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linejoin:round}
+.tg:hover{border-color:var(--green)}
+@media(max-width:980px){.join{grid-template-columns:1fr}.join .left{display:none}.join .mid h2{background:linear-gradient(180deg,var(--green2),var(--green));color:#f3e6c8;border:2px solid var(--gold);border-radius:16px;padding:12px 18px}}
+</style>
+<section class="wrap join" id="zapis">
+  <div class="left"><img src="img/enr.jpg" alt=""></div>
+  <div class="mid">
+    <h2>Запись на курс</h2>
+    <p class="q">Пусть этот Рамадан станет для вашего ребёнка месяцем, который приблизит его к Посланнику Аллаха <span class="s">ﷺ</span>.</p>
+    <div class="inf">
+      <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><p style="margin:0"><b>Начало первой части:</b><span>первый день Рамадана</span></p></div>
+      <div><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><p style="margin:0"><b>Где проходит:</b><span>платформа центра</span></p></div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="plaque"><b>2 500 ₽</b><span>За одну часть: 30 уроков и задания к каждому</span></div>
+    <div class="disc">Второй ребёнок: скидка 10% — <b>2 250 ₽</b></div>
+    <a class="btn" target="_blank" rel="noopener" href="https://t.me/umm_rayna_madarij">Записаться в Telegram <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    <p class="mgr">Менеджер: @umm_rayna_madarij</p>
+    <a class="tg" href="https://t.me/madrosa_madarij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z M9 13l8-6"/></svg>Мадраса в Telegram: t.me/madrosa_madarij</a>
+  </div>
+</section>
+
+<style>
+footer{margin-top:40px;text-align:center}
+footer img{width:100%;max-height:260px;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%);mask-image:linear-gradient(180deg,transparent,#000 35%)}
+footer .b{padding:20px 18px 30px;font-size:20px;color:var(--ink);font-weight:700;display:flex;align-items:center;gap:20px;max-width:1100px;margin:0 auto}
+footer .b::before,footer .b::after{content:"";flex:1;height:1px;background:var(--gold)}
+@media(max-width:600px){footer .b{font-size:16px}footer .b::before,footer .b::after{display:none}footer .b{justify-content:center}}
+</style>
+<footer>
+  <img src="img/footer.jpg" alt="">
+  <div class="b">Мадраса MADARIJ</div>
+</footer>
+
+<script>
+{
+const P=[
+ {note:"Рамадан · новый урок каждый день",g:[
+ ["Мир до Пророка ﷺ","Уроки 1–4",["Знакомство с сирой и её особенности","Мир во тьме: древние религии и народы","Аравия до ислама","Почему Пророк ﷺ был послан в Аравии"]],
+ ["Мекка и Кааба","Уроки 5–8",["Хаджар, Исмаил и источник Замзам","Жертвоприношение и строительство Каабы","Курайшиты и первые идолы","Год слона; Абдуллах и Амина"]],
+ ["Детство и юность","Уроки 9–10",["Рождение, Халима, сиротство, Абу Талиб, аль-Амин","Женитьба на Хадидже, перестройка Каабы, Хильф аль-Фудуль"]],
+ ["Начало пророчества","Уроки 11–19",["Пещера Хира и первое откровение","Первые мусульмане и призыв на холме Сафа","Испытания первых мусульман: Билал, семья Ясира","Курайшиты против Пророка ﷺ; ислам Хамзы","Переселение в Абиссинию и речь Джафара","Ислам Умара","Бойкот, ущелье Абу Талиба и Год печали","Ат-Туфайль ад-Давси и Таиф","Исра и Мирадж, предписание намаза"]],
+ ["Хиджра","Уроки 20–23",["Ансары и две присяги у Акабы","Заговор курайшитов и ночь выхода","Пещера Саур, Сурака и Умм Мабад","Медина встречает Пророка ﷺ"]],
+ ["Медина, Бадр и Ухуд","Уроки 24–30",["Братство мухаджиров и ансаров, азан, смена киблы","Первые отряды и пост Рамадана","Бадр: караван, совет и путь к колодцам","День Различения","Перед Ухудом","Ухуд: ошибка лучников","После Ухуда"]]]},
+ {note:"После Рамадана · новый урок каждый день",g:[
+ ["Испытания после Ухуда","Уроки 31–33",["Ар-Раджи и колодец Маауна; слово убитого, ставшее причиной ислама убийцы","Изгнание Бану ан-Надир","Поход Зат ар-Рика"]],
+ ["Битва у Рва","Уроки 34–39",["Союз племён и совет Сальмана: мудрость — потерянная вещь верующего","Все копают ров вместе: равенство и взаимная помощь","Необычные события при рытье рва","«Когда они пришли к вам сверху и снизу»","Али и Амр ибн Абд Вудд: витязь ислама и витязь джахилии","Мать вдохновляет сына; «Аллаху принадлежат войска небес и земли»"]],
+ ["Бану Курайза","Уроки 40–42",["Бану Курайза нарушают договор; поход к ним","Саад ибн Муаз: не бояться ничьих упрёков ради Аллаха","Прощение обидевшего и щедрость к тому, кто отказал"]],
+ ["Худайбия","Уроки 43–48",["Сон Пророка ﷺ и путь к Мекке после долгой разлуки","Присяга Ридван","Договор: мир, мудрость и кротость","Испытание договором и возвращение в Медину","Унизительный мир или явная победа?","«Быть может, вам неприятно то, что для вас благо»; ислам Халида и Амра ибн аль-Аса"]],
+ ["Письма царям","Уроки 49–50",["Призыв с мудростью; Ираклий узнаёт истину, но не принимает ислам","Достойный ответ Негуса и Мукаукиса; высокомерие Хосроя"]],
+ ["Хайбар","Уроки 51–54",["Награда от Аллаха; войско верующих во главе с пророком","Победоносный командир; лев Аллаха и витязь иудеев","Мало дел, большая награда; «Не за этим я последовал за тобой»","Условия Хайбара, отравленная баранина и победы"]],
+ ["Умра и Мута","Уроки 55–60",["Умра возмещения; спор за право растить дочь Хамзы","Убийство посла мусульман; первое войско в земли Рума","«Мы сражаемся не числом и не силой»","Три командира: Зайд, Джафар и Абдуллах ибн Раваха","Мудрость Халида; весть, которую увидели глазами","Джафар с двумя крыльями; «Они вернутся в бой, а не бежали»"]]]},
+ {note:"Завершение курса · новый урок каждый день",g:[
+ ["Завоевание Мекки","Уроки 61–71",["Бану Бакр нарушают договор; мольба о помощи","Курайшиты хотят обновить договор; Пророк ﷺ дороже отцов и детей","Растерянность Абу Суфьяна, подготовка к походу, прощение оступившегося","Абу Суфьян перед Посланником Аллаха ﷺ","Всеобщее прощение; Абу Суфьян перед шествием","Вход в Мекку со смирением, а не с гордостью","День милости, а не бойни","Очищение Харама от идолов; «Сегодня день добра и верности»","Религия единобожия и единства; перед законом Аллаха все равны","Присяга на ислам; «Ваша жизнь — моя жизнь»","Конец обычаев джахилии; плоды завоевания Мекки"]],
+ ["Хунайн и Таиф","Уроки 72–77",["Хавазин собираются; в долине Хунайн","Победа и спокойствие","Осада Таифа; милость на поле боя","Снятие осады; пленники и трофеи Хунайна","Пленных возвращают Хавазин; мягкость и щедрость","Покорные, а не принуждённые; никаких уступок идолопоклонству"]],
+ ["Табук","Уроки 78–81",["Время похода; сподвижники соревнуются в расходах","Войско идёт к Табуку и возвращается в Медину","Испытание Каба ибн Малика и его спасение","Последний поход; первый хадж в исламе и сура «Покаяние»"]],
+ ["Год делегаций и прощальный хадж","Уроки 82–84",["Делегации идут в Медину; предписание закята","Время прощального хаджа","Как совершил хадж Пророк ﷺ"]],
+ ["Последние дни","Уроки 85–89",["Миссия завершена; болезнь Посланника Аллаха ﷺ","Последние наставления: против высокомерия, о скромности в мирском и о намазе","Прощальная речь и последний взгляд на ряды молящихся","Как Пророк ﷺ покинул этот мир; как сподвижники приняли весть","Твёрдость Абу Бакра; присяга и прощание с Пророком ﷺ"]],
+ ["Семья и облик Пророка ﷺ","Урок 90",["Матери верующих, дети Пророка ﷺ, его нрав и облик"]]]}
+];
+const sal=t=>t.replace(/ﷺ/g,'<span class="s">ﷺ</span>');
+const acc=document.getElementById('acc'),tabs=[...document.querySelectorAll('#ptabs button')];
+const show=(p,anim)=>{let n=p*30;
+ acc.innerHTML=P[p].g.map(([t,r,l],k)=>`<details${k?'':' open'} style="--d:${(k*.08).toFixed(2)}s"><summary><h3>${sal(t)}</h3><span class="u">${r}</span><span class="pm" aria-hidden="true"></span></summary><ol>${l.map((x,i)=>`<li style="--i:${i}"><i>${++n}</i><span>${sal(x)}</span></li>`).join('')}</ol></details>`).join('');
+ document.getElementById('pnote').textContent=P[p].note;
+ tabs.forEach((b,i)=>{b.setAttribute('aria-selected',i===p);b.tabIndex=i===p?0:-1});
+ if(anim){acc.classList.remove('sw');void acc.offsetWidth;acc.classList.add('sw')}};
+tabs.forEach((b,i)=>b.onclick=()=>show(i,1));
+document.getElementById('ptabs').addEventListener('keydown',e=>{const c=tabs.findIndex(b=>b.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const k=(c+(e.key==='ArrowRight'?1:2))%3;show(k,1);tabs[k].focus()}});
+document.querySelectorAll('.po').forEach(a=>a.addEventListener('click',()=>show(+a.dataset.p,1)));
+show(0,0);
+}
+</script>
+
+<style>
+/* ДВИЖЕНИЕ: чернила проявляются, золото прочерчивается, остров парит, путь проходит по стоянкам */
+.bar-top{position:fixed;top:0;left:0;right:0;height:3px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold2),var(--gold),var(--green2));z-index:50;pointer-events:none}
+/* чернила: текст проявляется слева направо */
+.js .ink{clip-path:inset(-10% 100% -10% 0);transition:clip-path 1.1s cubic-bezier(.6,.05,.25,1);transition-delay:var(--d,0s)}
+.js .in .ink,.js .ink.in{clip-path:inset(-10% -2% -10% 0)}
+.js .ink-r{clip-path:inset(-10% 0 -10% 100%);transition:clip-path 1.3s cubic-bezier(.6,.05,.25,1)}
+.js .in .ink-r{clip-path:inset(-10% 0 -10% -2%)}
+.js .rise{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.75,.2,1);transition-delay:var(--d,0s)}
+.js .in .rise,.js .rise.in{opacity:1;transform:none}
+/* золотые линии прочерчиваются от центра */
+.js .rule::before{transform-origin:100% 50%}.js .rule::after{transform-origin:0 50%}
+.js .rule::before,.js .rule::after{transform:scaleX(0);transition:transform 1s cubic-bezier(.6,.05,.25,1) .3s}
+.js .rule i{transform:rotate(45deg) scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1) .15s}
+.js .in .rule::before,.js .in .rule::after,.js .rule.in::before,.js .rule.in::after{transform:none}
+.js .in .rule i,.js .rule.in i{transform:rotate(225deg) scale(1)}
+.js .ttl::after{transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s cubic-bezier(.6,.05,.25,1) .4s}
+.js .ttl.in::after{transform:none}
+/* парящий остров и пылинки */
+.hero .pic{position:relative}
+.hero .pic img{animation:levit 7s ease-in-out infinite}
+.hero .pic::after{content:"";position:absolute;left:22%;right:22%;bottom:-2%;height:7%;border-radius:50%;background:radial-gradient(closest-side,#5a3b1e44,transparent);animation:shadow 7s ease-in-out infinite;z-index:-1}
+@keyframes levit{50%{transform:translateY(-14px)}}
+@keyframes shadow{50%{transform:scaleX(.85);opacity:.6}}
+.js .hero .pic img{opacity:0;transform:translateY(40px) scale(.96);transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.2,.75,.2,1)}
+.js .hero.in .pic img{opacity:1;transform:none}
+.dust{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.dust i{position:absolute;bottom:-10px;width:var(--z);height:var(--z);border-radius:50%;background:radial-gradient(circle,#f6dfa8,#c19a4f00 70%);opacity:0;animation:dust var(--t) linear var(--w) infinite}
+@keyframes dust{10%{opacity:.9}80%{opacity:.6}100%{transform:translate(var(--x),-110%);opacity:0}}
+/* карточки поворачиваются, как плитки */
+.cards{perspective:1100px}
+.js .card{opacity:0;transform:rotateY(-75deg);transform-origin:0 50%;transition:opacity .6s ease,transform 1s cubic-bezier(.2,.8,.25,1);transition-delay:var(--d,0s)}
+.js .cards.in .card{opacity:1;transform:none}
+.card img{transition:transform .8s ease}.card:hover img{transform:scale(1.06)}
+.card .ic{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.card:hover .ic{transform:translateY(-3px) rotate(-6deg)}
+/* кадры платформы разворачиваются, как свиток */
+.js .shot .frame{clip-path:inset(0 0 100% 0 round 18px);transition:clip-path 1.2s cubic-bezier(.6,.05,.25,1);transition-delay:var(--d,0s)}
+.js .shot .frame img{transform:scale(1.12);transition:transform 1.8s cubic-bezier(.2,.75,.2,1);transition-delay:var(--d,0s)}
+.js .shots.in .shot .frame{clip-path:inset(0 0 0 0 round 18px)}
+.js .shots.in .shot .frame img{transform:none}
+.js .shot figcaption{opacity:0;transition:opacity .8s ease;transition-delay:calc(var(--d,0s) + .9s)}
+.js .shots.in .shot figcaption{opacity:1}
+/* книга и селение */
+.bookrow img{animation:book 6s ease-in-out infinite}
+@keyframes book{50%{transform:translateY(-8px) rotate(-1.2deg)}}
+.vill{animation:pan 22s ease-in-out infinite alternate}
+@keyframes pan{to{transform:scale(1.06) translateX(-1.5%)}}
+.teach{overflow:hidden}
+/* программа: плавное раскрытие */
+:root{interpolate-size:allow-keywords}
+.acc details::details-content{height:0;overflow:clip;transition:height .5s ease,content-visibility .5s allow-discrete}
+.acc details[open]::details-content{height:auto}
+.acc details[open] li{animation:li .5s both;animation-delay:calc(var(--i,0)*60ms + 100ms)}
+@keyframes li{from{opacity:0;transform:translateY(8px);filter:blur(3px)}}
+.acc summary{transition:background .35s}
+.js .acc details{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.js .acc.in details{opacity:1;transform:none}
+/* путь по трём частям */
+.parts::before{transform:scaleX(0);transform-origin:0 50%;transition:transform 3s linear .2s}
+.parts.in::before{transform:none}
+.walker{position:absolute;left:16%;top:24%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3cf,var(--gold) 60%,#8a6a2c);box-shadow:0 0 0 4px #c19a4f33,0 0 14px #e0c27f;z-index:2;opacity:0}
+.parts.in .walker{animation:walk 3s linear .2s forwards}
+@keyframes walk{0%{opacity:1;left:16%}96%{opacity:1}100%{opacity:1;left:84%}}
+.js .part{opacity:0;transform:translateY(34px) scale(.94);transition:opacity .8s ease,transform 1s cubic-bezier(.3,1.4,.5,1);transition-delay:var(--d,0s)}
+.js .parts.in .part{opacity:1;transform:none}
+.part img{transition:transform .6s ease}.part:hover img{transform:translateY(-8px)}
+/* отзывы ложатся, как листы */
+/* запись */
+.plaque{position:relative;overflow:hidden}
+.plaque::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#f6dfa855 50%,transparent 65%);transform:translateX(-120%);animation:sheen 5s ease-in-out 1s infinite;pointer-events:none}
+@keyframes sheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.btn{position:relative;overflow:hidden;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#f6dfa840 50%,transparent 65%);transform:translateX(-120%);animation:sheen 6s ease-in-out 2s infinite;pointer-events:none}
+.js .join .left img{opacity:0;transform:translateX(-30px);transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.75,.2,1)}
+.js .join.in .left img{opacity:1;transform:none}
+.js .q{opacity:0;filter:blur(6px);transition:opacity 1.4s ease .3s,filter 1.4s ease .3s}
+.js .join.in .q{opacity:1;filter:none}
+.js .plaque,.js .disc{opacity:0;transform:scale(.92);transition:opacity .7s ease,transform .8s cubic-bezier(.3,1.5,.5,1);transition-delay:var(--d,0s)}
+.js .join.in .plaque,.js .join.in .disc{opacity:1;transform:none}
+footer img{animation:pan 26s ease-in-out infinite alternate}
+footer{overflow:hidden}
+@media(max-width:700px){
+ .walker{left:22%;top:6%}
+ .parts::before{transform:scaleY(0);transform-origin:50% 0}
+ .parts.in::before{transform:none}
+ @keyframes walk{0%{opacity:1;top:6%}96%{opacity:1}100%{opacity:1;top:88%}}
+}
+@media (prefers-reduced-motion:reduce){.walker,.dust{display:none}}
+</style>
+<div class="bar-top" id="bartop" aria-hidden="true"></div>
+<script>
+{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=q=>document.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const D=(els,step,base=0)=>els.forEach((e,i)=>e.style.setProperty('--d',(base+i*step).toFixed(2)+'s'));
+/* первый экран: чернила по строкам */
+const ht=[$('.hero .k'),$('.hero h1'),$('.hero .sub')];ht.forEach(e=>e.classList.add('ink'));D(ht,.35,.15);
+[$('.hero .lead'),$('.hero .btn')].forEach((e,i)=>{e.classList.add('rise');e.style.setProperty('--d',(1.2+i*.2)+'s')});
+/* пылинки над островом */
+if(!calm)$('.dust').innerHTML=Array.from({length:16},(_,i)=>`<i style="left:${(i*37)%100}%;--z:${4+(i*3)%7}px;--t:${9+(i*5)%9}s;--w:${(i*0.7)%8}s;--x:${(i%2?1:-1)*(10+i*3)}px"></i>`).join('');
+/* остальные элементы */
+$$('.ttl,.rule,.cards,.shots,.acc,.parts,.join,.two .teach .cent').forEach(e=>e.dataset.r=1);
+$$('.cols p').forEach((p,i)=>{p.classList.add('ink');p.style.setProperty('--d',(i*.35)+'s')});$('.cols').dataset.r=1;
+D($$('.card'),.15);D($$('.shot'),.2);D($$('.part'),1.2,.25);D([$('.plaque'),$('.disc')],.2,.4);
+$('.ar').classList.add('ink-r');$('.two .teach h2').classList.add('rise');
+$$('.two .teach p').forEach(p=>{p.classList.add('rise');p.dataset.r=1});
+$$('.parts-s h2,.parts-s .intro,.plat h2,.plat .intro,.prog h2').forEach(e=>{e.classList.add('rise');e.dataset.r=1});
+/* счёт 30 и 8 */
+const count=b=>{const t=b.textContent,n=parseInt(t);if(!n)return;const t0=performance.now();const f=x=>{const k=Math.min(1,(x-t0)/1100);b.textContent=t.replace(/\d+/,Math.round(n*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+/* программа: номера строк для каскада */
+const acc=$('#acc');const mark=()=>$$('li',acc).forEach(l=>{const ol=l.parentNode;l.style.setProperty('--i',[...ol.children].indexOf(l))});mark();
+D($$('details',acc),.1);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');if(t.classList.contains('cards')&&!calm)$$('.card b',t).forEach(count);io.unobserve(t)}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+const all=$$('[data-r]');
+if(calm){all.forEach(e=>e.classList.add('in'));$('.hero').classList.add('in');ht.forEach(e=>e.classList.add('in'));$$('.hero .rise').forEach(e=>e.classList.add('in'))}
+else{all.forEach(e=>io.observe(e));requestAnimationFrame(()=>requestAnimationFrame(()=>{$('.hero').classList.add('in')}))}
+/* полоска чтения */
+const bar=$('#bartop');let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?scrollY/m:0})`;tk=0})},{passive:true});
+}
+</script>
+</body>
+</html>

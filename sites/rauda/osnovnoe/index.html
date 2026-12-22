@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Основное обучение — садик MADARIJ</title>
+<meta name="claude:search" content="Лендинг основного обучения в онлайн исламском садике MADARIJ для детей 4–7 лет: четыре ступени, занятия в Zoom, личный кабинет ребёнка со скриншотами, программа каждой ступени с раскрывающимися темами уроков, место для отзывов и запись через Telegram. Тёплые пластилиновые иллюстрации, бумажный самолётик летит по пунктиру через всю страницу при прокрутке.">
+<style>
+@font-face{font-family:Nunito;font-weight:500;font-display:swap;src:url(fonts/nunito-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Nunito;font-weight:500;font-display:swap;src:url(fonts/nunito-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(fonts/nunito-cyrillic-900-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(fonts/nunito-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Comfortaa;font-weight:700;font-display:swap;src:url(fonts/comfortaa-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Comfortaa;font-weight:700;font-display:swap;src:url(fonts/comfortaa-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Amiri;font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400-normal.woff2) format('woff2')}
+@font-face{font-family:Amiri;font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-700-normal.woff2) format('woff2')}
+@media(max-width:600px){.dec.hm{display:none}}
+</style>
+<link rel="icon" href="img/favicon.png">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* IDEA: путь ребёнка по ступеням — бумажный самолётик летит по пунктиру через всю страницу
+   COLOUR: тёплый крем, глубокий зелёно-бирюзовый для заголовков, мягкая терракота для кнопок, пастель логотипа
+   TYPE: Nunito (как на платформе), Amiri для арабского */
+:root{color-scheme:light;--bg:#fdf5ec;--card:#fffaf4;--ink:#22403e;--text:#3b4644;--mute:#6d7573;--tc:#de7a5e;--tc2:#eb9478;--tcd:#b8573d;--ol:#8fa462;--ol2:#e3ebcd;--sky:#bcd5e7;--sky2:#e2eef6;--bt:#f5d98f;--bt2:#fbefc9;--pe:#f7ccb5;--pe2:#fde6d9;--line:#efdcca;interpolate-size:allow-keywords}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:500 16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:hidden;position:relative;max-width:100%;overscroll-behavior-x:none}
+h1,h2,h3{font-family:Comfortaa,Nunito,sans-serif;color:var(--ink);font-weight:700;line-height:1.15;margin:0 0 18px;text-wrap:balance;letter-spacing:-.02em}
+@font-face{font-family:Lora;font-style:italic;font-weight:500;font-display:swap;src:url(fonts/lora-cyrillic-500-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Lora;font-style:italic;font-weight:500;font-display:swap;src:url(fonts/lora-latin-500-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Lora;font-style:italic;font-weight:600;font-display:swap;src:url(fonts/lora-cyrillic-600-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Lora;font-style:italic;font-weight:600;font-display:swap;src:url(fonts/lora-latin-600-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.hand{font-family:Lora,serif;font-style:italic;font-weight:500;letter-spacing:0}
+h2{font-size:clamp(28px,4vw,42px)}
+p{margin:0 0 12px}
+.ar,.s{font-family:Amiri,serif;font-weight:700;unicode-bidi:isolate}
+.s{font-weight:400;line-height:1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px);position:relative;z-index:1}
+section{position:relative;z-index:1}
+.card{position:relative;background:var(--card);border-radius:34px;padding:clamp(24px,4vw,52px);box-shadow:0 1px 0 #fff inset,0 24px 48px -30px #8a5a3a55,0 0 0 1.5px #f3e4d4}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 30px;border-radius:999px;font:800 18px/1 Nunito,sans-serif;color:#fff;text-decoration:none;background:linear-gradient(180deg,var(--tc2),var(--tc));box-shadow:inset 0 2px 0 #ffffff55,0 6px 0 var(--tcd),0 14px 22px -10px #b8573d99;transition:transform .12s,box-shadow .12s;border:0;cursor:pointer}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff66 50%,transparent 70%);transform:translateX(-120%);animation:shine 5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,60%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.btn:active{transform:translateY(5px);box-shadow:inset 0 2px 0 #ffffff55,0 1px 0 var(--tcd)}
+.btn.ghost{background:#fff;color:var(--tcd);box-shadow:0 0 0 2px var(--pe),0 5px 0 var(--pe)}
+.btn.ghost::after{display:none}
+.btn.ol{background:linear-gradient(180deg,#a3b874,var(--ol));box-shadow:inset 0 2px 0 #ffffff55,0 6px 0 #6f8445,0 14px 22px -10px #6f844599}
+.btn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.btn:focus-visible,.tab:focus-visible,summary:focus-visible,.cb:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.under{display:block;width:120px;height:10px;margin:14px 0 18px}
+.under path{fill:none;stroke:var(--tc);stroke-width:4;stroke-linecap:round;opacity:.75}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--ol2);color:#55693a;border-radius:999px;padding:4px 18px 6px;font:italic 500 17px/1.2 Lora,serif}
+.dec{position:absolute;pointer-events:none;z-index:2;width:var(--w);height:auto;filter:drop-shadow(0 8px 10px #7a4a2a22)}
+.sway{transform-origin:50% 0;animation:sway var(--d,4.6s) ease-in-out infinite alternate}
+.rock{animation:rock var(--d,6s) ease-in-out infinite alternate}
+.spin{animation:spin var(--d,24s) linear infinite}
+.drift{animation:drift var(--d,9s) ease-in-out infinite alternate}
+.bob{animation:bob var(--d,4s) ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes rock{from{transform:rotate(-10deg) translateY(0)}to{transform:rotate(8deg) translateY(-6px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(var(--x,40px))}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+@media(max-width:760px){.dec{width:calc(var(--w)*.7)}}
+/* полёт через страницу */
+#fly{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0;overflow:hidden}
+#plane{position:absolute;left:0;top:0;width:54px;height:auto;z-index:5;pointer-events:none;will-change:transform;filter:drop-shadow(0 6px 6px #7a4a2a33);opacity:0;transition:opacity .4s}
+#plane.on{opacity:1}
+@media(max-width:760px){#plane{width:30px}}
+/* появления */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.75,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .stg>*{opacity:0;transform:translateY(22px) scale(.98);transition:opacity .55s ease,transform .6s cubic-bezier(.2,.75,.2,1);transition-delay:calc(var(--i,0)*80ms + 120ms)}
+.js .in .stg>*,.js .stg.in>*{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#fly,#plane{display:none}}
+</style>
+</head>
+<body>
+<svg id="fly" aria-hidden="true"><defs><mask id="trailMask" maskUnits="userSpaceOnUse"><path id="trailReveal" fill="none" stroke="#fff" stroke-width="10"/></mask></defs><path id="flyBase" fill="none" stroke="#e7cbb3" stroke-width="2.5" stroke-dasharray="2 12" stroke-linecap="round"/><path id="flyTrail" fill="none" stroke="#de7a5e" stroke-width="3" stroke-dasharray="9 11" stroke-linecap="round" mask="url(#trailMask)" opacity=".8"/></svg>
+<img id="plane" src="img/d_plane.webp" alt="" aria-hidden="true">
+
+<!-- ============ ШАПКА И ПЕРВЫЙ ЭКРАН ============ -->
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 8px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:52px;width:auto}
+.brand span{padding-top:12px}.brand b{display:block;font:500 18px/1 Nunito,sans-serif;letter-spacing:.24em;color:var(--ink)}
+.brand small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.top .btn{min-height:46px;padding:0 20px;font-size:15.5px}
+.hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(18px,3vw,40px);align-items:center;padding:clamp(18px,3vw,36px) 0 clamp(28px,5vw,60px)}
+.hero h1{font-size:clamp(34px,5vw,58px);margin:18px 0 14px}
+.hero h1 em{font:italic 600 clamp(36px,5vw,60px)/1.1 Lora,serif;color:var(--tc);display:block;margin-top:8px;letter-spacing:0}
+.hero .lead{font-size:clamp(17px,1.8vw,19.5px);max-width:30em;color:var(--text)}
+.hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.hpic{position:relative;aspect-ratio:1.22}
+.hpic img.main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:36px;box-shadow:0 26px 50px -30px #7a4a2a88;animation:bob 5s ease-in-out infinite alternate}
+.w{display:inline-block}
+.js .w{animation:word .8s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--i)*.08s + .15s)}
+@keyframes word{from{opacity:0;transform:translateY(.45em);filter:blur(6px)}}
+.js .up{animation:word .8s cubic-bezier(.2,.75,.2,1) both;animation-delay:var(--dl,.6s)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center}.hpic{order:-1;max-width:560px;width:100%;margin:0 auto}.hero .lead{margin-inline:auto}.hero .acts{justify-content:center}.under{margin-inline:auto}.top .btn span{display:none}.top .btn{padding:0 14px}}
+</style>
+<header class="wrap">
+  <div class="top">
+    <a class="brand" href="../index.html" aria-label="Назад на страницу Рауды"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-right:-4px"><path d="M15 5l-7 7 7 7" fill="none" stroke="#C95F47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="img/logo.png" alt="Логотип MADARIJ"><span><b>MADARIJ</b><small>онлайн исламский садик</small></span></a>
+    <a class="btn" target="_blank" rel="noopener" href="https://t.me/umm_rayna_madarij"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.5L19 7l-7.5 8.5L18 20z"/></svg><span>Записать ребёнка</span></a>
+  </div>
+  <div class="hero">
+    <div>
+      <span class="chip up" style="--dl:.05s">Основное обучение · 4 ступени</span>
+      <h1><span class="w" style="--i:0">Основное</span> <span class="w" style="--i:1">обучение</span> <em><span class="w" style="--i:2">в</span> <span class="w" style="--i:3">садике</span> <span class="w" style="--i:4">MADARIJ</span></em></h1>
+      <p class="lead up" style="--dl:.7s">Четыре ступени, одна за другой. Ребёнок изучает основы религии, адаб и учится читать Коран на арабском языке.</p>
+      <div class="acts up" style="--dl:.85s">
+        <a class="btn" target="_blank" rel="noopener" href="https://t.me/umm_rayna_madarij"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.5L19 7l-7.5 8.5L18 20z"/></svg>Записать ребёнка</a>
+        <a class="btn ghost" href="#stupeni">Смотреть программу</a>
+      </div>
+    </div>
+    <div class="hpic">
+      <img class="main" src="img/hero.webp" alt="Мальчик и девочка поднимаются по ступеням 1, 2, 3, 4">
+      <img class="dec drift" src="img/d_cloud.webp" alt="" aria-hidden="true" style="--w:120px;left:-2%;top:6%;--d:8s;--x:50px">
+      <img class="dec drift" src="img/d_cloud2.webp" alt="" aria-hidden="true" style="--w:96px;right:0;top:-4%;--d:11s;--x:-40px">
+    </div>
+  </div>
+</header>
+
+<!-- ============ О ПРОГРАММЕ: ЛЕСЕНКА ============ -->
+<style>
+.about{max-width:860px}
+.about .big{font-size:clamp(18px,1.9vw,20.5px);color:var(--ink);font-weight:700;line-height:1.5}
+.note{display:flex;gap:14px;align-items:flex-start;background:var(--ol2);border-radius:22px;padding:16px 20px;margin-top:18px;color:#46572c;font-weight:700}
+.note .ico{width:40px;height:auto;flex:none;margin-top:-2px;transform-origin:20% 90%;animation:sway 4.5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+</style>
+<section class="wrap" id="o-programme" style="margin-top:10px">
+  <div class="card rv">
+    <img class="dec sway" src="img/d_lantern.webp" alt="" aria-hidden="true" style="--w:54px;right:7%;top:-10px;--d:4.2s">
+    <div class="about">
+      <div>
+        <h2>О программе</h2>
+        <p class="big">Ребёнок может прийти к нам без всякой подготовки: знать арабские буквы не нужно, исламских знаний тоже. Каждая ступень опирается на предыдущую, и шаг за шагом ребёнок проходит путь от первой буквы до чтения сур по мусхафу.</p>
+        <p>Это авторская программа, составленная для садика MADARIJ, для детей от 4 до 7 лет.</p>
+        <div class="note"><img class="ico" src="img/d_sprig.webp" alt="" aria-hidden="true"><span>Ступень подбирается по знаниям ребёнка, а не по возрасту. Ребёнок, который уже знает пройденное, может начать со следующей ступени.</span></div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ КАК ПРОХОДЯТ ЗАНЯТИЯ ============ -->
+<style>
+.how{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,44px);align-items:center;margin-bottom:26px}
+.how img.pic{width:100%;display:block;border-radius:28px;box-shadow:0 22px 40px -28px #7a4a2a88}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fact{background:#fff;border-radius:24px;padding:18px 18px 16px;box-shadow:0 0 0 1.5px var(--line),0 14px 24px -20px #8a5a3a77;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;align-items:start;transition:transform .3s}
+.fact:hover{transform:translateY(-4px)}
+.fact i{grid-row:span 2;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--c,var(--pe2))}
+.fact i svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.fact b{font:700 17px/1.25 Comfortaa,Nunito,sans-serif;color:var(--ink)}
+.fact span{font-size:15px;line-height:1.45;color:var(--text)}
+@media(max-width:960px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.how{grid-template-columns:1fr}.how img.pic{max-width:560px;margin:0 auto}}
+@media(max-width:560px){.facts{grid-template-columns:1fr}}
+</style>
+<section class="wrap" style="margin-top:56px">
+  <div class="card rv">
+    <div class="how">
+      <div>
+        <h2>Как проходят занятия</h2>
+        <p class="big" style="font-size:clamp(17px,1.8vw,19px);color:var(--ink);font-weight:700">Онлайн-уроки с преподавателем в Zoom. Дети видят преподавателя и друг друга, отвечают и выполняют задания прямо на уроке.</p>
+      </div>
+      <img class="pic" src="img/how.webp" alt="Мальчик занимается за ноутбуком" loading="lazy">
+    </div>
+    <div class="facts stg">
+      <div class="fact" style="--c:var(--pe2)"><i><svg viewBox="0 0 28 28"><rect x="4" y="6" width="20" height="18" rx="3"/><path d="M4 11h20M9 3v5M19 3v5M9 16h2M13 16h2M17 16h2M9 20h2M13 20h2"/></svg></i><b>4 урока в неделю</b><span>2 дня по 2 урока, онлайн в Zoom.</span></div>
+      <div class="fact" style="--c:var(--sky2)"><i><svg viewBox="0 0 28 28"><circle cx="14" cy="15" r="9"/><path d="M14 10v5l3 2M5 5l3-2M23 5l-3-2"/></svg></i><b>30–35 минут</b><span>Столько длится один урок. Для ребёнка этого возраста такой нагрузки достаточно, и он не устаёт.</span></div>
+      <div class="fact" style="--c:var(--ol2)"><i><svg viewBox="0 0 28 28"><rect x="3" y="7" width="16" height="14" rx="3"/><path d="M19 12l6-3v10l-6-3"/></svg></i><b>Камера включена</b><span>Дети видят преподавателя и друг друга, общаются, и у них появляется настоящее чувство урока.</span></div>
+      <div class="fact" style="--c:var(--bt2)"><i><svg viewBox="0 0 28 28"><rect x="5" y="4" width="18" height="21" rx="3"/><path d="M9 10l2 2 4-4M9 17l2 2 4-4M17 11h2M17 18h2"/></svg></i><b>Как построен урок</b><span>Сначала преподаватель проверяет прошлую тему, потом объясняет новую, и дети сразу выполняют задания по ней.</span></div>
+      <div class="fact" style="--c:var(--pe2)"><i><svg viewBox="0 0 28 28"><rect x="3" y="5" width="22" height="15" rx="3"/><path d="M12 9.5v6l5-3zM9 24h10"/></svg></i><b>Бонусный урок в записи</b><span>Каждую неделю, дополнительно к основным урокам.</span></div>
+      <div class="fact" style="--c:var(--sky2)"><i><svg viewBox="0 0 28 28"><path d="M5 7h18v4H5zM6 11h16v5H6zM5 16h18v5H5z"/></svg></i><b>5 модулей в учебном году</b><span>В конце года по каждому предмету проходит экзамен.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЛИЧНЫЙ КАБИНЕТ ============ -->
+<style>
+.cab{background:linear-gradient(160deg,#fff4ea 0%,#fdeee3 45%,#eef4e2 100%);overflow:hidden}
+.cab .head{max-width:46em}
+.cab .head p{font-size:clamp(17px,1.8vw,19px);color:var(--ink);font-weight:700}
+.feat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 30px}
+.ft{background:#ffffffd9;border-radius:24px;padding:20px 16px 18px;text-align:center;box-shadow:0 0 0 1.5px #f1dfcf,0 14px 24px -20px #8a5a3a77;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.ft:hover{transform:translateY(-6px) rotate(-1deg)}
+.ft i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 10px;border-radius:20px;background:var(--c)}
+.ft i svg{width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ft b{display:block;font:700 16px/1.25 Comfortaa,Nunito,sans-serif;color:var(--ink);margin-bottom:6px}
+.ft span{font-size:14.5px;line-height:1.45}
+.shots{position:relative}
+.sc{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 6% 26px;margin:0 calc(-1*clamp(24px,4vw,52px));scrollbar-width:none;scroll-behavior:smooth}
+.sc::-webkit-scrollbar{display:none}
+.shot{flex:0 0 min(78%,760px);scroll-snap-align:center;margin:0;transition:transform .5s cubic-bezier(.2,.75,.2,1),opacity .5s}
+.shot:not(.act){transform:scale(.92);opacity:.6}
+.win{background:#fff;border-radius:20px;padding:0 0 8px;box-shadow:0 0 0 1.5px #efdccb,0 30px 50px -30px #7a4a2aaa;overflow:hidden}
+.win .bar{display:flex;gap:7px;padding:11px 14px;background:#fbf3ea}
+.win .bar i{width:11px;height:11px;border-radius:50%;background:#f1c9b6}.win .bar i:nth-child(2){background:#f4dd9b}.win .bar i:nth-child(3){background:#c9dbac}
+.win img{display:block;width:100%;height:auto}
+.shot figcaption{text-align:center;margin-top:12px;font-weight:800;color:var(--ink);font-size:15.5px}
+.cbar{display:flex;align-items:center;justify-content:center;gap:16px}
+.cb{width:50px;height:50px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(180deg,var(--tc2),var(--tc));box-shadow:inset 0 2px 0 #ffffff55,0 4px 0 var(--tcd);display:grid;place-items:center}
+.cb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tcd)}
+.cb svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dots{display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#e9cfbd;cursor:pointer;transition:width .3s,background .3s}
+.dots button[aria-current=true]{width:26px;border-radius:6px;background:var(--tc)}
+.sum{margin:26px auto 0;max-width:640px;text-align:center;background:var(--ol2);color:#46572c;border-radius:999px;padding:14px 24px;font-weight:800}
+@media(max-width:1000px){.feat{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.feat{grid-template-columns:1fr}.ft{display:grid;grid-template-columns:56px 1fr;gap:2px 14px;text-align:left;padding:16px}.ft i{grid-row:span 2;margin:0;width:56px;height:56px}.ft b{margin:0}.shot{flex-basis:88%}.sum{border-radius:22px}.cab .dec{display:none}}
+</style>
+<section class="wrap" id="kabinet" style="margin-top:56px">
+  <div class="card cab rv">
+    <img class="dec spin" src="img/d_flower.webp" alt="" aria-hidden="true" style="--w:50px;right:6%;top:26px;--d:26s">
+    <img class="dec sway" src="img/d_sprig.webp" alt="" aria-hidden="true" style="--w:64px;right:13%;top:72px;--d:5s">
+    <div class="head">
+      <span class="chip">Наша особенность</span>
+      <h2 style="margin-top:14px">Учёба продолжается и после урока</h2>
+      <p>У каждого ребёнка есть свой личный кабинет в приложении MADARIJ. Всё, что прошли на занятии, остаётся у него под рукой.</p>
+    </div>
+    <div class="feat stg">
+      <div class="ft"><i style="--c:var(--pe2)"><svg viewBox="0 0 34 34"><rect x="4" y="7" width="26" height="18" rx="4"/><path d="M14 12v8l7-4z"/><path d="M11 29h12"/></svg></i><b>Повтор урока</b><span>Пропустили занятие или хотите пройти тему ещё раз — урок можно пересмотреть в любое время.</span></div>
+      <div class="ft"><i style="--c:var(--bt2)"><svg viewBox="0 0 34 34"><path d="M9 11h16a6 6 0 016 6v2a6 6 0 01-11 3h-6a6 6 0 01-11-3v-2a6 6 0 016-6z"/><path d="M11 15v5M8.5 17.5h5"/><circle cx="22" cy="16" r="1.2"/><circle cx="25" cy="19" r="1.2"/></svg></i><b>Задания по каждому предмету</b><span>После урока ребёнка ждут задания для закрепления: по таджвиду, основам религии, адабу и другим предметам. Многие из них сделаны в виде игр.</span></div>
+      <div class="ft"><i style="--c:var(--sky2)"><svg viewBox="0 0 34 34"><path d="M6 20v-3a11 11 0 0122 0v3"/><rect x="4" y="19" width="6" height="9" rx="3"/><rect x="24" y="19" width="6" height="9" rx="3"/></svg></i><b>Всё озвучено</b><span>Каждое задание озвучено, поэтому ребёнок, который ещё не умеет читать, выполняет его сам, без помощи взрослых.</span></div>
+      <div class="ft"><i style="--c:var(--pe2)"><svg viewBox="0 0 34 34"><rect x="12" y="4" width="10" height="17" rx="5"/><path d="M7 16a10 10 0 0020 0M17 26v4M12 30h10"/></svg></i><b>Чтение голосом</b><span>Ребёнок записывает своё чтение голосом прямо в кабинете, и запись приходит преподавателю.</span></div>
+      <div class="ft"><i style="--c:var(--ol2)"><svg viewBox="0 0 34 34"><path d="M9 12V5h16v7"/><rect x="4" y="12" width="26" height="11" rx="3"/><path d="M9 19h16v10H9z"/><path d="M12 23h10M12 26h6"/></svg></i><b>Материалы для печати</b><span>В кабинете лежат материалы, которые понадобятся в учёбе. Мама скачивает и распечатывает их дома.</span></div>
+    </div>
+    <div class="shots">
+      <div class="sc" id="sc">
+        <figure class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/s1.webp" alt="Главная страница кабинета первой ступени" loading="lazy"></div><figcaption>Главная страница кабинета девочки, первая ступень</figcaption></figure>
+        <figure class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/s3.webp" alt="Путь по таджвиду: буквы по урокам" loading="lazy"></div><figcaption>Таджвид, первая ступень: путь по буквам</figcaption></figure>
+        <figure class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/s5.webp" alt="Основы религии: уроки первого модуля" loading="lazy"></div><figcaption>Основы религии, первая ступень: уроки модуля</figcaption></figure>
+        <figure class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/s2.webp" alt="Главная страница кабинета второй ступени" loading="lazy"></div><figcaption>Главная страница кабинета мальчика, вторая ступень</figcaption></figure>
+        <figure class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/s4.webp" alt="Предмет Войско Аллаха: уроки модуля" loading="lazy"></div><figcaption>Войско Аллаха, вторая ступень: уроки модуля</figcaption></figure>
+        <figure class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="img/s6.webp" alt="Задания, журнал и маршрут ребёнка" loading="lazy"></div><figcaption>Задания, журнал и маршрут, третья ступень</figcaption></figure>
+      </div>
+      <div class="cbar"><button class="cb" id="sprev" aria-label="Предыдущий экран"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" id="sdots"></div><button class="cb" id="snext" aria-label="Следующий экран"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <p class="sum">Так ребёнок закрепляет каждый урок, а мама видит, что он прошёл.</p>
+  </div>
+</section>
+
+<!-- ============ СТУПЕНИ ============ -->
+<style>
+.shead{text-align:center;margin-bottom:22px}
+.shead .under{margin-inline:auto}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border-radius:24px;padding:14px 16px 12px;box-shadow:0 0 0 1.5px var(--line),0 6px 0 var(--line);display:grid;gap:2px;text-align:center;transition:transform .25s,box-shadow .25s,background .3s}
+.tab b{font:700 34px/1 Comfortaa,sans-serif;color:var(--c);display:inline-block}
+.tab:not([aria-selected=true]){animation:nudge 3.6s ease-in-out infinite;animation-delay:calc(var(--k)*.45s + 1s)}
+.tab:not([aria-selected=true]) b{animation:flipn 3.6s ease-in-out infinite;animation-delay:calc(var(--k)*.45s + 1s)}
+@keyframes nudge{0%,12%,100%{transform:none;box-shadow:0 0 0 1.5px var(--line),0 6px 0 var(--line)}5%{transform:translateY(-6px) scale(1.03);box-shadow:0 0 0 2.5px var(--c),0 8px 0 var(--c)}}
+@keyframes flipn{0%,3%{transform:rotateY(0)}9%,100%{transform:rotateY(360deg)}}
+.taphint{display:flex;align-items:center;justify-content:center;gap:10px;margin:-6px 0 16px;font:italic 500 18px/1.3 Lora,serif;color:var(--tcd)}
+.taphint svg{width:30px;height:30px;fill:none;stroke:var(--tcd);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:tap 1.6s ease-in-out infinite}
+@keyframes tap{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(5px) rotate(-8deg) scale(.92)}}
+.tab span{font-weight:900;color:var(--ink);font-size:15.5px}
+.tab small{font-family:Amiri,serif;font-size:16px;color:var(--mute);line-height:1.2}
+.tab[aria-selected=true]{background:var(--cb);box-shadow:0 0 0 2px var(--c),0 6px 0 var(--c);transform:translateY(-4px)}
+.tab.soon{opacity:.75}
+.stage{perspective:1600px}
+.panel{background:var(--card);border-radius:34px;padding:clamp(22px,3.6vw,46px);box-shadow:0 0 0 1.5px #f3e4d4,0 24px 48px -30px #8a5a3a55;transform-origin:50% 0}
+.panel.flip{animation:flip .65s cubic-bezier(.2,.75,.2,1)}
+@keyframes flip{from{opacity:0;transform:rotateX(-14deg) translateY(30px)}}
+.ptop{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(18px,3vw,40px);align-items:center}
+.ptop .badge{display:inline-block;border-radius:999px;padding:3px 16px 5px;font:italic 500 16px/1.2 Lora,serif;background:var(--cb);color:var(--ink)}
+.ptop h3{font-size:clamp(26px,3.4vw,38px);margin:0 0 6px}
+.ptop h3 .ar{color:#6f8445;font-size:.85em}
+.ptop .sub{font:italic 500 clamp(20px,2.2vw,25px)/1.25 Lora,serif;color:var(--tcd);margin-bottom:10px}
+.ptop img{width:100%;display:block;border-radius:26px;box-shadow:0 20px 36px -26px #7a4a2a88}
+.pgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,34px);margin-top:22px;align-items:start}
+.can{background:#fff;border-radius:26px;padding:20px 22px;box-shadow:0 0 0 1.5px var(--line)}
+.can h4,.subs h4{margin:0 0 12px;font:700 18px/1.25 Comfortaa,Nunito,sans-serif;color:var(--ink)}
+.can ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.can li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:15.5px;line-height:1.45}
+.can li i{width:28px;height:28px;border-radius:9px;background:var(--cb);display:grid;place-items:center}
+.can li i svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.subs details{background:#fff;border-radius:20px;box-shadow:0 0 0 1.5px var(--line);margin-bottom:10px;overflow:hidden;transition:box-shadow .3s}
+.subs details[open]{box-shadow:0 0 0 2px var(--c)}
+.subs summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 1fr auto 24px;gap:12px;align-items:center;padding:12px 14px}
+.subs summary::-webkit-details-marker{display:none}
+.subs summary i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--sc)}
+.subs summary i svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.subs summary b{font-weight:900;color:var(--ink);font-size:16.5px;line-height:1.2}
+.subs summary em{font-style:normal;font-size:13.5px;color:var(--mute);font-weight:700;text-align:right}
+.subs summary .chev{width:22px;height:22px;transition:transform .3s;fill:none;stroke:var(--mute);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.subs details[open] .chev{transform:rotate(180deg)}
+.subs details::details-content{block-size:0;overflow:hidden;transition:block-size .4s ease,content-visibility .4s allow-discrete}
+.subs details[open]::details-content{block-size:auto}
+.mods{padding:0 16px 14px 16px;display:grid;gap:8px}
+.mod{background:var(--bg);border-radius:14px;padding:10px 14px;font-size:14.5px;line-height:1.5}
+.mod b{display:block;font-size:12.5px;text-transform:none;color:var(--tcd);font-weight:900;margin-bottom:2px}
+.garl{transform-origin:50% 0}@media(max-width:860px){.garl{display:none}}
+.soonbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px;align-items:center}
+@media(max-width:860px){.ptop,.pgrid,.soonbox{grid-template-columns:1fr}.ptop img{max-width:440px;margin:0 auto;order:-1}.tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 18px;padding:6px 16px 12px;scrollbar-width:none}.tab{flex:0 0 42%;scroll-snap-align:start}.subs summary{grid-template-columns:40px 1fr 22px}.subs summary em{grid-column:2;grid-row:2;text-align:left;margin-top:-6px}.subs summary .chev{grid-column:3;grid-row:1}}
+</style>
+<section class="wrap" id="stupeni" style="margin-top:64px">
+  <img class="dec sway garl" src="img/d_garland.webp" alt="" aria-hidden="true" style="--w:200px;left:2%;top:-60px;--d:6s">
+  <div class="shead rv">
+    <h2>Программа по ступеням</h2>
+    <p style="max-width:36em;margin:0 auto">Под каждым предметом раскрываются темы уроков по модулям.</p>
+  </div>
+  <div class="taphint"><svg viewBox="0 0 32 32"><path d="M13 17V7a2.2 2.2 0 014.4 0v8l5.6 1.2a3 3 0 012.3 3.4L24.3 26a3 3 0 01-3 2.5h-6.1a3 3 0 01-2.4-1.2L7.6 20.6a2 2 0 013-2.6z"/><path d="M9 6.5a6 6 0 0112.4-1.5" opacity=".6"/></svg>Нажмите на ступень, чтобы открыть её программу</div>
+  <div class="tabs" role="tablist" id="tabs" aria-label="Ступени"></div>
+  <div class="stage"><div class="panel" id="panel" role="tabpanel"></div></div>
+</section>
+
+<!-- ============ ОТЗЫВЫ ============ -->
+<style>
+.revs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 10px;scrollbar-width:none}
+.revs::-webkit-scrollbar{display:none}
+.rq{flex:0 0 min(86%,420px);scroll-snap-align:start;margin:0;background:#fff;border-radius:26px;padding:28px 24px 20px;box-shadow:0 0 0 1.5px var(--line);position:relative}
+.rq::before{content:"\201C";position:absolute;top:-6px;left:18px;font:900 64px/1 Nunito,sans-serif;color:var(--tc)}
+.rq footer{margin-top:10px;font-weight:900;color:var(--ink);font-size:15px}
+.revempty{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--bt2);border-radius:26px;padding:22px 26px;margin-top:6px;color:#6b5a2c;font:italic 500 19px/1.4 Lora,serif}
+.revempty img{width:66px}
+</style>
+<section class="wrap" id="otzyvy" style="margin-top:64px">
+  <div class="card rv">
+    <img class="dec spin hm" src="img/d_daisy.webp" alt="" aria-hidden="true" style="--w:40px;right:7%;top:30px;--d:20s">
+    <h2>Отзывы родителей</h2>
+    <div class="revs" id="revs"></div>
+    <div class="revempty" id="revempty"><img class="rock" src="img/d_moon2.webp" alt="" aria-hidden="true" style="--d:5s"><span>Отзывы родителей наших учеников появятся здесь в ближайшее время, ин ша Аллах.</span></div>
+  </div>
+</section>
+
+<!-- ============ ЗАПИСЬ ============ -->
+<style>
+.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+.join img.pic{width:100%;max-width:520px;display:block;margin:0 auto;animation:bob 5s ease-in-out infinite alternate;filter:drop-shadow(0 22px 20px #6b4b2a30)}
+.join p{font-size:clamp(17px,1.8vw,19.5px);color:var(--ink);font-weight:700}
+@media(max-width:860px){.join{grid-template-columns:1fr;text-align:center}.join .under{margin-inline:auto}.join img.pic{max-width:440px;margin:0 auto;order:-1}}
+</style>
+<section class="wrap" id="zapis" style="margin-top:56px">
+  <div class="card rv" style="background:linear-gradient(160deg,#fffaf3,#fdeee2)">
+    <img class="dec sway" src="img/d_lantern.webp" alt="" aria-hidden="true" style="--w:48px;left:5%;top:-10px;--d:3.8s">
+    <div class="join">
+      <div>
+        <h2>Хотите записать ребёнка?</h2>
+        <p>Напишите нам. Мы поможем подобрать ступень по знаниям ребёнка и расскажем о ближайшем наборе.</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://t.me/umm_rayna_madarij" style="margin-top:8px"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.5L19 7l-7.5 8.5L18 20z"/></svg>Написать нам</a>
+      </div>
+      <img class="pic" src="img/enroll.webp" alt="Мальчик и девочка читают Коран на подставке" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ============ НИЗ ============ -->
+<style>
+footer.f{position:relative;z-index:1;text-align:center;padding:56px 16px 40px}
+footer.f .links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:760px;margin:0 auto 26px}
+footer.f .links a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:#fff;color:var(--ink);font-weight:800;text-decoration:none;box-shadow:0 0 0 1.5px var(--line),0 4px 0 var(--line);transition:transform .2s}
+footer.f .links a:hover{transform:translateY(-2px)}
+footer.f img{height:58px}
+footer.f b{display:block;font:500 18px/1 Nunito,sans-serif;letter-spacing:.24em;color:var(--ink);margin-top:10px}
+footer.f small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.pbar{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--ol),var(--tc));z-index:50;pointer-events:none}
+</style>
+<footer class="f">
+  <nav class="links" aria-label="Ссылки">
+    <a href="../index.html">Главная Рауды</a>
+    <a href="../../../#s=home" id="mainLink">Главная страница центра</a>
+    <a href="../../../#s=journal" id="articlesLink">Статьи о воспитании</a>
+    <a href="../sira/index.html">Курс Сиры</a>
+    <a href="https://t.me/umm_rayna_madarij">Связаться с нами</a>
+    <a href="https://t.me/sad_madarij">Мы в Telegram</a>
+  </nav>
+  <img src="img/logo.png" alt=""><b>MADARIJ</b><small>онлайн исламский садик</small>
+</footer>
+<div class="pbar" id="bar" aria-hidden="true"></div>
+
+<script>
+{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=q=>document.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const sal=t=>t.replace(/ﷺ/g,'<span class="s">ﷺ</span>');
+
+/* ---------- отзывы: сюда добавлять отзывы ---------- */
+const REVIEWS=[
+  // {text:'Текст отзыва', who:'Мама ученицы, первая ступень'},
+];
+if(REVIEWS.length){$('#revs').innerHTML=REVIEWS.map(r=>`<blockquote class="rq"><p>${r.text}</p><footer>${r.who}</footer></blockquote>`).join('');$('#revempty').remove()}else $('#revs').remove();
+
+/* ---------- ступени ---------- */
+const IC={
+ tj:'<svg viewBox="0 0 24 24"><path d="M3 6c3-1.5 6-1.5 9 .5 3-2 6-2 9-.5v12c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z"/><path d="M12 6.5V19"/></svg>',
+ or:'<svg viewBox="0 0 24 24"><path d="M12 21c-4-3-7-6-7-10a7 7 0 0114 0c0 4-3 7-7 10z"/><path d="M12 8v6M9 11h6"/></svg>',
+ ad:'<svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M12 12c-4 0-6-3-6-7 4 0 6 3 6 7zM12 14c4 0 6-3 6-7-4 0-6 3-6 7z"/></svg>',
+ ob:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+ va:'<svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>',
+ hd:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+ ar:'<svg viewBox="0 0 24 24"><path d="M4 5h11v9H8l-4 3z"/><path d="M15 9h5v8l-3-2h-5v-1"/></svg>',
+ ip:'<svg viewBox="0 0 24 24"><path d="M3 19l6-9 4 6 3-4 5 7z"/><circle cx="17" cy="6" r="2"/></svg>'
+};
+const CK='<svg viewBox="0 0 16 16"><path d="M3 8.5l3 3L13 4.5"/></svg>';
+const CH='<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+const ST=[
+{n:1,name:'Первая ступень',ar:'الدرجة الأولى',sub:'Первые буквы и знакомство со своим Господом',note:'Ступень для тех, кто начинает с самого начала.',img:'st1',c:'#e0b54a',cb:'#fbefc9',
+ can:['знает все буквы арабского алфавита и правильно их произносит;','читает с огласовками (фатха, кясра, дамма) и танвином;','знает, что Аллах — Творец и только Он достоин поклонения, знает пять столпов ислама;','знает адаб чтения Корана, поведения на улице и в разговоре;','знает правила безопасности дома и на улице.'],
+ subj:[
+  ['Таджвид','2 урока в неделю, Zoom','tj','#fbefc9',['Буквы ء ه · ع ح · غ خ · ك ق · ض · закрепление · ل ن ر · ج ش ي','Буквы ط د ت · закрепление · ص س ز · ظ ذ ث · ف و · ب م · повторение всех букв','Огласовки фатха и кясра','Закрепление фатхи и кясры · огласовка дамма · чтение с огласовками','Чтение с огласовками · танвин · закрепление · экзамен']],
+  ['Основы религии','1 урок в неделю, Zoom','or','#fde6d9',['Создатель · Дарующий пропитание · Ниспосылающий дождь · Благодетель','Аллах — Господь людей · Аллах не оставил людей · Только Аллах достоин поклонения · Поклонение с детства','Нет божества, кроме Аллаха · Мухаммад ﷺ — Посланник Аллаха · Молитва · Закят','Пост · Хадж · Источник знаний · Путь ослушания','Главный приказ · Главный запрет · Приказы · Запреты']],
+  ['Адаб','1 урок в неделю, Zoom','ad','#e3ebcd',['Важность Корана в жизни мусульманина · Адаб чтения Корана · Истиаза и басмала · Забота','Выход на улицу · Поведение на улице · Помощь людям · В кругу друзей','Думать хорошо · Говорить благое · Призывать к благому · Помогать словом','Не кричать · Не перебивать · Не говорить быстро · Не говорить много','Не замечать изъяны · Не ломать · Не задерживаться · Не отказываться от приглашения']],
+  ['ОБЖ','бонусный урок в записи, раз в неделю','ob','#e2eef6',['Наше тело — аманат · Родословная · Откуда я? · Правила безопасности во дворе','Правила поведения на улице · Посторонние люди, чужие предметы · Свидетель кражи, похищение · Правила поведения на дороге','Животные на улице · Потоп · Землетрясение · Пожар','Безопасность в доме · Запрещённые предметы · Запрещённые места для игр · Чего нельзя делать дома','О бактериях · Личная гигиена · Опрос по темам']]
+ ]},
+{n:2,name:'Вторая ступень',ar:'الدرجة الثانية',sub:'Чтение слов и первые суры',note:'В этом году появляется предмет «Войско Аллаха»: истории из Корана и сиры о том, как Аллах помогал верующим через птиц, ветер, дождь, ангелов и другие Свои творения.',img:'st2',c:'#de7a5e',cb:'#fde6d9',
+ can:['читает слова с маддами (алиф, йа, уау), сукуном и шаддой, различает лунный и солнечный лям;','читает суры аль-Каусар и ат-Такасур и отрывки сур аз-Зальзаля, аш-Шамс, аль-Фаджр и ан-Назиат;','знает о сотворении небес, земли, солнца и луны, о милостях и мудрости Аллаха;','знает виды поклонения: намаз, пост, садака, дуа, хадж, зикр, чтение Корана;','знает хадисы о благом нраве: о скромности, приветствии, братстве, улыбке, милосердии.'],
+ subj:[
+  ['Таджвид','2 урока в неделю, Zoom','tj','#fbefc9',['Чтение букв с огласовками · алиф маддийя · йа маддийя · закрепление · уау маддийя','Уау маддийя · закрепление · сукун · практика чтения','Шадда · лям камарийя · лям шамсийя','Закрепление · сура аль-Каусар · сура ат-Такасур · сура аз-Зальзаля, аяты 1–2 · сура аш-Шамс, аяты 1–4','Сура аль-Фаджр, аяты 1–14 · сура ан-Назиат, аяты 1–5, 15–17, 40–41 · сура аль-Фаджр, аяты 29–30 · экзамен']],
+  ['Основы религии','1 урок в неделю, Zoom','or','#fde6d9',['Аллах — Первый и Последний · Сотворение небес · Сотворение земли · Сотворение солнца и луны','Пропитание из земли и милость Аллаха · Мудрость Аллаха в том, что плоды созревают в своё время · Мудрость Аллаха в том, где растут растения · Для кого даровано пропитание','Аллах управляет движением солнца и луны · Аллах управляет дождём и снегом · Жизнь и смерть в руках Аллаха · Испытания и их мудрость','Восхваление Аллаха и шукр Ему · Поклонение Аллаху · Ложные божества · Виды поклонения: намаз, пост и садака','Дуа и хадж · Чтение Корана, зикр и получение знаний · Любовь к Аллаху, упование на Него и надежда · Страх перед Аллахом, смирение и просьба о помощи у Аллаха']],
+  ['Войско Аллаха','1 урок в неделю, Zoom','va','#e2eef6',['История Абрахи · Птицы с камнями из обожжённой глины и народ пророка Лута · Голубь и паук во время переселения Пророка ﷺ · Комар, который вошёл в нос царя Намруда','Бедствия, постигшие Египет · Ураган, постигший народ ад · Ветер и песчаная буря в битве у рва · Дождь в битве при Бадре','Потоп — история народа пророка Нуха · Землетрясение, постигшее народ Мадьяна · Барака — благословение от Аллаха · Сакина — спокойствие в сердцах верующих','Жажда — испытание сынов Исраиля · Раздор между неверующими · Голод · Камни','Ангелы · Верующие · Неверующие · Экзамен']],
+  ['Хадисы','бонусный урок в записи, раз в неделю','hd','#e3ebcd',['О злости · о подарках · о скромности · о лучших людях','О том, чтобы опускать взгляд · о распространении приветствия · о братстве · о сглазе','О чистоте · о благом слове · о религии · о молчании','Об улыбке · о причинении вреда · о многословии · о милосердии','О еде · о братстве · о намерении · «Верующий — зеркало своего брата»']]
+ ]},
+{n:3,name:'Третья ступень',ar:'الدرجة الثالثة',sub:'Чтение Корана по мусхафу и первые слова на арабском',note:'Правила таджвида вроде идгама и ихфа для детей пока сложны, поэтому суры мы читаем по подсказкам, которые есть в самом мусхафе. В этом году начинается арабский язык.',img:'st3',c:'#6f9bbf',cb:'#e2eef6',
+ can:['читает по мусхафу суру аль-Фатиха и суры от аль-Байина до ан-Нас;','знает арабские слова: семья, животные, мебель, цвета, транспорт, здания;','задаёт вопросы «кто это?» (<span class="ar">مَنْ</span>) и «что это?» (<span class="ar">مَا</span>) и составляет словосочетания;','знает, что всё происходит по воле Аллаха и что поклоняться Ему нужно так, как учил Посланник ﷺ;','знает истории пророков Ибрахима, Юсуфа, Нуха и Мусы, мир им.'],
+ subj:[
+  ['Таджвид (чтение по мусхафу)','2 урока в неделю, Zoom','tj','#fbefc9',['Сура аль-Фатиха (с подсказкой-волной для мадда) · сура ан-Нас · сура аль-Фаляк, аяты 1–3','Сура аль-Фаляк · сура аль-Ихлас · сура аль-Масад · сура ан-Наср, аяты 1–2','Сура ан-Наср · сура аль-Кафирун · сура аль-Каусар · сура аль-Маун','Сура аль-Маун · сура Курайш · сура аль-Филь · сура аль-Хумаза','Сура аль-Аср · сура ат-Такасур · сура аль-Кариа · сура аль-Адият · сура аз-Зальзаля · сура аль-Байина']],
+  ['Основы религии','1 урок в неделю, Zoom','or','#fde6d9',['Может ли что-нибудь появиться само по себе? · Как я узнал об Аллахе? · Все творения нуждаются в Аллахе · Аллах не нуждается ни в ком','Милости Аллаха, которых я не замечаю · Как выражать шукр Аллаху? · Кого любит Аллах? · Аллах оберегает тебя','Всё происходит по воле Аллаха · То, что Аллах пожелал, непременно произойдёт · Если Аллах пожелает тебе блага, оно непременно придёт к тебе · Никто не заберёт то, что Аллах предопределил тебе','Что такое поклонение? · Когда обычное дело становится поклонением? · Почему в поклонении мы следуем за Посланником Аллаха ﷺ? · Можно ли поклоняться Аллаху так, как мы придумали сами?','Аллах знает обо мне, даже когда никто не видит · Аллах слышит меня, даже когда я говорю совсем тихо · Что делать, когда мне страшно или трудно? · Что меняется, когда я знаю своего Господа?']],
+  ['Арабский язык','1 урок в неделю, Zoom','ar','#e2eef6',['Члены семьи · вопрос «кто?» (<span class="ar">مَنْ</span>) · животные · вопрос «что?» (<span class="ar">مَا</span>)','Мебель · вопрос «что?» (<span class="ar">مَا</span>) · творения Аллаха · пройденные слова с вопросом «что?»','Цвета · прилагательные · словосочетания','Транспорт · здания · словосочетания','Глагол «я иду» · повторение глагола, вопросов и цветов']],
+  ['Истории пророков','бонусный урок в записи, раз в неделю','ip','#e3ebcd',['Продавец идолов и сын Азара · Наставление Ибрахима и разбитые идолы · Кто разбил идолов? Холодный огонь · Кто мой Господь? Мой Господь — Аллах','Призыв Ибрахима и разговор с царём · Призыв отца и путь в Мекку · Колодец Замзам и сон Ибрахима · Юсуф: удивительный сон и зависть братьев','Братья у Якуба и дорога в лес · Юсуф в колодце · Из колодца в Египет · Юсуф: от испытания к почёту','Как появились идолы и почему Аллах послал посланника · Нух призывает свой народ · Ковчег Нуха и потоп · Начало истории Мусы: из Ханаана в Египет','Муса в Египте · Муса и Фараон · Верующий из семьи Фараона · Завершение истории Мусы']]
+ ]},
+{n:4,name:'Четвёртая ступень',ar:'الدرجة الرابعة',soon:true,img:'st4',c:'#a99b84',cb:'#f3ece1'}
+];
+const tabs=$('#tabs'),panel=$('#panel');
+tabs.innerHTML=ST.map((s,k)=>`<button class="tab${s.soon?' soon':''}" role="tab" id="tab${k}" aria-controls="panel" style="--c:${s.c};--cb:${s.cb};--k:${k}"><b>${s.n}</b><span>${s.soon?'Скоро':s.name.split(' ')[0]+' ступень'}</span></button>`).join('');
+const tb=[...tabs.children];let cur=-1;
+const render=s=>{
+  if(s.soon) return `<div class="soonbox"><div><span class="badge" style="--cb:${s.cb}">Скоро</span><h3 style="margin-top:12px">${s.name}</h3><p style="font-size:18px;color:var(--ink);font-weight:700;margin-top:10px">Четвёртая ступень сейчас готовится. О начале записи мы сообщим в Telegram-канале садика.</p><a class="btn ol" href="https://t.me/sad_madarij"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.5L19 7l-7.5 8.5L18 20z"/></svg>Канал садика</a></div><img src="img/${s.img}.webp" alt="Книги и карандаши" style="width:100%;max-width:440px;margin:0 auto;display:block;border-radius:26px;box-shadow:0 20px 36px -26px #7a4a2a88"></div>`;
+  return `<div class="ptop"><div><h3>${s.name}</h3><div class="sub">${s.sub}</div><p>${s.note}</p></div><img src="img/${s.img}.webp" alt=""></div>
+  <div class="pgrid"><div class="can"><h4>К концу ступени ребёнок:</h4><ul>${s.can.map(x=>`<li><i>${CK}</i><span>${sal(x)}</span></li>`).join('')}</ul></div>
+  <div class="subs"><h4>Предметы и темы уроков</h4>${s.subj.map(([nm,how,ic,col,mods])=>`<details style="--sc:${col}"><summary><i>${IC[ic]}</i><b>${nm}</b><em>${how}</em>${CH}</summary><div class="mods">${mods.map((m,j)=>`<div class="mod"><b>Модуль ${j+1}</b>${sal(m)}</div>`).join('')}</div></details>`).join('')}</div></div>`;
+};
+const go=(k,focus)=>{if(k===cur)return;cur=k;const s=ST[k];
+  panel.style.setProperty('--c',s.c);panel.style.setProperty('--cb',s.cb);
+  panel.innerHTML=render(s);panel.setAttribute('aria-labelledby','tab'+k);
+  panel.classList.remove('flip');void panel.offsetWidth;if(!calm)panel.classList.add('flip');
+  tb.forEach((b,i)=>{b.setAttribute('aria-selected',i===k);b.tabIndex=i===k?0:-1});
+  if(focus)tb[k].focus();
+  if(innerWidth<=860)tabs.scrollTo({left:tb[k].offsetLeft-16,behavior:calm?'auto':'smooth'});
+  requestAnimationFrame(()=>window.__rebuild&&window.__rebuild())};
+tb.forEach((b,i)=>b.onclick=()=>go(i));
+tabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go((cur+1)%ST.length,1);if(e.key==='ArrowLeft')go((cur+ST.length-1)%ST.length,1)});
+panel.addEventListener('toggle',()=>window.__rebuild&&window.__rebuild(),true);
+go(0);
+
+/* ---------- скриншоты кабинета ---------- */
+const sc=$('#sc'),shots=$$('.shot',sc),sd=$('#sdots');
+sd.innerHTML=shots.map((_,i)=>`<button aria-label="Экран ${i+1}"></button>`).join('');
+const sdb=[...sd.children];
+const cen=()=>{const m=sc.scrollLeft+sc.clientWidth/2;let b=0,d=1e9;shots.forEach((s,i)=>{const x=Math.abs(s.offsetLeft+s.offsetWidth/2-m);if(x<d){d=x;b=i}});return b};
+const mark=()=>{const c=cen();shots.forEach((s,i)=>s.classList.toggle('act',i===c));sdb.forEach((b,i)=>b.setAttribute('aria-current',i===c))};
+const to=i=>{i=Math.max(0,Math.min(shots.length-1,i));const s=shots[i];sc.scrollTo({left:s.offsetLeft-(sc.clientWidth-s.offsetWidth)/2})};
+$('#sprev').onclick=()=>to(cen()-1);$('#snext').onclick=()=>to(cen()+1);
+sdb.forEach((b,i)=>b.onclick=()=>to(i));
+sc.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
+sc.tabIndex=0;sc.addEventListener('keydown',e=>{if(e.key==='ArrowRight')to(cen()+1);if(e.key==='ArrowLeft')to(cen()-1)});
+mark();
+
+/* ---------- появления ---------- */
+$$('.stg').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+if(calm){$$('.rv,.stg').forEach(x=>x.classList.add('in'))}else{$$('.rv,.stg').forEach(x=>io.observe(x))}
+
+/* ---------- самолётик летит по пунктиру через всю страницу ---------- */
+const svg=$('#fly'),base=$('#flyBase'),trail=$('#flyTrail'),rev=$('#trailReveal'),plane=$('#plane'),bar=$('#bar');
+let samples=[],total=0;
+const build=()=>{
+  svg.style.height='0px';svg.setAttribute('height',0);const ft=$('footer.f'),H=Math.ceil(ft.getBoundingClientRect().bottom+scrollY),W=document.documentElement.clientWidth;
+  svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
+  const secs=$$('header,section,footer');const pts=[];
+  const m=W<=760?10:Math.max(24,((W-Math.min(W,1180))/2+Math.max(16,W*.04))/2);
+  pts.push([W*.5,40]);
+  secs.forEach((s,i)=>{const r=s.getBoundingClientRect(),y=r.top+scrollY,x=i%2?m:W-m;pts.push([x,y+Math.min(60,r.height*.2)]);pts.push([x,y+r.height-Math.min(30,r.height*.1)])});
+  pts.push([W*.5,H-30]);
+  let d=`M${pts[0][0]},${pts[0][1]}`;
+  for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+    d+=` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}
+  [base,trail,rev].forEach(p=>p.setAttribute('d',d));
+  total=base.getTotalLength();samples=[];
+  for(let l=0;l<=total;l+=Math.max(6,total/1500)){const p=base.getPointAtLength(l);samples.push([l,p.y])}
+  rev.style.strokeDasharray=total;onS();
+};
+window.__rebuild=()=>{clearTimeout(window.__rb);window.__rb=setTimeout(build,120)};
+const lenAtY=y=>{let lo=0,hi=samples.length-1,best=0;let mx=-1;for(let i=0;i<samples.length;i++){if(samples[i][1]>mx)mx=samples[i][1];if(mx<=y)best=i;else break}return samples[best]?samples[best][0]:0};
+let tick=false;
+function onS(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;
+  const h=document.documentElement,mx=h.scrollHeight-innerHeight;bar.style.transform=`scaleX(${mx>0?scrollY/mx:0})`;
+  if(calm||!samples.length)return;
+  const L=lenAtY(scrollY+innerHeight*.55);
+  const p=base.getPointAtLength(L),q=base.getPointAtLength(Math.min(total,L+2));
+  const a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
+  const w=plane.offsetWidth||50;
+  const px=Math.max(0,Math.min(document.documentElement.clientWidth-w,p.x-w/2));plane.style.transform=`translate(${px}px,${p.y-w*.37}px) rotate(${a+35}deg)`;
+  plane.classList.toggle('on',scrollY>40);
+  rev.style.strokeDashoffset=total-L})}
+addEventListener('scroll',onS,{passive:true});
+addEventListener('resize',window.__rebuild);
+addEventListener('load',build);
+if(document.fonts)document.fonts.ready.then(window.__rebuild);
+$$('img').forEach(im=>im.addEventListener('load',window.__rebuild));
+build();
+}
+</script>
+</body>
+</html>

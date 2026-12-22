@@ -1,0 +1,366 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#FBF0E5">
+<title>Обучение по классам — Мадраса MADARIJ</title><style>@font-face{font-family:Lora;font-weight:500;font-display:swap;src:url(fonts/lora-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Lora;font-weight:500;font-display:swap;src:url(fonts/lora-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:Lora;font-weight:600;font-display:swap;src:url(fonts/lora-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Lora;font-weight:600;font-display:swap;src:url(fonts/lora-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:Lora;font-weight:500;font-style:italic;font-display:swap;src:url(fonts/lora-cyrillic-500-italic.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Lora;font-weight:500;font-style:italic;font-display:swap;src:url(fonts/lora-latin-500-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:Golos;font-weight:400;font-display:swap;src:url(fonts/golos-text-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Golos;font-weight:400;font-display:swap;src:url(fonts/golos-text-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:Golos;font-weight:500;font-display:swap;src:url(fonts/golos-text-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Golos;font-weight:500;font-display:swap;src:url(fonts/golos-text-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:Golos;font-weight:600;font-display:swap;src:url(fonts/golos-text-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{--ink:#0E3A41;--terra:#BF5F32;--W:min(100vw,480px);--k:#4D7397}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#FBF0E5}
+body{margin:0;font-family:Golos,system-ui,sans-serif;color:var(--ink);background:#FBF0E5;overflow-x:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;margin:0;letter-spacing:-.01em}
+em{font-style:italic;color:var(--terra)}
+.hdr{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;width:var(--W);margin:0 auto;padding:14px 22px;background:rgba(251,240,229,.94);backdrop-filter:blur(6px);}
+.brand{font:500 19px/1 Lora,serif;letter-spacing:.32em;color:var(--ink);text-decoration:none}
+.burger{width:34px;height:24px;border:0;background:none;display:flex;flex-direction:column;justify-content:center;gap:6px;cursor:pointer;padding:0}
+.burger i{display:block;height:2.6px;border-radius:2px;background:var(--ink)}
+.col{width:var(--W);margin:0 auto;padding:0 20px 40px;overflow:hidden}
+section{position:relative}
+.hero{text-align:center;padding-top:6px}
+.hero h1{font-size:44px;line-height:1.02}
+.hero h1 em{font-size:1em}
+.lead{font-size:15.5px;line-height:1.5;margin:14px 6px 8px;color:#22383D}
+.shelf{position:relative;margin:4px -10px 0;aspect-ratio:900/735}
+.shelf img{width:100%;height:100%}
+.shelf-base{position:absolute;inset:0;opacity:0;transition:opacity .5s .2s}
+.shelf.done .shelf-base{opacity:1}
+.shelf-bottom{position:absolute;inset:0;clip-path:inset(80.4% 0 0 0);-webkit-clip-path:inset(80.4% 0 0 0)}
+.shelf.done .shelf-bottom,.shelf.done .hb{opacity:0;transition:opacity .01s .7s}
+.hb{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;opacity:0;transform:translateY(-14%)}
+.shelf.go .hb{animation:drop .9s cubic-bezier(.2,1.25,.4,1) forwards}
+.shelf.go .b2{animation-delay:.22s}.shelf.go .b3{animation-delay:.44s}.shelf.go .b4{animation-delay:.66s}
+@keyframes drop{0%{opacity:0;transform:translateY(-14%)}60%{opacity:1}100%{opacity:1;transform:none}}
+.shelf.done .shelf-base{pointer-events:none}
+.shelf .hb img{pointer-events:none}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}
+.chip{justify-content:center}
+.chip{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:16px;text-align:left;font:500 14.5px/1.2 Lora,serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 6px rgba(120,80,50,.07)}
+.chip svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.chip.b{background:#E3E7E6}.chip.p{background:#F7E3D3}.chip.g{background:#E9EAD6}.chip.b2{background:#E1E8EC}
+.chip.p svg{stroke:#A4532C}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 18px;border-radius:999px;background:linear-gradient(#C7683A,#B2552B);color:#FCF3EA;font:500 19px/1 Lora,serif;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px rgba(160,80,40,.25);transition:transform .15s}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn svg{width:22px;height:22px;fill:none;stroke:#FCF3EA;stroke-width:1.6;stroke-linejoin:round}
+.btn2{display:block;margin-top:12px;padding:14px;border-radius:999px;border:1.5px solid rgba(14,58,65,.55);text-align:center;font:500 17px/1 Lora,serif;color:var(--ink);text-decoration:none}
+h2{font-size:30px;line-height:1.12;text-align:center}
+section+section{margin-top:44px}
+/* classes book */
+.classes h2{margin-bottom:12px}
+.book{position:relative;margin:0 -12px;transform-origin:50% 100%;opacity:0;transform:translateY(40px) scale(.96)}
+.book+.book{margin-top:26px}
+.book.opened{opacity:1;transform:none;transition:opacity .6s,transform .8s cubic-bezier(.2,1.1,.3,1)}
+.book .page{transform:rotateY(78deg);opacity:0}
+.book.opened .page{animation:pin .9s cubic-bezier(.2,.9,.3,1) .25s both}
+.btop{position:relative}
+.btop-img,.bbot{width:100%}
+.tab{position:absolute;top:0;width:22.6%;aspect-ratio:230/262;border:0;background:none;cursor:pointer;border-radius:12px 12px 0 0}
+.tab:focus-visible{outline:2px solid var(--terra)}
+.bmid{background-position:0 0;background-size:100% auto;background-repeat:repeat-y;margin-top:-1px;margin-bottom:-1px;perspective:1400px}
+.page{padding:0 10.4% 6px 7.2%;transform-origin:0 50%;backface-visibility:hidden}
+@keyframes pin{from{transform:rotateY(78deg);opacity:0}to{transform:none;opacity:1}}
+.ph{text-align:center;margin:0 0 10px}
+.ph h3{font-size:34px;line-height:1.05}
+.ph h3 b{font-weight:600;color:var(--k)}
+.ph p{margin:5px 0 0;font:italic 500 15px/1.35 Lora,serif;color:#B4562C}
+.subj{border-top:1px solid rgba(14,58,65,.16)}
+.subj:last-of-type{border-bottom:1px solid rgba(14,58,65,.16)}
+.sh{display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;border:0;background:none;cursor:pointer;text-align:left;color:var(--ink)}
+.sh img{width:31%;flex:none;max-height:86px;object-fit:contain}
+.sh .st{flex:1}
+.sh b{display:block;font:600 17px/1.15 Lora,serif}
+.sh small{display:block;margin-top:3px;font:500 13.5px/1.2 Lora,serif;color:#3D4E50}
+.sh .pl{width:32px;height:32px;flex:none;border-radius:50%;background:var(--k);position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 4px rgba(0,0,0,.18);transition:transform .35s}
+.sh .pl::before,.sh .pl::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:2.4px;margin:-1.2px 0 0 -6.5px;background:#FBF3EA;border-radius:2px}
+.sh .pl::after{transform:rotate(90deg);transition:transform .35s}
+.subj.open .pl{transform:rotate(180deg)}.subj.open .pl::after{transform:rotate(0)}
+.sb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.subj.open .sb{grid-template-rows:1fr}
+.sb>div{overflow:hidden}
+.sb p{margin:0 0 8px;font-size:14px;line-height:1.5;color:#2F4246}
+.sb ol{margin:0 0 12px;padding-left:22px;font-size:13.5px;line-height:1.55;color:#2F4246}
+.sb .soon{margin:0 0 12px;font:italic 500 13px/1.4 Lora,serif;color:#8A7A6C}
+.hint{margin:10px 0 0;text-align:center;font:italic 500 13.5px/1.3 Lora,serif;color:var(--ink);opacity:.85}
+/* how */
+.how h2{margin-bottom:14px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.hc{display:flex;align-items:center;gap:9px;padding:11px 11px;border-radius:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 6px rgba(120,80,50,.06)}
+.hc svg{width:25px;height:25px;flex:none;fill:none;stroke:var(--ink);stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.hc b{display:block;font:600 14.5px/1.15 Lora,serif}
+.hc span{display:block;margin-top:2px;font-size:12.3px;line-height:1.3;color:#3B4C50}
+.hc.g{background:#EAEBD9}.hc.p{background:#F7E4D5}.hc.b{background:#E2E9EC}
+.hc.wide{grid-column:1/3}
+/* who */
+.who h2{margin-bottom:6px}
+.wrow{display:flex;align-items:center;gap:6px}
+.wt{flex:1 1 46%}
+.wt h3{font-size:27px;margin-bottom:6px}
+.wt h3.girls{color:#B5524A}.wt h3.boys{color:#2E5684}
+.wt p{margin:0;font-size:14.5px;line-height:1.45;color:#263C41}
+.wimg{flex:0 0 54%;width:54%;margin-right:-14px}
+.wimg.boy{flex-basis:50%;width:50%}
+.wrow.rev .wimg{margin-right:0;margin-left:-14px}
+.wrow.rev .wt{padding-left:6px}
+.who hr{border:0;border-top:1px solid rgba(14,58,65,.15);margin:8px 0}
+/* approach */
+.approach{display:flex;align-items:center;gap:14px;margin-left:-20px}
+.stack{width:38%;flex:none}
+.at .kick,.kick{margin:0 0 6px;font:600 11.5px/1 Lora,serif;letter-spacing:.32em;text-transform:uppercase;color:var(--ink)}
+.at h2{text-align:left;font-size:27px}
+.at p{margin:10px 0 0;font-size:14.5px;line-height:1.5;color:#263C41}
+.goal{margin-top:26px!important}
+.gbox{position:relative;padding:24px 20px 20px;border:1.4px solid rgba(70,110,115,.45);border-radius:20px;background:rgba(255,252,247,.35)}
+.gbox p{margin:0;text-align:center;font-size:15px;line-height:1.55;color:#22383D}
+.clip{position:absolute;right:14px;top:-40px;width:54px;transform:rotate(6deg)}
+.zero{position:relative;text-align:left;padding:4px 0 18px}
+.zero h2{margin-bottom:10px}
+.zero h2{text-align:left}
+.zero p:last-child{position:relative;z-index:1;margin:0;width:57%;font-size:15px;line-height:1.55;color:#22383D}
+.zero .kick{text-align:left;letter-spacing:.22em}
+.road{position:absolute;right:-24px;top:46px;width:48%;z-index:0}
+.pick{margin:0 0 8px;text-align:center;font:italic 500 13px/1.3 Lora,serif;color:var(--ink);opacity:.85}
+.faq h2{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
+.mag{width:44px;transform:rotate(-12deg)}
+.fq{border-bottom:1px solid rgba(14,58,65,.16)}
+.fq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;font-size:15.5px;line-height:1.3;cursor:pointer}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary i{width:26px;height:26px;flex:none;border-radius:50%;background:var(--terra);position:relative;transition:transform .3s}
+.fq summary i::before,.fq summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2.2px;margin:-1.1px 0 0 -5.5px;background:#FBF3EA;border-radius:2px}
+.fq summary i::after{transform:rotate(90deg);transition:transform .3s}
+.fq[open] summary i{transform:rotate(180deg)}.fq[open] summary i::after{transform:rotate(0)}
+.fq p{margin:0 0 14px;font-size:14.5px;line-height:1.5;color:#33474B}
+/* end */
+.end{text-align:center}
+.envw{position:relative;margin:4px -14px 6px;aspect-ratio:860/680}
+.envw img{position:absolute;left:0;top:0;width:100%}
+.ecard{transition:transform 1s cubic-bezier(.2,1.3,.4,1)}
+.end.go .ecard.c1{transform:translate(-.75%,-4.3%);transition-delay:.1s}
+.end.go .ecard.c2{transform:translate(-.32%,-4.4%);transition-delay:.3s}
+.end.go .ecard.c3{transform:translate(.21%,-4.4%);transition-delay:.5s}
+.end.go .ecard.c4{transform:translate(.37%,-4.4%);transition-delay:.7s}
+@keyframes fly{0%{opacity:0;transform:translate(-160%,60%) rotate(-14deg)}30%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-5px) rotate(-2deg)}}
+.ep{margin:0 6px 18px;font-size:15px;line-height:1.5;color:#22383D}
+.foot{margin-top:34px}
+.foot img{width:78%;margin:0 auto 10px}
+.foot small{font-size:12px;color:#7A6656}
+.menu{position:fixed;inset:0;z-index:100;background:rgba(40,30,22,.4);display:flex;justify-content:center;align-items:center;opacity:0;visibility:hidden;transition:.3s}
+.menu.on{opacity:1;visibility:visible}
+.msheet{position:relative;width:min(90vw,400px);background:#FBF0E5;border-radius:18px;padding:30px 22px 22px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.msheet a{font:500 20px/1.2 Lora,serif;color:var(--ink);text-decoration:none;padding:10px 4px;border-bottom:1px solid rgba(14,58,65,.12)}
+.msheet a.tg{margin-top:14px;border:0;border-radius:999px;background:linear-gradient(#C7683A,#B2552B);color:#FCF3EA;text-align:center;font-size:17px;padding:15px}
+.msheet .x{position:absolute;right:10px;top:4px;border:0;background:none;font:400 32px/1 Lora,serif;color:var(--ink);cursor:pointer}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hb,.reveal,.book,.book .page{opacity:1!important;transform:none!important}}
+
+.sb ul.lst{list-style:none;margin:0 0 12px;padding:0;font-size:13.5px;line-height:1.5;color:#2F4246}
+.sb ul.lst li{padding:2px 0 2px 26px;position:relative}
+.sb ul.lst .nn{position:absolute;left:0;font-style:normal;color:var(--terra)}
+.sb ul.lst li.qh{padding:10px 0 3px;font-weight:600;color:var(--terra);list-style:none}
+/* логотип: подпись с картинки скрыта, ниже — своя (своя подпись) */
+.clipl{display:block;aspect-ratio:1170/728;object-fit:cover;object-position:top}
+/* ===== компьютерная версия «Обучение по классам» (от 1000px) ===== */
+.dnav{display:none}
+section{scroll-margin-top:96px}
+@media (min-width:1000px){
+  :root{--W:100%}
+  .hdr{width:100%;height:78px;padding:0 max(48px,calc(50% - 590px));border-bottom:1px solid rgba(14,58,65,.08)}
+  .brand{font-size:23px}
+  .burger{display:none}
+  .dnav{display:flex;align-items:center;gap:4px;margin-left:auto}
+  .dnav a{padding:10px 15px;border-radius:999px;font:500 16.5px/1 Lora,Georgia,serif;color:var(--ink);text-decoration:none;transition:background .2s}
+  .dnav a:hover{background:rgba(14,58,65,.07)}
+  .dnav a.dtg{margin-left:12px;padding:13px 24px;background:linear-gradient(#C7683A,#B2552B);color:#FCF3EA;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 16px -8px rgba(160,80,40,.6)}
+  .dnav a.dtg:hover{background:linear-gradient(#CF7243,#B95C30)}
+  .col{width:min(1180px,calc(100% - 96px));padding:0 0 70px;overflow:visible}
+  section+section{margin-top:120px}
+  h2{font-size:48px}
+  .btn{width:auto;padding:18px 36px;font-size:20px;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 22px rgba(160,80,40,.3)}
+  /* первый экран */
+  .hero{display:grid;grid-template-columns:1fr 1.08fr;grid-template-rows:auto auto auto auto;grid-template-areas:"h s" "l s" "c s" "b s";column-gap:70px;align-content:center;text-align:left;padding-top:54px;min-height:min(680px,calc(100vh - 78px))}
+  .hero h1{grid-area:h;font-size:clamp(64px,5.6vw,84px);line-height:1;align-self:end}
+  .lead{grid-area:l;max-width:500px;margin:26px 0 28px;font-size:20px;line-height:1.55}
+  .shelf{grid-area:s;align-self:center;margin:0}
+  .chips{grid-area:c;max-width:440px;margin:0 0 26px;gap:14px}
+  .chip{padding:15px 18px;font-size:17px}
+  .hero .btn{grid-area:b;justify-self:start}
+  /* выбор класса */
+  .classes{display:grid;grid-template-columns:.8fr 1.2fr;column-gap:70px;align-items:start}
+  .classes h2{grid-column:1;grid-row:1;text-align:left;margin:90px 0 14px;position:sticky;top:120px}
+  .pick{grid-column:1;grid-row:2;text-align:left;font-size:18px;max-width:380px;position:sticky;top:248px}
+  .classes .book{grid-column:2;grid-row:1/4;margin:0}
+  .ph h3{font-size:42px}.ph p{font-size:18px}
+  .sh{padding:14px 0}.sh b{font-size:21px}.sh small{font-size:15.5px}.sh .pl{width:38px;height:38px}
+  .sb p{font-size:16px}.sb ol,.sb ul.lst{font-size:15.5px}
+  .hint{font-size:16px}
+  /* как проходит */
+  .how h2{margin-bottom:34px}
+  .hgrid{grid-template-columns:repeat(3,1fr);gap:18px}
+  .hc{padding:24px 24px;gap:16px;border-radius:22px}
+  .hc svg{width:36px;height:36px}
+  .hc b{font-size:20px}.hc span{font-size:15.5px;margin-top:5px}
+  /* для кого */
+  .who{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .who h2{grid-column:1/3;margin-bottom:8px}
+  .who hr{display:none}
+  .wrow,.wrow.rev{flex-direction:column-reverse;align-items:stretch;gap:0;padding:34px 38px 38px;border-radius:30px;background:rgba(255,253,249,.55);box-shadow:inset 0 1px 0 #fff,0 18px 34px -26px rgba(120,70,40,.45)}
+  .wrow.rev{flex-direction:column}
+  .wimg,.wimg.boy,.wrow.rev .wimg{flex:none;width:72%;margin:0 auto 18px}
+  .wrow.rev .wt{padding-left:0}
+  .wt h3{font-size:38px;margin-bottom:10px}
+  .wt p{font-size:18px;line-height:1.55}
+  /* подход и цель */
+  .approach{max-width:1000px;margin:0 auto;gap:70px}
+  .stack{width:27%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+  .at .kick,.kick{font-size:13px}
+  .at h2{font-size:48px}
+  .at p{margin-top:18px;font-size:19px;line-height:1.6;max-width:600px}
+  .goal{margin-top:60px!important}
+  .gbox{max-width:860px;margin:0 auto;padding:46px 56px 42px;border-radius:28px}
+  .gbox p{font-size:20px;line-height:1.6}
+  .clip{width:70px;top:-50px;right:30px}
+  /* с нуля */
+  .zero{max-width:1000px;margin-inline:auto;padding:30px 0 40px}
+  .zero h2{font-size:48px}
+  .zero p:last-child{width:52%;font-size:19px;line-height:1.6}
+  .road{width:36%;right:0;top:0}
+  /* вопросы */
+  .faq{max-width:860px;margin-inline:auto}
+  .faq h2{margin-bottom:22px}
+  .mag{width:60px}
+  .fq summary{padding:20px 0;font-size:19px}
+  .fq summary i{width:32px;height:32px}
+  .fq p{font-size:17px;padding-right:50px}
+  /* конец */
+  .end{display:grid;grid-template-columns:1.05fr 1fr;grid-template-areas:"e h" "e p" "e b" "e b2" "f f";column-gap:70px;align-items:center;align-content:center;text-align:left}
+  .end h2{grid-area:h;text-align:left;align-self:end}
+  .envw{grid-area:e;margin:0}
+  .ep{grid-area:p;margin:20px 0 28px;font-size:19px;max-width:460px}
+  .end .btn{grid-area:b;justify-self:start}
+  .btn2{grid-area:b2;justify-self:start;margin-top:14px;padding:15px 30px;transition:background .2s}
+  .btn2:hover{background:rgba(14,58,65,.06)}
+  .foot{grid-area:f;margin-top:80px;text-align:center}
+  .foot img{width:240px}
+}
+@media (min-width:1000px) and (max-width:1150px){.dnav a{padding:9px 10px;font-size:15px}.hero{column-gap:40px}.classes{column-gap:40px}}
+</style></head><body>
+<header class="hdr"><a href="../index.html" class="brand" aria-label="Назад на главную Мадрасы" style="display:inline-flex;align-items:center;gap:6px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>MADARIJ</a><nav class="dnav" aria-label="Разделы"><a href="#classes">Классы</a><a href="#how">Как проходит</a><a href="#who">Для кого</a><a href="#faq">Вопросы</a><a class="dtg" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener">Связаться с менеджером</a></nav><button class="burger" aria-label="Меню"><i></i><i></i></button></header>
+<main class="col" id="top">
+<section class="hero">
+ <h1>Обучение<br><em>по классам</em></h1>
+ <p class="lead">Четыре класса — четыре ступени. Ребёнок шаг за шагом идёт от первых основ к более глубокому пониманию своей религии.</p>
+ <div class="shelf"><img class="shelf-base" src="img/hero-books.webp" alt="Четыре книги — четыре класса"><div class="shelf-bottom"><img src="img/hero-books.webp" alt=""></div><button class="hb b1" data-class="1" aria-label="1 класс" style="clip-path:polygon(8.89% 14.56%,35.67% 14.56%,35.67% 89.39%,28.67% 89.39%,28.67% 96.19%,22.33% 96.19%,22.33% 89.39%,8.89% 89.39%);-webkit-clip-path:polygon(8.89% 14.56%,35.67% 14.56%,35.67% 89.39%,28.67% 89.39%,28.67% 96.19%,22.33% 96.19%,22.33% 89.39%,8.89% 89.39%)"><img src="img/hero-books.webp" alt=""></button><button class="hb b2" data-class="2" aria-label="2 класс" style="clip-path:polygon(27.89% 9.93%,52.89% 9.93%,52.89% 87.48%,46.89% 87.48%,46.89% 94.01%,41.44% 94.01%,41.44% 87.48%,35.67% 87.48%,35.67% 18.64%,27.89% 18.64%);-webkit-clip-path:polygon(27.89% 9.93%,52.89% 9.93%,52.89% 87.48%,46.89% 87.48%,46.89% 94.01%,41.44% 94.01%,41.44% 87.48%,35.67% 87.48%,35.67% 18.64%,27.89% 18.64%)"><img src="img/hero-books.webp" alt=""></button><button class="hb b3" data-class="3" aria-label="3 класс" style="clip-path:polygon(45.00% 5.17%,71.00% 5.17%,71.00% 86.12%,66.33% 86.12%,66.33% 93.47%,60.22% 93.47%,60.22% 86.12%,52.89% 86.12%,52.89% 12.93%,45.00% 12.93%);-webkit-clip-path:polygon(45.00% 5.17%,71.00% 5.17%,71.00% 86.12%,66.33% 86.12%,66.33% 93.47%,60.22% 93.47%,60.22% 86.12%,52.89% 86.12%,52.89% 12.93%,45.00% 12.93%)"><img src="img/hero-books.webp" alt=""></button><button class="hb b4" data-class="4" aria-label="4 класс" style="clip-path:polygon(62.11% 1.09%,90.89% 1.09%,90.89% 85.31%,85.22% 85.31%,85.22% 94.29%,79.22% 94.29%,79.22% 85.31%,71.00% 85.31%,71.00% 7.48%,62.11% 7.48%);-webkit-clip-path:polygon(62.11% 1.09%,90.89% 1.09%,90.89% 85.31%,85.22% 85.31%,85.22% 94.29%,79.22% 94.29%,79.22% 85.31%,71.00% 85.31%,71.00% 7.48%,62.11% 7.48%)"><img src="img/hero-books.webp" alt=""></button></div>
+ <div class="chips"><div class="chip b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg><span>4 класса</span></div><div class="chip p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 18.5h19l-1.5-3.5h-16z"/></svg><span>Онлайн</span></div></div>
+ <a class="btn" href="#classes" data-scroll="classes">Выбрать класс <span>↓</span></a>
+</section>
+<section class="classes" id="classes">
+ <h2>Выберите <em>класс</em></h2>
+<p class="pick">Нажмите на корешок с нужным классом, чтобы увидеть его программу</p>
+<div class="book" id="book1" data-k="1">
+  <div class="btop"><img class="btop-img" id="btopimg" src="img/c1-top.webp" alt="">
+   <button class="tab" data-class="1" aria-label="1 класс" style="left:3.7%"></button><button class="tab" data-class="2" aria-label="2 класс" style="left:27.8%"></button><button class="tab" data-class="3" aria-label="3 класс" style="left:50.8%"></button><button class="tab" data-class="4" aria-label="4 класс" style="left:73.5%"></button></div>
+  <div class="bmid" id="bmid" style="background-image:url(img/c1-mid.webp)"><div class="page"></div></div>
+  <img class="bbot" id="bbot" src="img/c1-bot.webp" alt="">
+ </div>
+</section>
+<section class="how" id="how"><h2>Как проходит <em>обучение</em></h2><div class="hgrid"><div class="hc g"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14" r=".6"/><circle cx="12" cy="14" r=".6"/><circle cx="15.5" cy="14" r=".6"/><circle cx="8.5" cy="17" r=".6"/><circle cx="12" cy="17" r=".6"/></svg><div><b>2 учебных дня</b><span>в неделю, по 2 урока</span></div></div><div class="hc p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14" r=".6"/><circle cx="12" cy="14" r=".6"/><circle cx="15.5" cy="14" r=".6"/><circle cx="8.5" cy="17" r=".6"/><circle cx="12" cy="17" r=".6"/></svg><div><b>Один класс</b><span>5 месяцев</span></div></div><div class="hc b"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><div><b>Урок</b><span>35–40 минут</span></div></div><div class="hc g"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="M15.5 10.5l5-3v9l-5-3"/></svg><div><b>Записи уроков</b><span>можно смотреть в любое время</span></div></div><div class="hc p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><circle cx="12" cy="18" r=".8"/></svg><div><b>Личный кабинет</b><span>тесты, викторины и игры для повторения</span></div></div><div class="hc b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="1.5"/><path d="M4 7h3M4 11h3M4 15h3M9.5 8h5M9.5 11.5h5"/></svg><div><b>Рабочие тетради</b><span>для заданий к урокам</span></div></div></div></section>
+<section class="who" id="who"><h2>Для кого <em>обучение</em></h2>
+ <div class="wrow"><div class="wt"><h3 class="girls">Девочки</h3><p>Занимаются с преподавательницей на живых онлайн-уроках и получают доступ к платформе.</p></div><img class="wimg" src="img/girls.webp" alt=""></div>
+ <hr>
+ <div class="wrow rev"><img class="wimg boy" src="img/boys.webp" alt=""><div class="wt"><h3 class="boys">Мальчики</h3><p>Смотрят записи уроков и выполняют задания в личном кабинете.</p></div></div>
+</section>
+<section class="approach"><img class="stack" src="img/stack.webp" alt=""><div class="at"><p class="kick">Наш подход</p><h2>Понимать,<br><em>а не просто выполнять</em></h2><p>В Мадрасе MADARIJ мы стараемся раскрыть каждую тему так, чтобы ребёнок понял её мудрость: почему Аллах повелел то или иное действие и почему запретил другое.</p></div></section>
+<section class="goal"><div class="gbox"><img class="clip" src="img/deco-clip.webp" alt=""><p>Наша цель — не в том, чтобы ребёнок совершал молитву только потому, что так сказали родители. Мы хотим, чтобы он сам увидел её ценность и важность и сам стремился к ней, как и к другим видам поклонения.</p></div></section>
+<section class="zero"><img class="road" src="img/deco-road.webp" alt=""><p class="kick">С какого уровня можно начать</p><h2>Можно прийти <em>с нуля</em></h2><p>Мы принимаем детей с разным уровнем подготовки. Знать арабские буквы и уметь читать по-арабски для поступления не обязательно.</p></section>
+<section class="faq" id="faq"><h2><img class="mag" src="img/deco-magnifier.webp" alt="">Частые <em>вопросы</em></h2><details class="fq"><summary>Нужно ли знать арабский язык?<i></i></summary><p>Нет. Ребёнок может начать с нуля, буквы и чтение изучаются на уроках.</p></details><details class="fq"><summary>Есть ли запись урока?<i></i></summary><p>Да. После каждого урока открывается запись, к ней можно вернуться в любое время.</p></details><details class="fq"><summary>Могут ли учиться мальчики?<i></i></summary><p>Да, через платформу: они смотрят записи уроков и выполняют задания в личном кабинете. Живые онлайн-уроки проводятся для девочек.</p></details><details class="fq"><summary>Сколько длится урок?<i></i></summary><p>35–40 минут. В неделю 4 урока: два учебных дня по два урока.</p></details><details class="fq"><summary>Сколько длится обучение в одном классе?<i></i></summary><p>5 месяцев.</p></details><details class="fq"><summary>Как ребёнок повторяет материал?<i></i></summary><p>По рабочим тетрадям и в личном кабинете на платформе: там тесты, викторины и игры.</p></details><details class="fq"><summary>С какого класса начать?<i></i></summary><p>Напишите менеджеру, и он поможет подобрать класс по уровню ребёнка.</p></details></section>
+<section class="end" id="end"><h2>Выберите класс<br><em>для вашего ребёнка</em></h2>
+ <div class="envw"><img class="e-base" src="img/end-env.webp" alt="">
+  <img class="ecard c1" src="img/end-card1.webp" alt=""><img class="ecard c4" src="img/end-card4.webp" alt=""><img class="ecard c2" src="img/end-card2.webp" alt=""><img class="ecard c3" src="img/end-card3.webp" alt="">
+  <img class="e-front" src="img/end-front.webp" alt=""></div>
+ <p class="ep">Напишите нам, и менеджер поможет подобрать подходящий класс и ответит на ваши вопросы.</p>
+ <a class="btn" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7z M10 13l11-10"/></svg>Связаться с менеджером</a>
+ <a class="btn2" href="../index.html">← Вернуться на главную</a>
+ <div class="foot"><img class="clipl" src="img/logo-terra.webp" alt="MADARIJ — мадраса для детей от 8 лет"><small>© MADARIJ</small></div>
+</section>
+</main>
+<div class="menu" id="menu"><div class="msheet"><button class="x" aria-label="Закрыть">×</button>
+<a href="#classes">Классы</a><a href="#" data-class="1">1 класс</a><a href="#" data-class="2">2 класс</a><a href="#" data-class="3">3 класс</a><a href="#" data-class="4">4 класс</a><a href="#how" data-scroll="how">Как проходит обучение</a><a href="#" data-scroll="faq">Частые вопросы</a><a class="tg" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener">Связаться с менеджером</a></div></div>
+<script>window.DATA={"classes": [{"n": 1, "color": "#4D7397", "sub": "Первые основы: вера, правильное чтение и благой нрав.", "subs": [["osnovy", "Основы религии", "1 раз в неделю", "Основы веры и поклонения, объяснённые простым и понятным для ребёнка языком."], ["tajwid", "Таджвид", "2 раза в неделю", "Арабские буквы, их правильное произношение и правила чтения Корана."], ["adab", "Адаб", "1 раз в неделю", "Исламский этикет: как вести себя с родителями, старшими, братьями и сёстрами, в доме и за столом."]]}, {"n": 2, "color": "#BF6430", "sub": "Вера, поклонение и язык Корана.", "subs": [["osnovy", "Основы религии", "1 раз в неделю", "Продолжение изучения основ веры и поклонения."], ["fiqh", "Фикх", "1 раз в неделю", "Практические положения поклонения: очищение, молитва и другое — с объяснением, зачем это нужно."], ["arabic", "Арабский язык", "1 раз в неделю", "Изучение арабского языка — языка Корана."], ["tashih", "Тасхих", "1 раз в неделю", "Исправление чтения Корана под контролем преподавательницы."]]}, {"n": 3, "color": "#6C823F", "sub": "Вера, язык Корана и пример лучших женщин уммы.", "subs": [["osnovy", "Основы религии", "1 раз в неделю", "Более глубокое изучение основ веры и поклонения."], ["letter", "Истории матерей правоверных", "1 раз в неделю", "Жизнеописания жён Пророка ﷺ, да будет доволен ими Аллах, и уроки, которые ребёнок может взять из их жизни."], ["arabic", "Арабский язык", "2 раза в неделю", "Продолжение изучения арабского языка: новые слова, правила и чтение."]]}, {"n": 4, "color": "#1E7872", "sub": "Углубление в религию, язык и Коран.", "subs": [["osnovy", "Основы религии", "1 раз в неделю", "Закрепление и углубление знаний об основах веры и поклонения."], ["arabic", "Арабский язык", "2 раза в неделю", "Углублённое изучение арабского языка."], ["quran", "Чтение Корана с заучиванием", "1 раз в неделю", "Чтение Корана и заучивание сур наизусть."]]}], "lessons": {"1-osnovy": ["§1 четверть", "Что такое таухид", "Творения и милости Аллаха", "Аллах — Дарующий пропитание", "Как растут деревья и растения", "§2 четверть", "Творец всего сущего — Аллах", "Ар-Рахман, ас-Сами‘", "Смысл жизни", "Что такое поклонение", "§3 четверть", "Что такое ислам", "Шахада и её условия", "Вторая часть шахады", "Выстаивание молитвы", "§4 четверть", "Опрос прошлых тем", "Ислам — истина", "Столпы ислама", "Разбор сочинений «Ислам — моя религия»", "§5 четверть", "Краткая биография Пророка ﷺ", "Условия принятия дел", "Приказы Аллаха", "Запреты Аллаха"], "1-tajwid": ["§1 четверть", "Буквы ء и ه", "История ниспослания первого аята · буквы ع и ح", "После первых аятов · буквы خ и غ", "Встреча с Варакой · буквы ق и ك", "«О завернувшийся» · буквы ج، ش، ي", "Как приходило откровение · буква ض", "Как сохранилось откровение · буквы ر، ن، ل", "Коран ниспосылался 23 года · буквы ط، د، ت", "§2 четверть", "Первый приказ о собирании Корана · буквы ز، س، ص", "Собирание Корана, продолжение · буквы ظ، ذ، ث", "Слова Зейда о собирании Корана · буквы و и ف", "Ниспослание Корана перед смертью Пророка ﷺ · буквы ب и م", "Повтор букв", "Закрепление букв", "Танвин", "Мадд таби‘ий (естественный)", "§3 четверть", "Та марбута; алиф, уау и йа сагыра", "Сукун; калькаля", "Повтор тем", "Буквы аль-лин; свойства букв на сукуне", "Шадда; солнечные и лунные буквы", "Практика", "Нун сукун и танвин: изхар, икляб", "Нун сукун и танвин: идгам без гунны", "§4 четверть", "Нун сукун и танвин: идгам с гунной", "Нун сукун и танвин: ихфа", "Закрепление правил нун сукуна и танвина", "Закрепление правил нун сукуна и танвина", "Правила мим сукун", "Правила идгама", "Мадд, часть 1", "Мадд, часть 2", "§5 четверть", "Мадд, часть 3", "Практика: правила мим и нун сукуна", "Практика: мадд", "Практика и разбор", "Практика и разбор", "Хамза и её виды", "Твёрдое и мягкое произношение ر и ل", "Правила и знаки остановок; разбор сур"], "1-adab": ["§1 четверть", "Что такое адаб с Аллахом и в чём он проявляется", "Адаб с Аллахом в поклонении и делах", "Любовь, почтение и подчинение Посланнику ﷺ", "Послушание родителям", "§2 четверть", "Адаб в разговоре с родителями и ду‘а за них", "Правила поведения рядом с родителями", "Помощь родителям и стремление к их довольству", "Забота о родителях и родственные связи", "§3 четверть", "Благочестие к родителям при жизни и после смерти", "Выбор праведных друзей и любовь ради Аллаха", "Кого не следует выбирать близким другом", "Адаб при встрече, болезни и других обстоятельствах", "§4 четверть", "Права мусульманина и доброе отношение к нему", "Помощь мусульманину и запрет причинять вред", "Доброе отношение к соседу", "Поддержка соседа в трудностях и нужде", "§5 четверть", "Не причинять соседу вреда", "Уважение к покою и личной жизни соседа", "Адаб перед посещением и при приходе в гости", "Адаб гостя в доме и при уходе"], "2-osnovy": ["§1 четверть", "Виды таухида: ар-рубубия и аль-улюхия", "Важность таухида аль-улюхия", "Многобожники и таухид аль-улюхия", "Поклонение и его виды", "§2 четверть", "Условия принятия деяний", "Таухид аль-асма ва-с-сифат", "Имена Аллаха", "Влияние веры в имена и атрибуты Аллаха на человека", "§3 четверть", "Достоинство знания и его важность", "Знания, обязательные для каждого мусульманина", "Деяния в соответствии с шариатским знанием", "Аль-ханафия", "§4 четверть", "Познание Господа", "Доводы на познание Господа", "Право Аллаха на поклонение Ему Одному", "Мольба и обращение за спасением (ад-ду‘а ва-ль-истигаса)", "§5 четверть", "Поиск защиты и обращение за помощью (аль-исти‘аза ва-ль-исти‘ана)", "Страх и надежда (аль-хауф ва-р-раджа)", "Упование и жертвоприношение Аллаху (ат-таваккуль ва-з-забх)", "Смирение и обращение к Аллаху (аль-хушу‘ ва-ль-инаба)"], "2-fiqh": ["§1 четверть", "Ат-тахара и виды хадаса", "Вода и её виды", "Этикет справления нужды", "Сунны фитры", "§2 четверть", "Аль-вуду", "Фарды вуду", "Сунны вуду", "Аль-масх", "§3 четверть", "Аль-гусль", "Наджаса, её виды и очищение", "Ат-таяммум и место молитвы", "Условия молитвы", "§4 четверть", "Определение времени молитв", "Азан и икама", "Омовение", "‘Аурат", "§5 четверть", "Арканы молитвы", "Сунны молитвы", "Ваджибы молитвы", "Порицаемое (макрух) в молитве"], "2-arabic": ["§1 четверть", "الدِّرَاسَةُ — Учёба", "Учёба, продолжение", "Предметы и устройства", "Закрепление", "§2 четверть", "Транспорт и направления", "Транспорт, продолжение", "السُّوقُ — Рынок", "Закрепление", "§3 четверть", "الْفَوَاكِهُ — Фрукты", "Ягоды", "Овощи", "Закрепление", "§4 четверть", "Глаголы: идёт, бежит, поднимается, спускается", "Глаголы: омовение, такбир, сидит, стоит", "Глаголы молитвы", "Закрепление", "§5 четверть", "Глаголы: ест, пьёт, читает, пишет", "Глаголы: плачет, спит, смеётся, произносит тасбих", "Глаголы: открывает, закрывает, входит, выходит", "Предлоги فِي، عَلَى، مِنْ"], "2-tashih": ["§1 четверть", "Аль-Фатиха", "Аль-Фатиха", "Ан-Нас", "Аль-Фаляк", "§2 четверть", "Аль-Ихляс", "Аль-Масад", "Ан-Наср", "Аль-Кафирун", "§3 четверть", "Аль-Каусар", "Аль-Ма‘ун", "Аль-Ма‘ун", "Курайш", "§4 четверть", "Аль-Филь", "Аль-Хумаза", "Аль-Хумаза", "Аль-‘Аср", "§5 четверть", "Ат-Такасур", "Ат-Такасур", "Аль-Кари‘а", "Аль-Кари‘а"], "3-osnovy": ["§1 четверть", "Познание религии и её степеней", "Первая степень — аль-ислам", "Свидетельство «Ля иляха илля-Ллах»", "Свидетельство «Мухаммад — Посланник Аллаха»", "§2 четверть", "Вторая степень — аль-иман", "Смысл столпов имана", "Третья степень — аль-ихсан", "Аль-иман", "§3 четверть", "Ответвления имана", "Что нарушает и ослабляет иман", "Ширк", "Виды ширка", "§4 четверть", "Аль-бида‘ — нововведения", "Грехи и прегрешения", "Манхадж ахлю-с-Сунна валь-Джама‘а в вопросах акыды", "Вера в Судный день", "§5 четверть", "Рай и Ад", "Права Посланника ﷺ и обязанности по отношению к нему", "Права семьи и жён Посланника ﷺ", "Права сподвижников и праведных халифов"], "3-letter": ["§1 четверть", "Знакомство с ‘Аишей", "‘Аиша в детстве", "‘Аиша — дочь", "‘Аиша — дочь (продолжение)", "§2 четверть", "‘Аиша — любящая сестра", "‘Аиша — добрая сестра", "Стыдливость ‘Аиши (часть 1)", "Стыдливость ‘Аиши (часть 2)", "§3 четверть", "‘Аиша и Коран (часть 1)", "‘Аиша и Коран (часть 2)", "‘Аиша и Коран (часть 3)", "‘Аиша — учёная и знаток фикха", "§4 четверть", "‘Аиша — учёная (часть 2)", "‘Аиша поклоняется Аллаху (часть 1)", "‘Аиша поклоняется Аллаху (часть 2)", "‘Аиша поклоняется Аллаху (часть 3)", "§5 четверть", "Щедрая ‘Аиша", "‘Аиша и справедливость", "‘Аиша и стремление к высокому", "Характер ‘Аиши"], "3-arabic": ["§1 четверть", "الْمُسْتَشْفَى — Больница", "Практика: больница", "Предлоги مِنْ، عَنْ، بِـ، لِـ", "Разговорная практика", "Вопросительные слова: кто? что? где?", "Практика разговорной речи", "الْمَائِدَةُ — За столом", "Практика: за столом", "§2 четверть", "За столом, продолжение", "Практика: за столом", "Притяжательные формы: мой, твой", "Члены семьи", "Практика: члены семьи", "Прилагательные и описание", "Вопросительные слова: как? когда? сколько?", "Практика: прилагательные", "§3 четверть", "Гостиная", "Практика: гостиная", "Спальня", "Практика: спальня", "Глаголы в настоящем времени: я, ты", "Практика спряжения", "Ванная комната", "Практика: ванная", "§4 четверть", "Числа от 1 до 5", "Практика: числа", "Глаголы: мы, ты (ж.), она", "Практика спряжения", "Цвета", "Практика: цвета", "Женская одежда", "Практика: женская одежда", "§5 четверть", "Мужская одежда", "Практика: мужская одежда", "الْمَطَارُ — Аэропорт", "Практика: аэропорт", "Люди в аэропорту", "Практика: люди в аэропорту", "Общее повторение", "Итоговая разговорная практика"]}};</script><script>(function(){
+  var D = window.DATA;
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  var book = document.getElementById('book1');
+  var page = book.querySelector('.page');
+  var cur = 0;
+  function render(k){
+    var c = D.classes[k-1];
+    var h = '<div class="ph"><h3><b>' + k + '</b> класс</h3><p>' + esc(c.sub) + '</p></div>';
+    c.subs.forEach(function(s){
+      var L = D.lessons[k + '-' + s[0]] || [];
+      var n = 0; var list = L.length ? '<ul class="lst">' + L.map(function(x){ if (x.charAt(0) === '§') { n = 0; return '<li class="qh">' + esc(x.slice(1)) + '</li>'; } n++; return '<li><i class="nn">' + n + '.</i>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p class="soon">Программа на платформе пока не добавлена.</p>';
+      h += '<div class="subj"><button class="sh" aria-expanded="false"><img src="img/ic-' + s[0] + '.webp" alt=""><span class="st"><b>' + esc(s[1]) + '</b><small>' + esc(s[2]) + '</small></span><i class="pl"></i></button>' +
+           '<div class="sb"><div><p>' + esc(s[3]) + '</p>' + list + '</div></div></div>';
+    });
+    page.innerHTML = h;
+    book.style.setProperty('--k', c.color);
+    document.getElementById('btopimg').src = 'img/c' + k + '-top.webp';
+    document.getElementById('bmid').style.backgroundImage = 'url(img/c' + k + '-mid.webp)';
+    document.getElementById('bbot').src = 'img/c' + k + '-bot.webp';
+    cur = k;
+  }
+  function select(k){
+    if (k !== cur) render(k);
+    book.classList.remove('opened'); void book.offsetWidth; book.classList.add('opened');
+  }
+  render(1);
+  page.addEventListener('click', function(e){
+    var b = e.target.closest('.sh'); if (!b) return;
+    var s = b.parentNode, open = !s.classList.contains('open');
+    page.querySelectorAll('.subj.open').forEach(function(x){ if (x !== s) { x.classList.remove('open'); x.querySelector('.sh').setAttribute('aria-expanded','false'); } });
+    s.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+  });
+  function hh(){ return document.querySelector('.hdr').getBoundingClientRect().height; }
+  function goBook(k){
+    select(k);
+    scrollTo({top: scrollY + book.getBoundingClientRect().top - hh() - 6, behavior: 'smooth'});
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('.tab');
+    if (t) { e.preventDefault(); select(+t.dataset.class); return; }
+    var c = e.target.closest('[data-class]');
+    if (c) { e.preventDefault(); closeMenu(); goBook(+c.dataset.class); return; }
+    var s = e.target.closest('[data-scroll]');
+    if (s) { e.preventDefault(); closeMenu(); var el = document.getElementById(s.dataset.scroll) || document.querySelector('.' + s.dataset.scroll);
+      scrollTo({top: scrollY + el.getBoundingClientRect().top - hh(), behavior: 'smooth'}); return; }
+    if (e.target.closest('a[href="#"]') && !e.target.closest('.btn2')) e.preventDefault();
+  });
+  // menu
+  var menu = document.getElementById('menu');
+  function closeMenu(){ menu.classList.remove('on'); }
+  document.querySelector('.burger').addEventListener('click', function(){ menu.classList.add('on'); });
+  menu.addEventListener('click', function(e){ if (e.target === menu || e.target.closest('.x')) closeMenu(); });
+  // hero shelf: books drop in one by one
+  var shelf = document.querySelector('.shelf');
+  requestAnimationFrame(function(){ shelf.classList.add('go'); });
+  setTimeout(function(){ shelf.classList.add('done'); }, 1900);
+  // reveal on scroll
+  var els = document.querySelectorAll('.how,.who .wrow,.approach,.goal,.zero,.faq h2,.end h2');
+  els.forEach(function(e){ e.classList.add('reveal'); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, {threshold: .15});
+    els.forEach(function(e){ io.observe(e); });
+    var io2 = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { document.getElementById('end').classList.add('go'); io2.disconnect(); } }); }, {threshold: .35});
+    io2.observe(document.querySelector('.envw'));
+    var io3 = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { book.classList.add('opened'); io3.disconnect(); } }); }, {threshold: .18});
+    io3.observe(book);
+  } else { els.forEach(function(e){ e.classList.add('in'); }); book.classList.add('opened'); document.getElementById('end').classList.add('go'); }
+})();
+</script></body></html>
