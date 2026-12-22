@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8"><script id="madarij-inside">/* страница отдела всегда открывается внутри главного сайта MADARIJ */try{if(window.top===window)location.replace('../../#d='+encodeURIComponent('sites/markaz/index.html'))}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Марказ MADARIJ — для сестёр</title>
+<meta name="claude:search" content="Лендинг образовательного центра MADARIJ для сестёр: таджвид, арабский язык, библиотека и журнал. Книга раскрывается при прокрутке, программы открываются по нажатию.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<style>
+/* одна колонка под телефон; тёмное дерево, бумага, кожаные переплёты; один вид во всех темах */
+:root{color-scheme:dark;--wood:#26140c;--cream:#f4e4c8;--paper:#f3e5cb;--ink:#2a220f;--brown:#5a2b0c;--copper:#b4642f;--olive:#3c3f1b;--leather:#a2532a;
+--serif:"Source Serif 4",Georgia,serif;--sans:"Golos Text",system-ui,sans-serif}
+html{background:var(--wood);scroll-behavior:smooth}
+body{background:var(--wood) url(a/wood.webp) repeat;background-size:512px;color:var(--cream);font:17px/1.5 var(--sans)}
+*{box-sizing:border-box}
+.page{max-width:520px;margin:0 auto;overflow:clip;box-shadow:0 0 60px #0007}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h2{font:400 clamp(32px,9vw,44px)/1.15 var(--serif);text-wrap:balance}
+a,button{color:inherit;font:inherit}
+:focus-visible{outline:2px solid #e8a86b;outline-offset:3px}
+
+/* первый экран и книга */
+.track{height:calc(var(--h,900px) + 420px)}
+.stage{position:sticky;top:env(safe-area-inset-top,0px);container-type:inline-size}
+.scene{position:relative;height:251cqw;background:#1a1208}
+.desk{position:absolute;top:0;left:0;width:100%}
+header{position:absolute;inset:5cqw 6cqw auto;display:flex;justify-content:space-between;align-items:flex-start;z-index:4}
+.brand{display:flex;align-items:center;gap:3cqw}
+.brand img{height:8.8cqw;width:auto}
+.brand b{display:block;font:400 5.4cqw/1.2 var(--serif);letter-spacing:.62em}
+.brand span{display:block;font-size:2.9cqw;line-height:1.3;letter-spacing:.08em}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+.menu summary{width:11cqw;height:8cqw;display:grid;place-content:center;gap:1.5cqw}
+.menu summary i{width:6.6cqw;height:2px;background:var(--cream)}
+.menu nav{position:absolute;right:0;top:9cqw;background:var(--paper);color:var(--ink);padding:8px 18px;border-radius:4px;box-shadow:0 8px 30px #0009;white-space:nowrap}
+.menu nav a{display:block;padding:9px 0;text-decoration:none}
+h1{position:absolute;left:5.7cqw;right:4cqw;top:25cqw;font:400 8.6cqw/1.12 var(--serif);z-index:2}
+h1 span{display:inline-block;animation:word .8s ease both;animation-delay:calc(var(--i)*.14s)}
+h1 em{font-style:italic}
+@keyframes word{from{opacity:0;transform:translateY(.35em)}}
+.rule{width:25cqw;height:2px;background:var(--copper)}
+h1+.rule{position:absolute;top:56cqw;left:6cqw}
+.go{position:absolute;left:5.8cqw;top:63.5cqw;background:var(--paper);color:#1d150a;font:400 4cqw/1 var(--serif);padding:2.9cqw 3.7cqw;border-radius:3px;text-decoration:none;z-index:2}
+.open,.cover{position:absolute;display:block}
+.open{top:135.5cqw;left:0;width:100%;height:113cqw;opacity:var(--open,0)}
+.open img{width:100%;height:100%;display:block}
+.who{position:absolute;left:21.5%;right:8%;top:14%;color:#17110a;font-size:3.75cqw;line-height:1.42;container-type:normal}
+.who h2{font:italic 400 9.4cqw/1.1 var(--serif);color:var(--brown);margin-bottom:4cqw}
+.who p+p{margin-top:3.4cqw}
+.book{position:absolute;left:2.5cqw;top:141.9cqw;width:96.6cqw;height:105.9cqw;perspective:300cqw;z-index:3;pointer-events:none}
+.cover{inset:0;width:100%;height:100%;transform-origin:3% 50%;transform:rotateY(calc(var(--turn,0)*-125deg));opacity:var(--coverop,1);filter:brightness(calc(1 - var(--turn,0)*.45));box-shadow:0 3cqw 6cqw #0006}
+
+section{padding:56px max(24px,env(safe-area-inset-left,0px)) 24px max(24px,env(safe-area-inset-right,0px))}
+.goal .rule{margin:14px 0 22px}
+.goal .lead{font:italic 400 clamp(24px,6.6vw,32px)/1.25 var(--serif);color:#f6d9ac;margin-top:30px}
+.card{position:relative;container-type:inline-size;margin:46px -4px 0}
+.card img{width:100%;display:block;filter:drop-shadow(0 10px 14px #0008)}
+.card p{position:absolute;inset:4% 10% 20% 6%;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink);font:600 7.6cqw/1.22 var(--serif)}
+.card p em{font-weight:400}
+.card::after{content:"";position:absolute;right:4%;top:-9%;width:6%;height:36%;background:linear-gradient(90deg,#8d4a1f,#d08448,#9a5323);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);transform:rotate(27deg);filter:drop-shadow(0 3px 3px #0006)}
+.reveal{transition:opacity 1s ease,transform 1s ease}
+.reveal.wait{opacity:0;transform:translateY(34px)}
+
+/* переплёты */
+.programs h2{text-align:center;margin-bottom:26px}
+.prog{margin-bottom:22px}
+.prog>summary{display:block;position:relative;container-type:inline-size}
+.prog>summary img{display:block;width:100%;filter:drop-shadow(0 10px 12px #0008)}
+.prog .t{position:absolute;left:14.8%;top:19%;line-height:1.35}
+.prog .t b{display:block;font:400 8.4cqw/1.25 var(--serif);margin-bottom:1cqw}
+.prog .t small{display:block;font-size:4cqw}
+.sign{position:absolute;right:7%;top:36%;width:7.6cqw;height:7.6cqw;border:1.5px solid;border-radius:50%}
+.sign::before,.sign::after,.row>summary::after{content:""}
+.sign::before,.sign::after{position:absolute;inset:50% 27% auto;height:1.5px;background:currentColor}
+.sign::after{transform:rotate(90deg)}
+details[open]>summary .sign::after{display:none}
+.body{margin:-6px 2.5% 0;background:var(--paper);color:var(--ink);border:8px solid var(--olive);border-top:0;border-radius:0 0 18px 18px;padding:20px 18px 22px;box-shadow:inset 0 -12px 0 -6px #cbb791,inset 0 -5px 0 0 #e8d8b8,0 14px 22px #0008}
+.ar .body{border-color:var(--leather)}
+.intro{font:italic 400 19px/1.4 var(--serif);margin-bottom:14px}
+.row{border-top:1px solid #b9804a}
+.row>summary{display:flex;justify-content:space-between;align-items:center;padding:11px 2px;font:600 21px var(--serif)}
+.row>summary::after{content:"+";display:grid;place-content:center;width:30px;height:30px;border:1.5px solid;border-radius:50%;font:400 21px/1 var(--sans)}
+.row[open]>summary::after{content:"−"}
+.row div{padding:0 2px 14px 14px;border-left:1px solid #b9804a;margin:0 0 12px 4px;font-size:15px}
+.row h3{font:italic 400 18px var(--serif);margin:6px 0 2px}
+.note{font-size:14px;margin-top:6px;border-top:1px solid #b9804a;padding-top:12px;color:#6b5433}
+
+/* библиотека и журнал */
+.lib{padding-bottom:56px}
+.lib h2 span{display:block;font-size:1.3em}
+.lib .rule{margin:16px 0}
+.drawer{display:block;width:calc(100% + 48px);max-width:none;margin:6px -24px 0}
+.tabs{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin:30px -4px 0}
+.tabs a{text-align:center;text-decoration:none;border:1.5px solid var(--cream);border-radius:7px;background:none;color:var(--cream);font:400 clamp(14px,4.2vw,18px) var(--sans);padding:14px 4px;cursor:pointer}
+.tabs a:first-child{background:var(--paper);border-color:var(--paper);color:#1d150a}
+.tg{display:flex;gap:14px;align-items:center;justify-content:center;margin:16px -4px 0;background:#57522a;border:1px solid #6f6a3a;color:var(--cream);text-decoration:none;border-radius:7px;padding:17px 10px;font:400 clamp(16px,4.5vw,19px) var(--sans)}
+.tg svg{flex:none;width:26px;fill:currentColor}
+.links{margin:28px -6px 0;border-top:1px solid #f4e4c880}
+.links a{text-decoration:none;display:block;width:100%;border:0;background:none;padding:17px 8px;text-align:left;cursor:pointer;font:400 clamp(15px,4.4vw,18px) var(--sans)}
+.links a+a{border-top:1px solid #f4e4c880}
+
+
+.back{display:grid;place-content:center;width:7cqw;height:8.8cqw;margin-right:-1cqw;color:var(--cream)}.back svg{width:5.4cqw;height:5.4cqw}
+.dk-hero{display:none}
+/* компьютерная версия */
+@media (min-width:1000px){
+ body{font-size:18px}
+ .page{max-width:1240px;box-shadow:none;overflow:visible}
+ .track{display:grid;grid-template-columns:1fr 520px;column-gap:64px;padding:0 48px}
+ .stage{grid-column:2;grid-row:1;align-self:start}
+ .scene header,.scene h1,.scene h1+.rule,.scene .go{display:none}
+ .dk-hero{display:flex;grid-column:1;grid-row:1;align-self:start;position:sticky;top:0;height:100vh;flex-direction:column;justify-content:center;gap:34px;padding:40px 0}
+ .dk-brand{position:absolute;top:34px;left:0;display:flex;align-items:center;gap:14px;text-decoration:none}
+ .dk-brand .back{width:30px;height:40px;margin:0;color:var(--cream)}.dk-brand .back svg{width:24px;height:24px}
+ .dk-brand img{height:44px}.dk-brand b{display:block;font:400 24px/1.2 var(--serif);letter-spacing:.55em}.dk-brand span{display:block;font-size:13px;letter-spacing:.1em;opacity:.85}
+ .dk-hero h1{position:static;font:400 clamp(40px,3.7vw,54px)/1.14 var(--serif)}
+ .dk-hero h1+.rule{position:static}
+ .dk-hero .rule{width:120px}
+ .dk-hero p{max-width:470px;font-size:19px;color:#ead6b4}
+ .dk-hero .go{position:static;align-self:flex-start;font-size:19px;padding:16px 26px;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 24px #0006}
+ .dk-hero .go:hover{transform:translateY(-2px)}
+ .dk-nav{display:flex;gap:28px;font-size:16px}.dk-nav a{color:#e9cfa7;text-decoration:none;border-bottom:1px solid #e9cfa755;padding-bottom:3px}.dk-nav a:hover{color:var(--cream)}
+ section{padding:96px 48px 40px}
+ h2{font-size:48px}
+ .goal{display:grid;grid-template-columns:1fr 1fr;column-gap:72px;align-items:center}
+ .goal>*{grid-column:1}.goal .card{grid-column:2;grid-row:1/span 5;margin:0}
+ .goal p{font-size:20px}.goal .lead{font-size:30px}
+ .goal .card p{font-size:30px;inset:6% 12% 20% 8%}
+ .programs h2{margin-bottom:44px}
+ .programs{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;align-items:start}.programs h2{grid-column:1/-1}
+ .lib{display:grid;grid-template-columns:1fr 1fr;column-gap:72px;align-items:center;padding-bottom:110px}
+ .lib>*{grid-column:1}.lib .drawer{grid-column:2;grid-row:1/span 6;width:100%;margin:0}
+ .lib p{font-size:19px}
+ .tabs,.tg,.links{margin-left:0;margin-right:0}
+ .tabs a,.tg,.links a{transition:background .2s,color .2s}
+ .tabs a:hover{background:#f4e4c822}.tabs a:first-child:hover{background:#fff3dd}.tg:hover{background:#646035}.links a:hover{color:#fff;padding-left:14px}
+ .links a{transition:padding .2s,color .2s}
+}
+@media (prefers-reduced-motion:reduce){h1 span{animation:none}.reveal{transition:none}html{scroll-behavior:auto}}
+</style>
+
+<main class="page">
+<div class="track" id="track">
+ <div class="dk-hero">
+  <a class="dk-brand" href="../../#s=home" aria-label="На главный сайт MADARIJ"><span class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><img src="a/logo.webp" alt=""><span><b>MADARIJ</b><span>Марказ для сестёр</span></span></a>
+  <h1><span style="--i:0"><em>Понимать</em></span> <span style="--i:1">Коран</span><br><span style="--i:2">на</span> <span style="--i:3">языке,</span> <span style="--i:4">на</span> <span style="--i:5">котором</span><br><span style="--i:6">он</span> <span style="--i:7">ниспослан</span></h1>
+  <div class="rule"></div>
+  <p>Таджвид, арабский язык и понимание смысла Корана для сестёр с любым уровнем подготовки.</p>
+  <a class="go" href="#programs">Познакомиться с программами ↓</a>
+  <nav class="dk-nav" aria-label="Разделы"><a href="#goal">Наша цель</a><a href="#programs">Что изучают сёстры</a><a href="#library">Библиотека и журнал</a></nav>
+ </div>
+ <div class="stage" id="stage">
+  <div class="scene">
+   <img class="desk" src="a/desk.webp" alt="">
+   <header>
+    <div class="brand"><a class="back" href="../../#s=home" aria-label="На главный сайт MADARIJ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><img src="a/logo.webp" alt="Логотип MADARIJ"><div><b>MADARIJ</b><span>Марказ для сестёр</span></div></div>
+    <details class="menu" id="menu"><summary aria-label="Меню"><i></i><i></i></summary>
+     <nav><a href="#goal">Наша цель</a><a href="#programs">Что изучают сёстры</a><a href="#library">Библиотека и журнал</a></nav>
+    </details>
+   </header>
+   <h1><span style="--i:0"><em>Понимать</em></span> <span style="--i:1">Коран</span><br><span style="--i:2">на</span> <span style="--i:3">языке,</span> <span style="--i:4">на</span> <span style="--i:5">котором</span><br><span style="--i:6">он</span> <span style="--i:7">ниспослан</span></h1>
+   <div class="rule"></div>
+   <a class="go" href="#programs">Познакомиться с программами ↓</a>
+   <div class="open" id="open"><img src="a/open2.webp" alt="">
+    <div class="who">
+     <h2>Кто мы?</h2>
+     <p>MADARIJ — образовательный центр для мусульманок, где сёстры изучают таджвид, арабский язык и учатся понимать смысл Корана.</p>
+     <p>Мы принимаем сестёр с любым уровнем подготовки. Даже если вы ещё не знаете арабских букв, вы можете начать свой путь вместе с нами.</p>
+    </div>
+   </div>
+   <div class="book"><img class="cover" src="a/cover.webp" alt="Закрытая книга MADARIJ"></div>
+  </div>
+ </div>
+</div>
+
+<section class="goal" id="goal">
+ <h2><em>Наша цель</em></h2><div class="rule"></div>
+ <p>Помочь каждой сестре читать Коран правильно, понимать смысл прочитанных аятов и размышлять над ними.</p>
+ <p class="lead">Чтобы за знакомым звучанием слов открывался их смысл.</p>
+ <div class="card reveal"><img src="a/card.webp" alt=""><p><span>А сколько лет вы читаете Коран, <em>не понимая его смысла?</em></span></p></div>
+</section>
+
+<section class="programs" id="programs">
+ <h2>Что изучают сёстры</h2>
+ <details class="prog">
+  <summary><img src="a/taj.webp" alt=""><span class="t"><b>Таджвид</b><small>Авторская программа</small><small>5 модулей</small></span><span class="sign"></span></summary>
+  <div class="body">
+   <p class="intro">Правила правильного чтения Корана. Программа состоит из 5 модулей.</p>
+   <details class="row"><summary>Модуль 1</summary><div>Содержание будет добавлено позже.</div></details>
+   <details class="row"><summary>Модуль 2</summary><div>Содержание будет добавлено позже.</div></details>
+   <details class="row"><summary>Модуль 3</summary><div>Содержание будет добавлено позже.</div></details>
+   <details class="row"><summary>Модуль 4</summary><div>Содержание будет добавлено позже.</div></details>
+   <details class="row"><summary>Модуль 5</summary><div>Содержание будет добавлено позже.</div></details>
+   <p class="note">Содержание модулей будет добавлено позже.</p>
+  </div>
+ </details>
+ <details class="prog ar">
+  <summary><img src="a/ar.webp" alt=""><span class="t"><b>Арабский язык</b><small>Авторская программа</small><small>5 мустава по 3 части</small></span><span class="sign"></span></summary>
+  <div class="body">
+   <p class="intro">Программа состоит из 5 мустава. Каждая мустава делится на 3 части.</p>
+   <details class="row"><summary>Мустава 1</summary><div><h3>Часть 1</h3><p>Вы начинаете с отдельных арабских слов, затем постепенно переходите к предложениям, грамматике и далее.</p><h3>Часть 2</h3><h3>Часть 3</h3></div></details>
+   <details class="row"><summary>Мустава 2</summary><div><h3>Часть 1</h3><h3>Часть 2</h3><h3>Часть 3</h3></div></details>
+   <details class="row"><summary>Мустава 3</summary><div><h3>Часть 1</h3><h3>Часть 2</h3><h3>Часть 3</h3></div></details>
+   <details class="row"><summary>Мустава 4</summary><div><h3>Часть 1</h3><h3>Часть 2</h3><h3>Часть 3</h3></div></details>
+   <details class="row"><summary>Мустава 5</summary><div><h3>Часть 1</h3><h3>Часть 2</h3><h3>Часть 3</h3></div></details>
+   <p class="note">Содержание мустава будет добавлено позже.</p>
+  </div>
+ </details>
+</section>
+
+<section class="lib" id="library">
+ <h2>Библиотека и журнал <span>MADARIJ</span></h2><div class="rule"></div>
+ <p>Статьи о воспитании детей, хадисы, истории и другие материалы можно читать прямо на сайте.</p>
+ <img class="drawer" src="a/drawer.webp" alt="Картотека с разделами: воспитание детей, фикх поклонения, утренние и вечерние азкары">
+ <div class="tabs"><a href="../../#s=library">Перейти в библиотеку</a><a href="../../#s=journal">Читать журнал</a></div>
+ <a class="tg" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.500 3.500 2.500 11l5.500 2 2 6.500 3-3.800 4.800 3.600zM9.300 13.600 17.500 7.500l-6.500 7.200-.600 3z"/></svg>Связаться с менеджером</a>
+ <div class="links">
+  <a href="../rauda/index.html">Рауда — онлайн-садик MADARIJ →</a>
+  <a href="../madrasa/index.html">Мадраса — для детей от 8 лет →</a>
+  <a href="../../#s=home">← Вернуться на главную страницу</a>
+ </div>
+</section>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id), track=$('track'), stage=$('stage');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){track.style.setProperty('--h',stage.offsetHeight+'px');
+  // верх сцены уезжает, чтобы книга целиком была на экране
+  stage.style.top=Math.min(0,innerHeight-stage.offsetWidth*2.51)+'px';turn()}
+function turn(){
+  const top=parseFloat(stage.style.top)||0;
+  let p=Math.min(1,Math.max(0,(top-track.getBoundingClientRect().top)/330));
+  if(still)p=p>.15?1:0;
+  stage.style.setProperty('--turn',p);
+  stage.style.setProperty('--open',Math.min(1,p*1.8));
+  stage.style.setProperty('--coverop',p<.55?1:Math.max(0,1-(p-.55)/.4));
+}
+addEventListener('scroll',turn,{passive:true});addEventListener('resize',size);size();
+
+if(!still&&'IntersectionObserver'in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');io.unobserve(e.target)}}),{threshold:.3});
+  document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('wait');io.observe(el)}});
+}
+$('menu').querySelectorAll('a').forEach(a=>a.onclick=()=>$('menu').open=false);
+</script>

@@ -11765,7 +11765,7 @@ function siteDep(k){
 /* 22.12: Мадраса тоже на новых страницах дизайнера (главная, обучение по классам, Сира) */
 const SITE_EMBED = {};
 /* 20.12 (Меля): Рауда — новые страницы дизайнера (главная, Основное обучение, Сира). Открываются целиком, не в рамке: в рамке ломаются анимации по прокрутке */
-const SITE_OPEN = { sadik:'sites/rauda/index.html', madrasa:'sites/madrasa/index.html' };
+const SITE_OPEN = { sadik:'sites/rauda/index.html', madrasa:'sites/madrasa/index.html', markaz:'sites/markaz/index.html' }; /* 22.12: Марказ — новая страница дизайнера */
 /* Ссылка с этих страниц на раздел сайта: /#s=home, /#s=madrasa, /#s=markaz, /#s=journal */
 const siteHash = () => { const m=/^#s=(home|about|dirs|sadik|madrasa|markaz|learn|teachers|library|journal|news)$/.exec(location.hash||''); return m?m[1]:''; };
 /* 22.12: старые ссылки на страницы отделов (#d=sites/…) открываются внутри сайта, адрес остаётся главным */
