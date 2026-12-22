@@ -11767,7 +11767,10 @@ const SITE_EMBED = {};
 /* 20.12 (Меля): Рауда — новые страницы дизайнера (главная, Основное обучение, Сира). Открываются целиком, не в рамке: в рамке ломаются анимации по прокрутке */
 const SITE_OPEN = { sadik:'sites/rauda/index.html', madrasa:'sites/madrasa/index.html' };
 /* Ссылка с этих страниц на раздел сайта: /#s=home, /#s=madrasa, /#s=markaz, /#s=journal */
-const siteHash = () => { const m=/^#s=(home|about|dirs|madrasa|markaz|learn|teachers|library|journal|news)$/.exec(location.hash||''); return m?m[1]:''; };
+const siteHash = () => { const m=/^#s=(home|about|dirs|sadik|madrasa|markaz|learn|teachers|library|journal|news)$/.exec(location.hash||''); return m?m[1]:''; };
+/* 22.12: старые ссылки на страницы отделов (#d=sites/…) открываются внутри сайта, адрес остаётся главным */
+function deptFromHash(){ const m=/^#d=(sites\/[a-z0-9\/._-]+\.html)$/i.exec(decodeURIComponent(location.hash||'')); if(!m || m[1].includes('..')) return false; try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){ } setTimeout(()=>deptOpen(m[1]),0); return true; }
+window.addEventListener('hashchange',()=>{ deptFromHash(); });
 function siteHashDone(){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){} }
 window.addEventListener('hashchange',()=>{ const p=siteHash(); if(p && ['site','hub','login','home'].includes(S.route)){ siteHashDone(); S.sitePage=p; go('site'); } });
 function siteEmbed(k){
@@ -13005,6 +13008,7 @@ if(!LIVE){ try{
 async function boot(){
   const wantPost = postHash(); if(wantPost){ S.sitePage='post'; S.postId=wantPost; }
   const wantSite = siteHash(); if(wantSite) S.sitePage = wantSite;
+  deptFromHash();
   if(!LIVE){ S.me='a0'; S.route='site'; render(); return; }   // демо: открывается главная, «Войти» — сразу в админку
 
   SEED = clone({ classes:DB.classes, subjects:DB.subjects, schedule:DB.schedule, holidays:DB.holidays, quarters:DB.quarters, access:{}, cancels:{}, courses:[], news:[],
