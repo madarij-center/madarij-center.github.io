@@ -79,7 +79,7 @@ section{position:relative;z-index:1}
 .js .in .stg>*,.js .stg.in>*{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#fly,#plane{display:none}}
 </style>
-</head>
+<style id="mj-foot">.mj-foot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 16px 40px;text-align:center;color:var(--mj-ink);clear:both}.mj-foot .mj-mark{display:block;height:var(--mj-h);width:auto;margin-top:calc(var(--mj-h)*var(--mj-up)*-1)}.mj-foot b{display:block;margin-top:4px;font:600 21px/1 "MJ Corm",Georgia,serif;letter-spacing:.3em;margin-right:-.3em;color:var(--mj-ink)}.mj-foot small{display:block;font:600 10px/1 "MJ Inter",system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--mj-acc)}.mj-foot i{display:block;margin-top:6px;font:500 11.5px/1 "MJ Inter",system-ui,sans-serif;font-style:normal;color:var(--mj-ink);opacity:.55}</style><style id="mj-brand">@font-face{font-family:"MJ Corm";font-weight:300 700;font-display:swap;src:url(../../../fonts/cormorant-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0400-045F}@font-face{font-family:"MJ Corm";font-weight:300 700;font-display:swap;src:url(../../../fonts/cormorant-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}@font-face{font-family:"MJ Inter";font-weight:100 900;font-display:swap;src:url(../../../fonts/inter-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0400-045F}@font-face{font-family:"MJ Inter";font-weight:100 900;font-display:swap;src:url(../../../fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}:root{--mj-ink:var(--ink);--mj-acc:#C95F47;--mj-h:46px;--mj-up:0.21}.mj-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none!important;color:var(--mj-ink)!important;flex:none;line-height:1;padding:0!important;background:none!important;border:0!important;margin:0}.mj-brand .mj-back{width:20px;height:20px;flex:none;margin-right:-2px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.mj-brand .mj-mark{display:block;height:var(--mj-h)!important;width:auto!important;max-width:none;margin:calc(var(--mj-h)*var(--mj-up)*-1) 0 0!important;flex:none}.mj-brand .mj-t{display:flex;flex-direction:column;gap:6px;text-align:left;padding:0!important}.mj-brand .mj-t b{display:block;font:600 22px/1 "MJ Corm",Georgia,serif!important;letter-spacing:.3em!important;color:var(--mj-ink)!important;margin:0!important;white-space:nowrap}.mj-brand .mj-t small{display:block;font:600 10px/1 "MJ Inter",system-ui,sans-serif!important;letter-spacing:.15em!important;text-transform:uppercase;color:var(--mj-acc)!important;margin:0!important;white-space:nowrap;opacity:1}@media (max-width:899px){.mj-brand{gap:9px}.mj-brand .mj-back{width:17px;height:17px}.mj-brand{--mj-h:calc(46px*.76)}.mj-brand .mj-t{gap:5px}.mj-brand .mj-t b{font-size:17px!important;letter-spacing:.26em!important}.mj-brand .mj-t small{font-size:8.6px!important;letter-spacing:.12em!important}}</style></head>
 <body>
 <svg id="fly" aria-hidden="true"><defs><mask id="trailMask" maskUnits="userSpaceOnUse"><path id="trailReveal" fill="none" stroke="#fff" stroke-width="10"/></mask></defs><path id="flyBase" fill="none" stroke="#e7cbb3" stroke-width="2.5" stroke-dasharray="2 12" stroke-linecap="round"/><path id="flyTrail" fill="none" stroke="#de7a5e" stroke-width="3" stroke-dasharray="9 11" stroke-linecap="round" mask="url(#trailMask)" opacity=".8"/></svg>
 <img id="plane" src="img/d_plane.webp" alt="" aria-hidden="true">
@@ -107,7 +107,7 @@ section{position:relative;z-index:1}
 </style>
 <header class="wrap">
   <div class="top">
-    <a class="brand" href="../index.html" aria-label="Назад на страницу Рауды"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-right:-4px"><path d="M15 5l-7 7 7 7" fill="none" stroke="#C95F47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="img/logo.png" alt="Логотип MADARIJ"><span><b>MADARIJ</b><small>онлайн исламский садик</small></span></a>
+    <a class="mj-brand" href="../index.html" aria-label="Назад на страницу Рауды"><svg class="mj-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><img class="mj-mark" src="img/mj-mark.webp" alt="Логотип MADARIJ"><span class="mj-t"><b>MADARIJ</b><small>Рауда · онлайн-садик</small></span></a>
     <a class="btn" target="_blank" rel="noopener" href="https://t.me/umm_rayna_madarij"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.5L19 7l-7.5 8.5L18 20z"/></svg><span>Записать ребёнка</span></a>
   </div>
   <div class="hero">
@@ -374,7 +374,7 @@ footer.f small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em
     <a href="https://t.me/umm_rayna_madarij">Связаться с нами</a>
     <a href="https://t.me/sad_madarij">Мы в Telegram</a>
   </nav>
-  <img src="img/logo.png" alt=""><b>MADARIJ</b><small>онлайн исламский садик</small>
+  <div class="mj-foot"><img class="mj-mark" src="img/mj-mark.webp" alt="MADARIJ" loading="lazy"><b>MADARIJ</b><small>Рауда · онлайн-садик</small><i>© MADARIJ, 2026</i></div>
 </footer>
 <div class="pbar" id="bar" aria-hidden="true"></div>
 

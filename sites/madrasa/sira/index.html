@@ -30,8 +30,8 @@ p{margin:0 0 14px}
 .rule{display:flex;align-items:center;gap:14px;margin:12px auto 22px;max-width:420px}.rule::before,.rule::after{content:"";flex:1;height:1px;background:var(--gold)}.rule i{width:10px;height:10px;background:var(--gold);transform:rotate(45deg);flex:none}
 .feather{-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
-</head>
+header .nav{min-height:88px;padding-top:0!important}@media (max-width:899px){header .nav{min-height:0;padding-top:14px!important}}</style>
+<style id="mj-foot">.mj-foot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 16px 40px;text-align:center;color:var(--mj-ink);clear:both}.mj-foot .mj-mark{display:block;height:var(--mj-h);width:auto;margin-top:calc(var(--mj-h)*var(--mj-up)*-1)}.mj-foot b{display:block;margin-top:4px;font:600 21px/1 "MJ Corm",Georgia,serif;letter-spacing:.3em;margin-right:-.3em;color:var(--mj-ink)}.mj-foot small{display:block;font:600 10px/1 "MJ Inter",system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--mj-acc)}.mj-foot i{display:block;margin-top:6px;font:500 11.5px/1 "MJ Inter",system-ui,sans-serif;font-style:normal;color:var(--mj-ink);opacity:.55}</style><style id="mj-brand">@font-face{font-family:"MJ Corm";font-weight:300 700;font-display:swap;src:url(../../../fonts/cormorant-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0400-045F}@font-face{font-family:"MJ Corm";font-weight:300 700;font-display:swap;src:url(../../../fonts/cormorant-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}@font-face{font-family:"MJ Inter";font-weight:100 900;font-display:swap;src:url(../../../fonts/inter-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0400-045F}@font-face{font-family:"MJ Inter";font-weight:100 900;font-display:swap;src:url(../../../fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}:root{--mj-ink:#1F3B2C;--mj-acc:#A97C2F;--mj-h:60px;--mj-up:0.4}.mj-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none!important;color:var(--mj-ink)!important;flex:none;line-height:1;padding:0!important;background:none!important;border:0!important;margin:0}.mj-brand .mj-back{width:20px;height:20px;flex:none;margin-right:-2px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.mj-brand .mj-mark{display:block;height:var(--mj-h)!important;width:auto!important;max-width:none;margin:calc(var(--mj-h)*var(--mj-up)*-1) 0 0!important;flex:none}.mj-brand .mj-t{display:flex;flex-direction:column;gap:6px;text-align:left;padding:0!important}.mj-brand .mj-t b{display:block;font:600 22px/1 "MJ Corm",Georgia,serif!important;letter-spacing:.3em!important;color:var(--mj-ink)!important;margin:0!important;white-space:nowrap}.mj-brand .mj-t small{display:block;font:600 10px/1 "MJ Inter",system-ui,sans-serif!important;letter-spacing:.15em!important;text-transform:uppercase;color:var(--mj-acc)!important;margin:0!important;white-space:nowrap;opacity:1}@media (max-width:899px){.mj-brand{gap:9px}.mj-brand .mj-back{width:17px;height:17px}.mj-brand{--mj-h:calc(60px*.76)}.mj-brand .mj-t{gap:5px}.mj-brand .mj-t b{font-size:17px!important;letter-spacing:.26em!important}.mj-brand .mj-t small{font-size:8.6px!important;letter-spacing:.12em!important}}</style></head>
 <body>
 
 <style>
@@ -61,7 +61,7 @@ p{margin:0 0 14px}
 </style>
 <header class="wrap">
   <nav class="nav">
-    <a class="logo" href="../index.html" aria-label="Назад на главную Мадрасы" style="position:relative"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;left:-26px;top:50%;transform:translateY(-50%)"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1F3B2C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><img src="img/logo.png" alt="Логотип MADARIJ"><span>MADARIJ</span></a>
+    <a class="mj-brand" href="../index.html" aria-label="Назад на главную Мадрасы"><svg class="mj-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><img class="mj-mark" src="img/mj-mark.webp" alt="Логотип MADARIJ"><span class="mj-t"><b>MADARIJ</b><small>Мадраса · для детей от 8 лет</small></span></a>
     <div class="pills">
       <a class="pill" href="#kak">Как проходит курс</a>
       <a class="pill" href="#zadaniya">Задания</a>
@@ -324,7 +324,7 @@ footer .b::before,footer .b::after{content:"";flex:1;height:1px;background:var(-
 </style>
 <footer>
   <img src="img/footer.jpg" alt="">
-  <div class="b">Мадраса MADARIJ</div>
+  <div class="mj-foot"><img class="mj-mark" src="img/mj-mark.webp" alt="MADARIJ" loading="lazy"><b>MADARIJ</b><small>Мадраса · для детей от 8 лет</small><i>© MADARIJ, 2026</i></div>
 </footer>
 
 <script>
