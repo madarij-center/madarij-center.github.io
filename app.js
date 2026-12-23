@@ -11889,7 +11889,9 @@ function siteDep(k){
 /* 22.12: Мадраса тоже на новых страницах дизайнера (главная, обучение по классам, Сира) */
 const SITE_EMBED = {};
 /* 20.12 (Меля): Рауда — новые страницы дизайнера (главная, Основное обучение, Сира). Открываются целиком, не в рамке: в рамке ломаются анимации по прокрутке */
-const SITE_OPEN = { sadik:'sites/rauda/index.html', madrasa:'sites/madrasa/index.html', markaz:'sites/markaz/index.html' }; /* 22.12: Марказ — новая страница дизайнера */
+const SITE_OPEN = { sadik:'sites/rauda/index.html', madrasa:'sites/madrasa/index.html', markaz:'sites/markaz/index.html' };
+const DEPT_SHORT = { 'sites/rauda/index.html':'rauda/', 'sites/madrasa/index.html':'madrasa/', 'sites/markaz/index.html':'markaz/' };
+const SITE_ROOT = location.pathname.replace(/index\.html$/,'').replace(/(rauda|madrasa|markaz|sadik)\/?$/,''); /* 22.12: Марказ — новая страница дизайнера */
 /* Ссылка с этих страниц на раздел сайта: /#s=home, /#s=madrasa, /#s=markaz, /#s=journal */
 const siteHash = () => { const m=/^#s=(home|about|dirs|sadik|madrasa|markaz|learn|teachers|library|journal|news)$/.exec(location.hash||''); return m?m[1]:''; };
 /* 22.12: старые ссылки на страницы отделов (#d=sites/…) открываются внутри сайта, адрес остаётся главным */
@@ -11938,7 +11940,7 @@ function deptOpen(u){
       d.addEventListener('click',e=>{ const a=e.target.closest && e.target.closest('a[href]'); if(!a || a.target==='_blank') return;
         let url; try{ url=new URL(a.href, d.baseURI); }catch(_){ return; }
         if(url.origin!==location.origin) return;
-        const root=location.pathname.replace(/index\.html$/,'');
+        const root=SITE_ROOT;
         if(url.pathname===root || url.pathname===root+'index.html'){ e.preventDefault(); const m=/^#s=(\w+)$/.exec(url.hash||''); deptClose(true); S.sitePage=m?m[1]:'home'; go('site'); }
       }, true);
     }catch(_){ } });
@@ -11946,7 +11948,8 @@ function deptOpen(u){
   const f=deptEl.querySelector('iframe'), abs=new URL(u, location.href).href;
   let cur=''; try{ cur=f.contentWindow && f.contentWindow.location.href; }catch(_){ }
   if(cur!==abs){ deptEl.classList.remove('ready'); try{ if(cur && cur!=='about:blank') f.contentWindow.location.replace(abs); else f.src=abs; }catch(_){ f.src=abs; } }
-  if(!deptEl.classList.contains('on')){ deptEl.classList.add('on'); document.documentElement.classList.add('dept-on'); try{ history.pushState({dept:1},'',location.pathname+location.search); }catch(_){ } }
+  if(!deptEl.classList.contains('on')){ deptEl.classList.add('on'); document.documentElement.classList.add('dept-on'); try{ history.pushState({dept:1},'',(DEPT_SHORT[u] ? SITE_ROOT+DEPT_SHORT[u] : location.pathname+location.search)); }catch(_){ } }
+  else if(DEPT_SHORT[u]){ try{ history.replaceState(history.state,'',SITE_ROOT+DEPT_SHORT[u]); }catch(_){ } }
 }
 function deptClose(pop){ if(!deptEl || !deptEl.classList.contains('on')) return; deptEl.classList.remove('on'); document.documentElement.classList.remove('dept-on'); if(pop && history.state && history.state.dept){ deptSkip=true; try{ history.back(); }catch(_){ deptSkip=false; } } }
 let deptSkip=false;
