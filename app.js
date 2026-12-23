@@ -2626,8 +2626,8 @@ function render(){
 }
 /* 17.12 (Меля): плашка, окно и загрузка — ВСЕГДА в цвете кабинета того, кто вошёл, даже если на экране урок, курс или видео без своей темы */
 function cabByUser(){ const a=actor(); if(!a || /^(site|login|code)$/.test(S.route||'')) return 'site'; if(a.role!=='student') return 'jm';
-  const c=a.classId?cls(a.classId):null; if(!c) return 'mz'; if(c.dep!=='s') return 'mz'; const g=genderOf(a)==='b'?'b':'g'; return (c.n===3?'rd3-':c.n===2?'rd2-':'rd-')+g; }
-const CAB_BAR = { jm:'#3B3C12', 'rd-g':'#F7E8EB', 'rd-b':'#FAE6DC', 'rd2-g':'#F7F0F1', 'rd2-b':'#F8E8D8', 'rd3-g':'#E4F5ED', 'rd3-b':'#49B8AF', pp:'#D3EEFC', smz:'#163A2C', mz:'#1D3461', site:'#FBE5D4' };
+  const c=a.classId?cls(a.classId):null; if(!c) return 'mz'; if(c.dep==='m' && c.n===2) return 'm2g'; if(c.dep!=='s') return 'mz'; const g=genderOf(a)==='b'?'b':'g'; return (c.n===3?'rd3-':c.n===2?'rd2-':'rd-')+g; }
+const CAB_BAR = { m2g:'#F3E1EA', jm:'#3B3C12', 'rd-g':'#F7E8EB', 'rd-b':'#FAE6DC', 'rd2-g':'#F7F0F1', 'rd2-b':'#F8E8D8', 'rd3-g':'#E4F5ED', 'rd3-b':'#49B8AF', pp:'#D3EEFC', smz:'#163A2C', mz:'#1D3461', site:'#FBE5D4' };
 function themeColor(){ try{ const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=CAB_BAR[document.documentElement.dataset.cab]||'#31331B'; }catch(_){} }
 function afterRender(){
   try{ const me=actor(); const un=me&&me.role==='student'?notesOf(me.id).filter(n=>!n.read_at).length:0;
@@ -2635,7 +2635,7 @@ function afterRender(){
   try{ const R=document.querySelector('.pp, .sk'); if(R){ const w=document.createTreeWalker(R, NodeFilter.SHOW_TEXT); const L=[]; while(w.nextNode()){ const n=w.currentNode; if(n.nodeValue.includes('ﷺ') && !(n.parentElement&&n.parentElement.closest('.pp-saw,[lang=ar]'))) L.push(n); }
     L.forEach(n=>{ const f=document.createDocumentFragment(); n.nodeValue.split('ﷺ').forEach((p,i)=>{ if(i){ const s=document.createElement('span'); s.className='pp-saw'; s.lang='ar'; s.textContent='ﷺ'; f.appendChild(s); } if(p) f.appendChild(document.createTextNode(p)); }); n.replaceWith(f); }); } }catch(_){}
   /* 01.12: всплывающие окна, подсказки, «Поиск» и полоса «Посмотреть как» — в стиле того кабинета, который открыт */
-  try{ const sk=$('[data-skin]'); document.documentElement.dataset.cab = $('.panel.cab.jm') ? 'jm' : sk ? sk.dataset.skin : $('.rd3-g') ? 'rd3-g' : $('.rd3-b') ? 'rd3-b' : $('.rd2-g') ? 'rd2-g' : $('.rd2-b') ? 'rd2-b' : $('.rd-g') ? 'rd-g' : $('.rd-b') ? 'rd-b' : $('.sk.pp') ? 'pp' : cabByUser(); if(S.me && !S.viewAs) localStorage.setItem('alh-cab', document.documentElement.dataset.cab); themeColor(); }catch(_){}
+  try{ const sk=$('[data-skin]'); document.documentElement.dataset.cab = $('.panel.cab.jm') ? 'jm' : sk ? sk.dataset.skin : $('.rd3-g') ? 'rd3-g' : $('.rd3-b') ? 'rd3-b' : $('.rd2-g') ? 'rd2-g' : $('.rd2-b') ? 'rd2-b' : $('.rd-g') ? 'rd-g' : $('.rd-b') ? 'rd-b' : $('.sk.pp') ? 'pp' : $('.m2g') ? 'm2g' : cabByUser(); if(S.me && !S.viewAs) localStorage.setItem('alh-cab', document.documentElement.dataset.cab); themeColor(); }catch(_){}
   { const old=document.getElementById('cab-tools-root'); old&&old.remove(); const h=cabTools(); if(h){ const d=document.createElement('div'); d.id='cab-tools-root'; d.innerHTML=h; app.appendChild(d); } }
   if(S.route==='clesson') hydrateFiles(app);
   $$('.jr-wrap').forEach(w=>{ w.scrollLeft = w.scrollWidth; });
@@ -9912,6 +9912,7 @@ function subjOf(me, classId){
 function viewHub(){
   const me = actor(); const c = me.classId ? cls(me.classId) : null; const myDep = c ? c.dep : null;
   if(c && c.dep==='s' && RD_ON) return viewHubRauda(me, c);   // 01.12: кабинет садика в дизайне Джамили
+  if(c && c.dep==='m' && c.n===2) return viewHubM2(me, c);   // 23.12: мадраса 2 класс, девочки — макет «Главная ученицы»
   const first = (me.name||'').split(' ')[0];
   const subs = c ? subjOf(me, c.id) : [];
   const done = subs.reduce((a,x)=>a+x.d,0), total = subs.reduce((a,x)=>a+x.n,0);
@@ -10153,6 +10154,129 @@ function r4View(o){
   return `${viewAsBar()}<div class="rd rd3 rd3-${th} r4 rd-t-${tab}"><main class="r4-main">${head}${body}</main>${drawer}</div>`;
 }
 
+/* ===== 23.12 (Меля): мадраса, 2 класс, девочки — «Главная ученицы» по макету (Desktop + Mobile) ===== */
+const M2I = (()=>{ const s=(d,w=2)=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`; return {
+  lib:s('<path d="M3 5.5c2.5-1 5.5-1 9 1 3.5-2 6.5-2 9-1V19c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1Z"/><path d="M12 6.5V20"/><path d="M6 9.5h3M6 12.5h3M15 9.5h3M15 12.5h3"/>',1.7),
+  msg:s('<path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9.5h8M8 12.5h5"/>',1.7),
+  grp:s('<circle cx="12" cy="8" r="3"/><circle cx="5.5" cy="10" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/><path d="M7 19c0-3 2.2-5 5-5s5 2 5 5"/><path d="M2.5 18c0-2.2 1.3-3.6 3.2-3.8M21.5 18c0-2.2-1.3-3.6-3.2-3.8"/>',1.7),
+  ach:s('<path d="M7 4h10v4a5 5 0 0 1-10 0Z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 3 3.5M17 6h2.5a2.5 2.5 0 0 1-3 3.5"/><path d="M12 13v3.5M8.5 20h7l-.8-3.5H9.3Z"/>',1.7),
+  news:s('<path d="M3.5 10v4h3l7 4.5v-13l-7 4.5Z"/><path d="M6.5 14l1.3 5h2.4l-1-4.6"/><path d="M17 9.5a3.5 3.5 0 0 1 0 5"/>',1.7),
+  cal:s('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M7.5 13h1M11.5 13h1M15.5 13h1M7.5 16.5h1M11.5 16.5h1"/>',1.7),
+  clock:s('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',1.7),
+  hw:s('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m8 10 1.3 1.3L11.5 9M8 15l1.3 1.3 2.2-2.3M13.5 10.5H16M13.5 15.5H16"/>',1.7),
+  layers:s('<path d="M12 3.5 21 8l-9 4.5L3 8Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16 9 4.5 9-4.5"/>',1.7),
+  bars:s('<path d="M5 20V13M10 20V9M15 20V5M20 20V11"/>',2),
+  bell:s('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',1.8),
+  user:s('<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.6-3.8 3.3-6 7-6s6.4 2.2 7 6"/>',1.8),
+  search:s('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',2.2),
+  menu:s('<path d="M4 7h16M4 12h16M4 17h16"/>',2),
+  left:s('<path d="M19 12H5M11 6l-6 6 6 6"/>',1.8), right:s('<path d="M5 12h14M13 6l6 6-6 6"/>',1.8),
+  go:s('<path d="M5 12h14M13 6l6 6-6 6"/>',2), chev:s('<path d="m9 6 6 6-6 6"/>',2.2),
+  up:s('<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/>',2),
+  book:s('<path d="M3.5 6c2.3-1 5-1 8.5.8 3.5-1.8 6.2-1.8 8.5-.8v12.5c-2.3-1-5-1-8.5.8-3.5-1.8-6.2-1.8-8.5-.8Z"/><path d="M12 6.8v12.5"/>',1.6),
+  sprout:s('<path d="M12 20v-8"/><path d="M12 12c0-4-2.6-6.5-7-6.5 0 4.2 2.8 6.5 7 6.5Z"/><path d="M12 14c0-3.6 2.4-6 6.5-6 0 3.8-2.6 6-6.5 6Z"/>',1.6),
+  mosque:s('<path d="M7 12.5a5 5 0 0 1 10 0"/><path d="M12 7.5V5.5M12 4.2v.1"/><path d="M5.5 20v-7.5h13V20"/><path d="M3.5 20h17"/><path d="M10.5 20v-3a1.5 1.5 0 0 1 3 0v3"/><path d="M3.5 20v-6M2.7 14h1.6M20.5 20v-6M19.7 14h1.6"/>',1.5),
+  drop:s('<path d="M12 3.5c3.2 4.2 5.5 7.4 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 10.9 8.8 7.7 12 3.5Z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.4 2.4"/>',1.6),
+  home:s('<path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/>',1.8),
+  out:s('<path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 16l4-4-4-4M14 12H4"/>',1.8),
+  globe:s('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5S14.5 17.9 12 20.5C9.5 17.9 8.4 15.1 8.4 12S9.5 6.1 12 3.5Z"/>',1.5),
+  star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9Z"/></svg>'
+}; })();
+const MONTHS_N = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+function m2SubjIc(nm){ return /араб/i.test(nm) ? ['dad','<b lang="ar">ض</b>'] : /основ|акыд|таух/i.test(nm) ? ['mosque',M2I.mosque] : /фикх/i.test(nm) ? ['drop',M2I.drop] : /адаб/i.test(nm) ? ['sprout',M2I.sprout] : ['book',M2I.book]; }
+function m2NextLesson(me, c, x){ for(let q=0;q<5;q++){ const C=contentFor(c.id,q,x.id); if(C&&C.levels){ const l=C.levels.find(l=>!(DB.progress[me.id]||{})[l.id]); if(l) return l; } } return null; }
+function viewHubM2(me, c){
+  const first=(me.name||'').split(' ')[0];
+  const subs=subjOf(me, c.id);
+  const done=subs.reduce((a,x)=>a+x.d,0), total=subs.reduce((a,x)=>a+x.n,0), pct=total?Math.round(done/total*100):0;
+  const nextS=subs.filter(x=>x.n && x.d<x.n).sort((a,b)=>a.p-b.p)[0];
+  const goNext = nextS?`data-act="hub-subj" data-id="${nextS.id}"`:'data-act="hub-go"';
+  const entries=(DB.schedule||[]).filter(e=>e.classId===c.id);
+  const sname = e => (subj(e.subjectId)||{}).name||'Урок';
+  const sid = e => { const nm=sname(e); const x=subs.find(s=>s.name===nm); return x?x.id:''; };
+  /* ближайший урок */
+  const up=upcomingLessons(entries, 21).filter(l=>!l.off && (l.date>TODAY_ISO || l.e.time>=(LIVE?new Date().toTimeString().slice(0,5):'00:00')));
+  const nx=up[0];
+  const dayLbl = ds => ds===TODAY_ISO?'Сегодня':ds===isoD(new Date(TODAY.getTime()+864e5))?'Завтра':fmtDay(ds);
+  /* календарь: неделя, выбранный день */
+  const wOff=S.m2W||0; const mon=new Date(TODAY); mon.setDate(mon.getDate()-((mon.getDay()+6)%7)+wOff*7);
+  const week=[...Array(7)].map((_,i)=>{ const d=new Date(mon); d.setDate(mon.getDate()+i); return d; });
+  const selD = S.m2D || (nx?nx.date:TODAY_ISO);
+  const inWeek = week.some(d=>isoD(d)===selD);
+  const monLbl = MONTHS_N[(inWeek?new Date(selD+'T12:00:00'):week[3]).getMonth()];
+  const hasLes = d => entries.some(e=>e.day===(d.getDay()+6)%7);
+  const calDays = week.map((d,i)=>{ const ds=isoD(d); return `<button type="button" class="m2-day${ds===selD?' on':''}${ds===TODAY_ISO?' today':''}${hasLes(d)?' les':''}" data-m2d="${ds}" aria-pressed="${ds===selD}" aria-label="${fmtDay(ds)}"><small>${DAYS[i]}</small><b class="tnum">${d.getDate()}</b></button>`; }).join('');
+  const dayRows = (ds)=>{ const wd=(new Date(ds+'T12:00:00').getDay()+6)%7; const L=entries.filter(e=>e.day===wd).sort((a,b)=>a.time.localeCompare(b.time));
+    return L.length ? L.map(e=>{ const off=lessonOff(e,ds); return `<button type="button" class="m2-row m2-srow${off?' off':''}" ${sid(e)?`data-act="hub-subj" data-id="${sid(e)}"`:''}><span class="m2-time tnum">${e.time}</span><b>${esc(sname(e))}</b>${off?'<small>нет урока</small>':''}</button>`; }).join('')
+      : `<p class="m2-empty">${ds===TODAY_ISO?'Сегодня':'В этот день'} уроков нет</p>`; };
+  /* домашние задания: из журнала учителя; если пусто — следующие уроки по предметам */
+  const hwJ=[]; Object.keys(DB.journal||{}).forEach(k=>{ const [eid,d]=k.split('|'); const e=entries.find(x=>x.id===eid); const m=e&&(DB.journal[k]||{})[me.id]; if(m && (m.hw==='y'||m.hw==='n')) hwJ.push({e,d,ok:m.hw==='y'}); });
+  hwJ.sort((a,b)=>b.d.localeCompare(a.d));
+  let hw = hwJ.slice(0,3).map(h=>({t:sname(h.e), s:`задание с урока ${new Date(h.d+'T12:00:00').getDate()} ${MONTHS[new Date(h.d+'T12:00:00').getMonth()]}`, ok:h.ok, id:sid(h.e)}));
+  if(!hw.length) hw = subs.filter(x=>x.n && x.d<x.n).slice(0,2).map(x=>{ const l=m2NextLesson(me,c,x); return {t:l?l.name:x.name, s:l?x.name:'', ok:false, id:x.id}; });
+  const hwRows = hw.length ? hw.map(h=>`<button type="button" class="m2-row m2-hw${h.ok?' ok':''}" ${h.id?`data-act="hub-subj" data-id="${h.id}"`:''}><i class="m2-chk" aria-hidden="true">${h.ok?'✓':''}</i><span>${esc(h.t)}${h.s?`<small>${esc(h.s)}</small>`:''}</span></button>`).join('') : '<p class="m2-empty">Заданий пока нет</p>';
+  /* предметы */
+  const subjRows = subs.map(x=>{ const [k,ic]=m2SubjIc(x.name); return `<button type="button" class="m2-row m2-subj" data-act="hub-subj" data-id="${x.id}" ${x.n?'':'disabled'}><span class="m2-sic m2-sic-${k}">${ic}</span><b>${esc(x.name)}</b>${x.n?'':'<small class="m2-soon2">скоро</small>'}<span class="m2-arr">${M2I.go}</span></button>`; }).join('') || '<p class="m2-empty">Предметы скоро появятся</p>';
+  const news=newsFor(me); const n1=news[0];
+  const fresh = news.some(n=>n.date && (TODAY-new Date(n.date+'T12:00:00'))/864e5<=7);
+  const annIc = n1 && /игр/i.test(n1.title) ? `<img class="m2-ann-pic" src="img/m2/game.webp" alt="" draggable="false">` : `<span class="m2-ann-ic">${M2I.news}</span>`;
+  const card = (cls, ic, title, body, act) => `<section class="m2-card ${cls}"><div class="m2-ch">${ic?`<span class="m2-hi">${ic}</span>`:''}<h3>${title}</h3>${act||''}</div>${body}</section>`;
+  const cNext = card('m2-next', M2I.cal, 'Ближайший урок', nx ? `<div class="m2-nx-in"><img class="m2-rehal" src="img/m2/rehal.webp" alt="" draggable="false"><div class="m2-nx-r"><div class="m2-chip"><b class="tnum">${nx.e.time}</b> · ${esc(sname(nx.e))}</div>${nx.date!==TODAY_ISO?`<small class="m2-when">${dayLbl(nx.date)}</small>`:''}
+      <button type="button" class="m2-btn" ${sid(nx.e)?`data-act="hub-subj" data-id="${sid(nx.e)}"`:goNext}>Перейти к уроку <span class="m2-bi">${M2I.go}</span></button></div></div>` : `<p class="m2-empty">Уроков в расписании пока нет</p><button type="button" class="m2-btn" ${goNext}>Мои уроки <span class="m2-bi">${M2I.go}</span></button>`);
+  const cCal = card('m2-cal', M2I.cal, monLbl, `<div class="m2-week">${calDays}</div>`, `<span class="m2-wnav"><button type="button" data-m2w="-1" aria-label="Прошлая неделя">${M2I.left}</button><button type="button" data-m2w="1" aria-label="Следующая неделя">${M2I.right}</button></span>`);
+  const cSch = card('m2-sch', M2I.clock, 'Расписание', `<small class="m2-sub">${selD===TODAY_ISO?'Сегодня':fmtDay(selD)}</small>${dayRows(selD)}`);
+  const cHw = card('m2-hwc', M2I.hw, 'Домашние задания', `${hwRows}<button type="button" class="m2-btn m2-send" ${goNext}><span class="m2-up">${M2I.up}</span>Сдать работу</button>`);
+  const cSubj = card('m2-subjc', M2I.layers, 'Мои предметы', `<div class="m2-subjs">${subjRows}</div>`);
+  const cProg = card('m2-prog', M2I.bars, 'Мой прогресс', `<a class="m2-prog-in" href="#" data-rd="ach"><span class="m2-ring" style="--p:${pct}"><b class="tnum">${pct}%</b></span><img class="m2-flower" src="img/m2/flower.webp" alt="" draggable="false"><span class="m2-prog-t"><b>Мой прогресс</b><small>${pct>=50?'Ты уже прошла большую часть!':pct?'Хорошее начало, продолжай!':'Начни первый урок — и здесь появится прогресс'}</small><i class="m2-pbar"><i style="width:${pct}%"></i></i></span></a>`);
+  const cAnn = card('m2-ann', M2I.news, 'Объявления', `<a class="m2-ann-in" href="#" data-rd="news">${annIc}<span>${n1?esc(n1.title):'Пока новых объявлений нет'}</span><span class="m2-chev">${M2I.chev}</span></a>`);
+  /* страницы */
+  const NAV=[['lib','Библиотека',M2I.lib],['msg','Сообщения',M2I.msg],['grp','Моя группа',M2I.grp],['ach','Достижения',M2I.ach],['news','Объявления',M2I.news]];
+  const tab = NAV.some(n=>n[0]===S.rdTab)||S.rdTab==='set' ? S.rdTab : 'home';
+  const page = (title, body) => `<section class="m2-page"><div class="m2-ph"><a class="m2-back" href="#" data-rd="home">${M2I.left}<span>Главная</span></a><h2>${title}</h2></div>${body}</section>`;
+  const stars=starsOf(me.id), subjDone=subs.some(x=>x.n && x.d>=x.n), allDone=subs.length && subs.every(x=>!x.n || x.d>=x.n);
+  const ach=[['Первые звёзды','Пройди первый урок',stars>0],['Пять уроков','Пройди 5 уроков',done>=5],['Предмет пройден','Пройди все уроки предмета',subjDone],['Всё пройдено','Все предметы года',allDone]];
+  const teachers=[...new Set(entries.map(e=>e.teacherId))].map(id=>user(id)).filter(Boolean);
+  const mates=(DB.users||[]).filter(u=>u.role==='student' && u.classId===c.id && u.active!==false);
+  const own=(noticesFor(me.id)||'').replace(notesFor(me.id)||'\u0000','');
+  const notes=notesFor(me.id);
+  const pages={
+    lib: page('Библиотека', `<div class="m2-grid">${[['Конспекты','Короткие записи к каждому уроку',M2I.book],['Презентации','Слайды с уроков учителя',M2I.layers],['Аудио','Дуа, суры и слова — слушать и повторять',M2I.msg],['Записи уроков','Видео прошедших занятий',M2I.clock]].map(([t,d,ic])=>`<div class="m2-card m2-tile"><span class="m2-hi big">${ic}</span><b>${t}</b><small>${d}</small><span class="m2-soon">скоро</span></div>`).join('')}</div>`),
+    msg: page('Сообщения', notes ? `<div class="m2-card m2-feed">${notes}</div>` : '<div class="m2-card"><p class="m2-empty">Пока сообщений от учителя нет. Когда учитель напишет тебе после урока, сообщение появится здесь.</p></div>'),
+    grp: page('Моя группа', `<div class="m2-grid">${card('', M2I.grp, esc(className(c)), `<p class="m2-txt">${mates.length} ${plural(mates.length,'ученица','ученицы','учениц')} в группе</p>`)}${card('', M2I.user, 'Преподаватели', teachers.length?teachers.map(t=>`<p class="m2-txt">${esc(t.name)}</p>`).join(''):'<p class="m2-empty">Пока не назначены</p>')}${card('', M2I.clock, 'Уроки в неделю', entries.length?entries.slice().sort((a,b)=>a.day-b.day||a.time.localeCompare(b.time)).map(e=>`<div class="m2-row m2-srow"><span class="m2-time tnum">${DAYS[e.day]} ${e.time}</span><b>${esc(sname(e))}</b></div>`).join(''):'<p class="m2-empty">Расписания пока нет</p>')}</div>`),
+    ach: page('Достижения', `<div class="m2-grid">${card('m2-stars', M2I.star, `${stars} ${plural(stars,'звезда','звезды','звёзд')}`, `<p class="m2-txt">Звёзды даются за каждый пройденный урок и задание.</p>`)}${cProg.replace('m2-card m2-prog','m2-card m2-prog m2-prog-p')}${ach.map(([t,d,ok])=>`<div class="m2-card m2-tile${ok?' got':' off'}"><span class="m2-hi big">${M2I.ach}</span><b>${t}</b><small>${ok?'Получено':d}</small></div>`).join('')}${card('m2-att', M2I.cal, 'Журнал', attMini(me.id))}</div>`),
+    news: page('Объявления', `<div class="m2-feed">${news.map(n=>`<article class="m2-card m2-news">${/игр/i.test(n.title)?'<img class="m2-ann-pic" src="img/m2/game.webp" alt="" draggable="false">':`<span class="m2-hi big">${M2I.news}</span>`}<div><b>${esc(n.title)}</b>${n.text?`<p>${esc(n.text)}</p>`:''}<small>${n.date?newsDate(n.date):''}</small></div></article>`).join('')}${own?`<div class="m2-card m2-own">${own}</div>`:''}${!news.length&&!own?'<div class="m2-card"><p class="m2-empty">Пока новых объявлений нет.</p></div>':''}</div>`),
+    set: page('Мой профиль', `<div class="m2-grid">${card('', M2I.user, esc(me.name||''), `<p class="m2-txt">${esc(className(c))}</p><p class="m2-txt">${esc(me.email||'')}</p>`)}<div class="m2-card m2-acts"><button type="button" class="m2-btn line" data-act="to-site">${M2I.globe} Сайт центра</button>${S.viewAs?'':`<button type="button" class="m2-btn" data-act="logout">${M2I.out} Выйти</button>`}</div></div>`)
+  };
+  const heroBtn = `<a class="m2-hbtn" href="#" data-rd="news">${M2I.news}<span>Объявления</span></a>`;
+  const hero = `<section class="m2-hero"><img class="m2-hbg" src="img/m2/hero-bg.webp" alt="" draggable="false"><img class="m2-girl" src="img/m2/girl.webp" alt="" draggable="false">
+     <div class="m2-hello"><h1>Ас-саляму <br class="m2-br">алейкум, <span>${esc(first)}!</span></h1>${heroBtn}</div></section>`;
+  const dash = `<div class="m2-dash">
+     <div class="m2-col m2-c1">${cNext}${cSch}</div>
+     <div class="m2-col m2-c2">${cCal}${cHw}</div>
+     <div class="m2-col m2-c3">${cSubj}</div>
+     <div class="m2-col m2-c4">${cProg}${cAnn}</div></div>`;
+  const body = tab==='home' ? hero + dash : pages[tab];
+  const logo = `<a class="m2-logo" href="#" data-rd="home" aria-label="Главная кабинета"><span class="m2-mark">${LOGO}</span><span class="m2-lt"><b>MADARIJ</b><small>Исламский образовательный центр</small></span></a>`;
+  const top = `<header class="m2-top">
+     <button type="button" class="m2-ib m2-burger" data-m2menu aria-label="Меню">${M2I.menu}</button>
+     ${logo}<i class="m2-vl" aria-hidden="true"></i><span class="m2-ttl">Кабинет ученицы</span>
+     <button type="button" class="m2-search" data-cs-open aria-label="Поиск по кабинету">${M2I.search}<span>Поиск по кабинету...</span></button>
+     <button type="button" class="m2-ib m2-sbtn" data-cs-open aria-label="Поиск">${M2I.search}</button>
+     <a class="m2-ib m2-bell${fresh?' dot':''}" href="#" data-rd="news" aria-label="Объявления">${M2I.bell}</a>
+     <a class="m2-ib" href="#" data-rd="set" aria-label="Мой профиль">${M2I.user}</a></header>`;
+  const side = `<nav class="m2-side" aria-label="Разделы">${NAV.map(([id,t,ic])=>`<a href="#" data-rd="${id}" class="${tab===id?'on':''}">${ic}<span>${t}</span></a>`).join('')}
+     <div class="m2-side-f">${S.viewAs?'':`<button type="button" data-act="to-site">${M2I.globe}<span>Сайт центра</span></button><button type="button" data-act="logout">${M2I.out}<span>Выйти</span></button>`}</div></nav>`;
+  const bnav = `<nav class="m2-bnav" aria-label="Разделы">${NAV.map(([id,t,ic])=>`<a href="#" data-rd="${id}" class="${tab===id?'on':''}">${ic}<span>${t}</span></a>`).join('')}</nav>`;
+  const menu = S.m2Menu ? `<div class="m2-menu" data-m2menu-close><div class="m2-menu-in" role="dialog" aria-label="Меню"><a href="#" data-rd="home">${M2I.home}<span>Главная</span></a>${NAV.map(([id,t,ic])=>`<a href="#" data-rd="${id}">${ic}<span>${t}</span></a>`).join('')}<a href="#" data-rd="set">${M2I.user}<span>Мой профиль</span></a><button type="button" data-act="to-site">${M2I.globe}<span>Сайт центра</span></button>${S.viewAs?'':`<button type="button" data-act="logout">${M2I.out}<span>Выйти</span></button>`}</div></div>` : '';
+  return `${viewAsBar()}<div class="m2 m2g">${top}<div class="m2-body">${side}<main class="m2-main">${body}</main></div>${bnav}${menu}</div>`;
+}
+document.addEventListener('click', e=>{
+  const t=e.target; if(!t.closest) return;
+  const w=t.closest('[data-m2w]'); if(w){ S.m2W=(S.m2W||0)+(+w.dataset.m2w); const mon=new Date(TODAY); mon.setDate(mon.getDate()-((mon.getDay()+6)%7)+S.m2W*7); S.m2D=isoD(mon); render(); return; }
+  const d=t.closest('[data-m2d]'); if(d){ S.m2D=d.dataset.m2d; render(); return; }
+  if(t.closest('[data-m2menu]')){ S.m2Menu=true; render(); return; }
+  if(S.m2Menu && (t.matches('[data-m2menu-close]') || t.closest('.m2-menu-in a,.m2-menu-in button'))){ S.m2Menu=false; if(t.matches('[data-m2menu-close]')) render(); }
+});
 function viewHubRauda(me, c){
   const th = genderOf(me)==='b' ? 'b' : 'g'; const P = `img/rd/${th}/`;
   /* 07.12: в 3 классе на всех страницах — только иконки 3 класса */
