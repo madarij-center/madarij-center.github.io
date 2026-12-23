@@ -1,6 +1,6 @@
 /* MADARIJ: приложение на телефоне. Страницу всегда берём свежую из сети
    (чтобы правки появлялись сразу), картинки и озвучку — из памяти телефона. */
-const CACHE = 'alh-v7';
+const CACHE = 'alh-v8';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil((async()=>{
   for(const k of await caches.keys()) if(k!==CACHE) await caches.delete(k);
@@ -17,7 +17,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(req).then(r => { if(r.ok){ const cp=r.clone(); caches.open(CACHE).then(c=>c.put(url.pathname, cp)); } return r; })
       .catch(async () => (await caches.match(req)) || (await caches.match(url.pathname)) || Response.error()));
   } else {
-    e.respondWith(fetch(req).then(r => { if(r.ok && (req.mode==='navigate')){ const cp=r.clone(); caches.open(CACHE).then(c=>c.put(url.pathname.includes('/sites/') ? req : './', cp)); } return r; })
+    e.respondWith(fetch(req).then(r => { if(r.ok && (req.mode==='navigate')){ const cp=r.clone(); const root=new URL('./',location).pathname; caches.open(CACHE).then(c=>c.put((url.pathname===root||url.pathname===root+'index.html') ? './' : req, cp)); } return r; })
       .catch(async () => (await caches.match(req)) || (req.mode==='navigate' ? caches.match('./') : Response.error())));
   }
 });
