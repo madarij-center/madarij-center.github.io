@@ -10256,7 +10256,7 @@ function viewHubM2(me, c){
      <div class="m2-col m2-c3">${cSubj}</div>
      <div class="m2-col m2-c4">${cProg}${cAnn}</div></div>`;
   const body = tab==='home' ? hero + dash : pages[tab];
-  const logo = `<a class="m2-logo" href="#" data-rd="home" aria-label="Главная кабинета"><span class="m2-mark">${LOGO}</span><span class="m2-lt"><b>MADARIJ</b><small>Исламский образовательный центр</small></span></a>`;
+  const logo = `<a class="m2-logo" href="#" data-rd="home" aria-label="Главная кабинета">${brandImg('m','m2-mark')}<span class="m2-lt"><b>MADARIJ</b><small>Мадраса · для детей от 8 лет</small></span></a>`;
   const top = `<header class="m2-top">
      <button type="button" class="m2-ib m2-burger" data-m2menu aria-label="Меню">${M2I.menu}</button>
      ${logo}<i class="m2-vl" aria-hidden="true"></i><span class="m2-ttl">Кабинет ученицы</span>

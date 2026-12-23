@@ -6075,3 +6075,15 @@ html[data-cab="m2g"] .cab-tools .cab-sbtn{display:none}
 .m2-own .notice{background:#FBEFF4;border:1.5px solid #E8CCDC;color:#3E2A3B;font-family:var(--serif)}.m2-own .notice b{color:#6B4066}
 .m2-subj:disabled{opacity:.6;cursor:default}.m2-subj:disabled .m2-arr{visibility:hidden}
 .m2-soon2{margin-left:auto;font:600 12px var(--sans);color:var(--ink2)}.m2-soon2+.m2-arr{margin-left:6px}
+
+/* 23.12 (Меля): логотип кабинета — знак мадрасы в цвете кабинета; девочка в хиджабе видна целиком */
+.m2-mark{display:block;width:auto;height:56px;margin-top:-10px}
+.m2-lt b{color:#4A2745}.m2-lt small{color:#7E4E7B}
+.m2-girl{height:100%;bottom:-6%;top:auto}
+@media (max-width:899px){.m2-mark{height:42px;margin-top:-6px}}
+
+/* 23.12 (Меля): в кабинетах — ОРИГИНАЛЬНЫЙ логотип нужного отдела, цвет не меняем; лёгкая тень только для читаемости на светлом фоне */
+.m2-mark{width:auto!important;height:58px;margin-top:-12px;filter:drop-shadow(0 1px 1.2px rgba(70,40,60,.5)) drop-shadow(0 3px 6px rgba(70,40,60,.2))}
+@media (max-width:899px){.m2-mark{height:44px;margin-top:-8px}}
+.m2 img.m2-mark{height:58px!important;width:auto!important;max-width:none}
+@media (max-width:899px){.m2 img.m2-mark{height:44px!important}.m2-girl{right:1%;height:66%;bottom:0}}
