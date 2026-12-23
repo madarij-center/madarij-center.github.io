@@ -114,6 +114,53 @@ a{color:inherit}
 .m-finimg{position:relative;margin:24px -20px 0}.m-finimg img{display:block;width:100%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 25%);mask-image:linear-gradient(to bottom,transparent 0,#000 25%)}
 #mob .ring,#mob .rays,#mob .glow{position:absolute}
 
+
+/* телефон: как в макете — картинка и текст рядом, по очереди слева и справа; карточки по три в ряд */
+#mob .m-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:14px;align-items:center}
+#mob .m-row.m-R{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+#mob .m-txt>*:first-child{margin-top:0}#mob .m-txt>*:last-child{margin-bottom:0}
+#mob .m-pic{min-width:0}
+#mob .m-sec p,#mob .m-final p{font-size:13px;line-height:1.5;margin:0 0 9px}
+#mob .m-h2{font-size:18.5px;line-height:1.2;margin:0 0 10px}
+#mob .m-h2.m-center{margin:0 0 16px}
+#mob .m-sec{padding:28px 16px 32px}
+#mob .m-hero{padding-top:18px}
+#mob .m-h1{font-size:21px;line-height:1.16}
+#mob .m-pill{font-size:11px;padding:6px 11px;margin-bottom:10px}
+#mob .m-under{margin:6px 0 10px;max-width:100%;height:auto}
+#mob .m-btn{font-size:12.5px;padding:11px 12px;gap:6px}
+#mob .m-btn svg{width:14px;height:14px;flex:none}
+#mob .m-hero-img{margin:0 -16px 0 0}
+#mob .m-hero-img img{border-radius:26px 0 0 26px;aspect-ratio:3/4;object-fit:cover;object-position:62% 45%}
+#mob .m-bags-fix{}
+#mob .m-ayah-wrap{margin-top:22px}
+#mob .m-img{border-radius:22px}
+#mob .m-img-s{width:100%}
+#mob .m-quote{padding-left:10px;font-size:12.5px!important}
+#mob .m-badges{margin-top:20px}
+#mob .m-comp{width:100%;margin:0}
+#mob .m-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+#mob .m-three>.m-card{margin-top:0;padding:9px 8px 10px;border-radius:20px;display:flex;flex-direction:column}
+#mob .m-prog img{height:auto;aspect-ratio:1/1;border-radius:60px 60px 12px 12px}
+#mob .m-prog h3{font-size:12.5px;line-height:1.2;margin:8px 0 5px}
+#mob .m-three>.m-card p{font-size:10.5px;line-height:1.38;margin:0 0 8px;flex:1}
+#mob .m-prog .m-btn{font-size:10px;padding:8px 6px;line-height:1.2;text-align:center;margin-top:auto}
+#mob .m-prog .m-btn svg{display:none}
+#mob .m-head2{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+#mob .m-head2 .m-h2{margin:0}#mob .m-head2 p{font-size:11.5px;margin:0;padding-left:12px;border-left:1.5px solid #D9A441}
+#mob .m-revs.m-three{overflow:visible;margin:0 0 16px;padding:0}
+#mob .m-revs .m-rev{flex:none;min-height:96px}
+#mob .m-rev .m-q{font-size:30px;margin:4px 0 2px}
+#mob .m-fams>.m-fam{flex-direction:column;align-items:flex-start;gap:8px;position:relative;padding-bottom:12px}
+#mob .m-fam h3{font-size:12px;line-height:1.2;margin:0 0 4px}
+#mob .m-fam p{font-size:10.5px!important;line-height:1.35}
+#mob .m-fam>span{flex:none;width:26px;height:26px;font-size:13px;align-self:flex-end;margin-top:auto}
+#mob .m-final{padding:28px 16px 0}
+#mob .m-final .m-h2{font-size:18px}
+#mob .m-final .m-row{align-items:end}
+#mob .m-finimg{margin:0 -16px 0 0}
+#mob .m-final .m-txt{padding-bottom:26px}
+@media (max-width:360px){#mob .m-sec p,#mob .m-final p{font-size:12.5px}#mob .m-h2{font-size:17px}#mob .m-h1{font-size:19px}}
 /* MADARIJ: переходы между страницами (анимации дизайнера не меняются) */
 html{scroll-behavior:smooth}#d-about,#d-prog,#d-rev,#m-who,#m-prog,#m-art,#m-rev{scroll-margin-top:96px}
 .home{display:inline-flex;align-items:center;gap:6px;text-decoration:none}.fam{transition:background .25s}.fam:hover{background:rgba(255,255,255,.28)}
@@ -168,12 +215,13 @@ html{scroll-behavior:smooth}#d-about,#d-prog,#d-rev,#m-who,#m-prog,#m-art,#m-rev
 </header>
 
 <section class="m-sec m-hero" id="m-about">
+<div class="m-row m-R"><div class="m-txt">
 <span class="m-pill">Для детей от 4 до 7 лет</span>
 <h1 class="m-h1"><span style="color:#535A24">Об Аллахе — на&nbsp;языке,</span> <span style="color:#8A2E46">понятном вашему малышу</span></h1>
 <svg class="m-under" width="220" height="12" viewBox="0 0 380 12" aria-hidden="true"><path class="draw" d="M2 8c110-9 250-9 376-2" fill="none" stroke="#D9A441" stroke-width="4" stroke-linecap="round"></path></svg>
 <p>В нашем садике дети знакомятся с Кораном и слушают истории из жизни Пророка ﷺ. Вместе с преподавательницей они разбираются, почему мы говорим «бисмиллях» перед едой, учатся замечать милости Аллаха и сами придумывают, чем сегодня порадовать близких.</p>
 <a class="m-btn shine" href="#m-who" style="background:linear-gradient(180deg,#A2405A,#7C2840);color:#fff">Познакомиться с Раудой <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
-<div class="m-hero-img"><img src="images/m-hero.jpg" alt="Подставка для Корана на коврике, фонарь и книги"><span class="glow" style="left:9%;top:22%;width:90px;height:90px"></span></div>
+</div><div class="m-pic"><div class="m-hero-img"><img src="images/m-hero.jpg" alt="Подставка для Корана на коврике, фонарь и книги"><span class="glow" style="left:9%;top:22%;width:90px;height:90px"></span></div></div></div>
 <div class="m-ayah-wrap">
 <span class="rays" style="left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px"></span>
 <div class="m-ayah plate">
@@ -188,10 +236,11 @@ html{scroll-behavior:smooth}#d-about,#d-prog,#d-rev,#m-who,#m-prog,#m-art,#m-rev
 </section>
 
 <section class="m-sec m-alt">
-<img class="m-img" src="images/m-s2scene.jpg" alt="Ниша со звездой, книгами и карандашами">
+<div class="m-row m-L"><div class="m-pic"><img class="m-img" src="images/m-s2scene.jpg" alt="Ниша со звездой, книгами и карандашами"></div><div class="m-txt">
 <h2 class="m-h2"><span style="color:#8A2E46">Неважно, с чего начинается путь</span> <span style="color:#535A24">вашего малыша</span></h2>
 <p>В Рауде мы принимаем детей с разным уровнем подготовки. Даже если ребёнок ещё совсем не знаком с арабскими буквами, он сможет начать обучение с самого начала и постепенно двигаться вперёд.</p>
 <p class="m-quote">Мы учитываем возраст, знания и индивидуальный темп ребёнка, чтобы обучение было последовательным и комфортным.</p>
+</div></div>
 <div class="m-badges">
 <div class="m-badge"><span class="ring" style="inset:-6px"></span><img class="flt" src="images/m-b_blocks.jpg" alt=""><b>Начинаем<br>с нуля.</b></div>
 <div class="m-badge"><span class="ring" style="inset:-6px"></span><img class="flt2" src="images/m-b_tiles.jpg" alt=""><b>Уже знаем<br>буквы.</b></div>
@@ -200,78 +249,84 @@ html{scroll-behavior:smooth}#d-about,#d-prog,#d-rev,#m-who,#m-prog,#m-art,#m-rev
 </section>
 
 <section class="m-sec">
-<div class="m-imgbox"><img class="m-img" src="images/m-who.jpg" alt="Ниша с луной, фонарём и книгами"><span class="glow" style="left:58%;top:52%;width:120px;height:120px"></span></div>
+<div class="m-row m-L"><div class="m-pic"><div class="m-imgbox"><img class="m-img" src="images/m-who.jpg" alt="Ниша с луной, фонарём и книгами"><span class="glow" style="left:58%;top:52%;width:120px;height:120px"></span></div></div><div class="m-txt">
 <h2 id="m-who" class="m-h2" style="color:#535A24">Кто стоит за <span style="color:#8A2E46">Раудой?</span></h2>
 <p>Мы — команда преподавательниц с шариатскими знаниями, профессиональной педагогической подготовкой и опытом работы с детьми. Нас объединяет общая цель — дать маленьким мусульманам качественное исламское образование с раннего возраста, привить любовь к религии и помочь родителям в воспитании детей.</p>
 <p>Мы стремимся не просто передавать знания, а делать их понятными, близкими и применимыми в повседневной жизни ребёнка.</p>
+</div></div>
 </section>
 
 <section class="m-sec m-alt">
+<div class="m-row m-R"><div class="m-txt">
 <h2 class="m-h2"><span style="color:#8A2E46">Знания, которые</span> <span style="color:#535A24">становятся частью жизни</span></h2>
 <p>Наша цель — заложить крепкую основу религиозных знаний, привить детям любовь к Аллаху и Его Посланнику ﷺ, воспитать в них прекрасный нрав и сформировать благие привычки с раннего детства.</p>
 <p>Нам важно, чтобы ребёнок понимал смысл того, чему его обучают, проявлял искренний интерес к своей религии и постепенно учился применять полученные знания в повседневной жизни.</p>
 <p>Стать надёжными помощниками родителей в исламском воспитании их детей — одна из наших главных целей.</p>
-<div class="m-imgbox"><img class="m-img" src="images/m-mosque.jpg" alt="Мечеть с книгами и звездой"><span class="glow" style="left:42%;top:58%;width:110px;height:110px"></span></div>
+</div><div class="m-pic"><div class="m-imgbox"><img class="m-img" src="images/m-mosque.jpg" alt="Мечеть с книгами и звездой"><span class="glow" style="left:42%;top:58%;width:110px;height:110px"></span></div></div></div>
 </section>
 
 <section class="m-sec">
+<div class="m-row m-R"><div class="m-txt">
 <h2 class="m-h2"><span style="color:#8A2E46">С заботой о знаниях</span> <span style="color:#535A24">и воспитании</span></h2>
 <p>За каждым уроком стоят преподавательницы, которые вкладывают знания, внимание и заботу в обучение маленьких мусульман. Мы уделяем внимание не только содержанию уроков, но и тому, как ребёнок воспринимает информацию, насколько ему понятно объяснение и как он усваивает изученное.</p>
-<div class="m-comp">
+</div><div class="m-pic"><div class="m-comp">
 <span class="m-comp-bg"></span><span class="ring" style="inset:0"></span>
 <img class="drift" src="images/cloud.png" alt="" style="left:-6%;top:6%;width:30%">
 <img class="flt" src="images/books.png" alt="" style="left:22%;top:52%;width:50%">
 <img class="flt2" src="images/quill.png" alt="" style="left:36%;top:10%;width:28%">
 <img class="flt" src="images/pencils.png" alt="" style="left:66%;top:46%;width:20%;animation-delay:-3s">
 <img class="tw" src="images/star.png" alt="" style="left:72%;top:10%;width:15%">
-</div>
+</div></div></div>
 </section>
 
 <section class="m-sec m-alt">
-<img class="m-img" src="images/m-bags.jpg" alt="Две ниши с рюкзаками">
+<div class="m-row m-L"><div class="m-pic"><img class="m-img" src="images/m-bags.jpg" alt="Две ниши с рюкзаками"></div><div class="m-txt">
 <h2 class="m-h2"><span style="color:#8A2E46">Комфортная среда</span> <span style="color:#535A24">для каждого ребёнка</span></h2>
 <p>В Рауде обучение мальчиков и девочек организовано в отдельных группах. Мы уделяем внимание созданию спокойной, уважительной и благоприятной образовательной среды, в которой каждый ребёнок может сосредоточиться на обучении.</p>
+</div></div>
 </section>
 
 <section class="m-sec" id="m-prog">
 <h2 class="m-h2 m-center"><span style="color:#8A2E46">Выберите путь обучения</span> <span style="color:#535A24">вашего ребёнка</span></h2>
-<div class="m-card m-prog" style="background:#F7F3E4"><img src="images/m-p1.jpg" alt=""><h3 style="color:#535A24">Основное обучение</h3><p>Четыре последовательные ступени, которые помогают ребёнку освоить основы арабской грамоты и чтения.</p><a class="m-btn shine" href="osnovnoe/index.html" style="background:linear-gradient(180deg,#80843F,#5E6230);color:#fff">Подробнее о четырёх ступенях <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div>
+<div class="m-three"><div class="m-card m-prog" style="background:#F7F3E4"><img src="images/m-p1.jpg" alt=""><h3 style="color:#535A24">Основное обучение</h3><p>Четыре последовательные ступени, которые помогают ребёнку освоить основы арабской грамоты и чтения.</p><a class="m-btn shine" href="osnovnoe/index.html" style="background:linear-gradient(180deg,#80843F,#5E6230);color:#fff">Подробнее о четырёх ступенях <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div>
 <div class="m-card m-prog" style="background:#FBEDEB"><img src="images/m-p2.jpg" alt=""><h3 style="color:#8A2E46">Сира</h3><p>Знакомство с жизнью Пророка ﷺ через последовательные уроки и важные события исламской истории.</p><a class="m-btn shine" href="sira/index.html" style="background:linear-gradient(180deg,#A2405A,#7C2840);color:#fff">Перейти к курсу Сиры <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div>
-<div class="m-card m-prog" style="background:#FBF1E0"><img src="images/m-p3.jpg" alt=""><h3 style="color:#535A24">Лето с MADARIJ</h3><p>Лето — время открытий! Познавательные занятия, новые знания, интересные задания и полезное времяпрепровождение.</p><a class="m-btn shine" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener" style="background:linear-gradient(180deg,#B9853A,#94621F);color:#fff">Узнать о программе <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div>
+<div class="m-card m-prog" style="background:#FBF1E0"><img src="images/m-p3.jpg" alt=""><h3 style="color:#535A24">Лето с MADARIJ</h3><p>Лето — время открытий! Познавательные занятия, новые знания, интересные задания и полезное времяпрепровождение.</p><a class="m-btn shine" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener" style="background:linear-gradient(180deg,#B9853A,#94621F);color:#fff">Узнать о программе <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div></div>
 </section>
 
 <section class="m-sec m-alt">
-<h2 class="m-h2"><span style="color:#8A2E46">Это сделали</span> <span style="color:#535A24">наши детки!</span></h2>
-<p>Каждая работа — маленький шаг в обучении, старании и познании. Здесь мы делимся результатами занятий, творческими заданиями и достижениями наших учеников.</p>
+<div class="m-row m-head2"><h2 class="m-h2"><span style="color:#8A2E46">Это сделали</span> <span style="color:#535A24">наши детки!</span></h2>
+<p>Каждая работа — маленький шаг в обучении, старании и познании. Здесь мы делимся результатами занятий, творческими заданиями и достижениями наших учеников.</p></div>
 <div class="m-gal"><svg class="m-string" viewBox="0 0 1300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 650 46 1300 6" fill="none" stroke="#B98A6A" stroke-width="2"></path></svg><div class="m-pol" style="--r0:-3deg;--r1:2deg;animation-delay:-0.0s"><img src="images/drawing-1.jpg" alt="Детский рисунок"></div><div class="m-pol" style="--r0:2deg;--r1:-3deg;animation-delay:-0.7s"><img src="images/drawing-2.jpg" alt="Детский рисунок"></div><div class="m-pol" style="--r0:-2deg;--r1:3deg;animation-delay:-1.4s"><img src="images/drawing-3.jpg" alt="Детский рисунок"></div><div class="m-pol" style="--r0:3deg;--r1:-2deg;animation-delay:-2.1s"><img src="images/drawing-4.jpg" alt="Детский рисунок"></div><div class="m-pol" style="--r0:-3deg;--r1:2deg;animation-delay:-2.8s"><img src="images/drawing-5.jpg" alt="Детский рисунок"></div><div class="m-pol" style="--r0:2deg;--r1:-3deg;animation-delay:-3.5s"><img src="images/drawing-6.jpg" alt="Детский рисунок"></div></div>
 <p class="m-hint">Листайте вбок →</p>
 </section>
 
 <section class="m-sec" id="m-rev">
 <h2 class="m-h2" style="color:#8A2E46">Что говорят родители?</h2>
-<div class="m-revs"><div class="m-card m-rev"><span class="m-q">“</span><p>Скоро здесь будет отзыв мамы, ин ша Аллах</p></div><div class="m-card m-rev"><span class="m-q">“</span><p>Скоро здесь будет отзыв мамы, ин ша Аллах</p></div><div class="m-card m-rev"><span class="m-q">“</span><p>Скоро здесь будет отзыв мамы, ин ша Аллах</p></div></div>
+<div class="m-revs m-three"><div class="m-card m-rev"><span class="m-q">“</span><p>Скоро здесь будет отзыв мамы, ин ша Аллах</p></div><div class="m-card m-rev"><span class="m-q">“</span><p>Скоро здесь будет отзыв мамы, ин ша Аллах</p></div><div class="m-card m-rev"><span class="m-q">“</span><p>Скоро здесь будет отзыв мамы, ин ша Аллах</p></div></div>
 <a class="m-btn shine" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener" style="background:linear-gradient(180deg,#A2405A,#7C2840);color:#fff">Оставить отзыв <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </section>
 
 <section class="m-sec m-alt" id="m-art">
-<img class="m-img m-img-s" src="images/m-art.jpg" alt="Книги и звезда в нише">
+<div class="m-row m-L"><div class="m-pic"><img class="m-img m-img-s" src="images/m-art.jpg" alt="Книги и звезда в нише"></div><div class="m-txt">
 <h2 class="m-h2"><span style="color:#8A2E46">Растим детей</span> <span style="color:#535A24">с любовью к религии</span></h2>
 <p>Полезные материалы для родителей о мусульманском воспитании, развитии благого нрава, обучении детей и формировании любви к религии с раннего возраста.</p>
 <a class="m-btn shine" href="../../#s=journal" style="background:linear-gradient(180deg,#80843F,#5E6230);color:#fff">Читать статьи <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div></div>
 </section>
 
 <section class="m-sec">
 <h2 class="m-h2 m-center"><span style="color:#535A24">Образование</span> <span style="color:#8A2E46">для всей семьи</span></h2>
-<a class="m-card m-fam" href="../../#s=home" style="background:#FBF1E0"><div><h3 style="color:#535A24">Главный сайт MADARIJ</h3><p>Познакомиться с образовательным центром и всеми направлениями.</p></div><span style="background:#B9853A">→</span></a>
+<div class="m-three m-fams"><a class="m-card m-fam" href="../../#s=home" style="background:#FBF1E0"><div><h3 style="color:#535A24">Главный сайт MADARIJ</h3><p>Познакомиться с образовательным центром и всеми направлениями.</p></div><span style="background:#B9853A">→</span></a>
 <a class="m-card m-fam" href="../../#s=madrasa" style="background:#FBEDEB"><div><h3 style="color:#535A24">Курсы для детей 8+</h3><p>Перейти в Мадрасу.</p></div><span style="background:#9B3049">→</span></a>
-<a class="m-card m-fam" href="../../#s=markaz" style="background:#EEF1E2"><div><h3 style="color:#535A24">Курсы для мам</h3><p>Познакомиться с программами для взрослых.</p></div><span style="background:#6E7340">→</span></a>
+<a class="m-card m-fam" href="../../#s=markaz" style="background:#EEF1E2"><div><h3 style="color:#535A24">Курсы для мам</h3><p>Познакомиться с программами для взрослых.</p></div><span style="background:#6E7340">→</span></a></div>
 </section>
 
 <section class="m-final">
+<div class="m-row m-R"><div class="m-txt">
 <h2 class="m-h2" style="color:#FFF3E4">Начните путь вашего ребёнка к знаниям вместе с <span style="color:#F4C76C">Рауда</span></h2>
 <p style="color:#F8DCDC">Пусть знакомство с религией начинается с детства — с понятных слов, добрых привычек и любви к знаниям.</p>
 <a class="m-btn shine" href="https://t.me/umm_rayna_madarij" target="_blank" rel="noopener" style="background:#FFF0DA;color:#7A2840">Связаться с менеджером <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
-<div class="m-finimg"><img src="images/m-fin.jpg" alt="Мечеть в облаках"><span class="glow" style="left:40%;top:45%;width:140px;height:110px"></span></div>
+</div><div class="m-pic"><div class="m-finimg"><img src="images/m-fin.jpg" alt="Мечеть в облаках"><span class="glow" style="left:40%;top:45%;width:140px;height:110px"></span></div></div></div>
 </section>
 </div><div class="mj-foot" style="background:#FBF0EC"><img class="mj-mark" src="images/mj-mark.webp" alt="MADARIJ" loading="lazy"><b>MADARIJ</b><small>Рауда · онлайн-садик</small><i>© MADARIJ, 2026</i></div>
 <script>
