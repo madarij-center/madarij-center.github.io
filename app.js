@@ -11890,8 +11890,8 @@ function siteDep(k){
 const SITE_EMBED = {};
 /* 20.12 (Меля): Рауда — новые страницы дизайнера (главная, Основное обучение, Сира). Открываются целиком, не в рамке: в рамке ломаются анимации по прокрутке */
 const SITE_OPEN = { sadik:'sites/rauda/index.html', madrasa:'sites/madrasa/index.html', markaz:'sites/markaz/index.html' };
-const DEPT_SHORT = { 'sites/rauda/index.html':'rauda/', 'sites/madrasa/index.html':'madrasa/', 'sites/markaz/index.html':'markaz/' };
-const SITE_ROOT = location.pathname.replace(/index\.html$/,'').replace(/(rauda|madrasa|markaz|sadik)\/?$/,''); /* 22.12: Марказ — новая страница дизайнера */
+const DEPT_SHORT = { 'sites/rauda/index.html':'rauda/', 'sites/madrasa/index.html':'madrasa/', 'sites/markaz/index.html':'markaz/', 'sites/rauda/sira/index.html':'rauda/sira/', 'sites/madrasa/sira/index.html':'madrasa/sira/' };
+const SITE_ROOT = location.pathname.replace(/index\.html$/,'').replace(/(rauda\/sira|madrasa\/sira|rauda|madrasa|markaz|sadik)\/?$/,''); /* 22.12: Марказ — новая страница дизайнера */
 /* Ссылка с этих страниц на раздел сайта: /#s=home, /#s=madrasa, /#s=markaz, /#s=journal */
 const siteHash = () => { const m=/^#s=(home|about|dirs|sadik|madrasa|markaz|learn|teachers|library|journal|news)$/.exec(location.hash||''); return m?m[1]:''; };
 /* 22.12: старые ссылки на страницы отделов (#d=sites/…) открываются внутри сайта, адрес остаётся главным */
@@ -11937,6 +11937,7 @@ function deptOpen(u){
     document.body.appendChild(deptEl);
     const f=deptEl.querySelector('iframe');
     f.addEventListener('load',()=>{ deptEl.classList.add('ready'); try{ const d=f.contentDocument; if(!d) return;
+      if(deptEl.classList.contains('on')){ const rel=f.contentWindow.location.pathname.slice(SITE_ROOT.length).replace(/\/$/,'/index.html'); if(DEPT_SHORT[rel] && location.pathname!==SITE_ROOT+DEPT_SHORT[rel]){ try{ history.replaceState(history.state,'',SITE_ROOT+DEPT_SHORT[rel]); }catch(_){ } } }
       d.addEventListener('click',e=>{ const a=e.target.closest && e.target.closest('a[href]'); if(!a || a.target==='_blank') return;
         let url; try{ url=new URL(a.href, d.baseURI); }catch(_){ return; }
         if(url.origin!==location.origin) return;
