@@ -1,18 +1,18 @@
 {
- "chars": 281,
+ "chars": 564,
  "rep": [
   {
-   "file": "test_L01_G1_intro.mp3",
+   "file": "test2_L08_a.mp3",
    "ok": true,
    "msg": ""
   },
   {
-   "file": "test_L08_learned.mp3",
+   "file": "test2_L08_b.mp3",
    "ok": true,
    "msg": ""
   },
   {
-   "file": "test_L03_G1_intro.mp3",
+   "file": "test2_L08_c.mp3",
    "ok": true,
    "msg": ""
   }
