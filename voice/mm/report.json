@@ -1,48 +1,28 @@
 {
- "chars": 633,
+ "chars": 103,
  "rep": [
   {
-   "file": "L12_G3_r2_opt2.mp3",
+   "file": "var_ar1.mp3",
    "ok": true,
    "msg": ""
   },
   {
-   "file": "L17_learned.mp3",
+   "file": "var_ar2.mp3",
    "ok": true,
    "msg": ""
   },
   {
-   "file": "L17_G2_r1_say.mp3",
+   "file": "var_ar3.mp3",
    "ok": true,
    "msg": ""
   },
   {
-   "file": "L28_G3_outro.mp3",
+   "file": "part_L28_a.mp3",
    "ok": true,
    "msg": ""
   },
   {
-   "file": "L30_learned.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L30_G2_r1_opt1.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L30_G2_r1_ok.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L30_G2_r2_q.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L30_G2_r3_q.mp3",
+   "file": "part_L28_b.mp3",
    "ok": true,
    "msg": ""
   }
