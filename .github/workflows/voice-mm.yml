@@ -9,7 +9,7 @@ concurrency: { group: voice-mm, cancel-in-progress: false }
 jobs:
   mm:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
