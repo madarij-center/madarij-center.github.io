@@ -1,38 +1,8 @@
 {
- "chars": 1539,
+ "chars": 633,
  "rep": [
   {
-   "file": "L02_G3_r2_opt2.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L02_G3_r3_ok.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L02_G3_r4_opt1.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L02_G3_r4_ok.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L06_G3_r3_ok.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L08_G3_r2_ok.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L16_G1_card4.mp3",
+   "file": "L12_G3_r2_opt2.mp3",
    "ok": true,
    "msg": ""
   },
@@ -47,52 +17,7 @@
    "msg": ""
   },
   {
-   "file": "L17_G2_r4_ok.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L18_G3_outro.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L18_G3_r1_ok.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L18_G3_r3_ok.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L19_G1_r3_ok.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L23_G2_r1_ok.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L24_learned.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L24_G2_r3_ok.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L24_G3_outro.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "L27_G2_r1_ok.mp3",
+   "file": "L28_G3_outro.mp3",
    "ok": true,
    "msg": ""
   },
@@ -118,21 +43,6 @@
   },
   {
    "file": "L30_G2_r3_q.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "var_astg3.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "var_astg4.mp3",
-   "ok": true,
-   "msg": ""
-  },
-  {
-   "file": "var_astg5.mp3",
    "ok": true,
    "msg": ""
   }
