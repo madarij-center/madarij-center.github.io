@@ -1,4 +1,85 @@
 {
- "chars": 0,
- "rep": []
+ "chars": 1584,
+ "rep": [
+  {
+   "file": "L01_learned.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_G1_card1_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_G1_card4_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_G2_r1_q.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_G2_r2_q.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_G2_r2_opt2.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_G2_r3_q.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_G2_r3_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_G2_r4_q.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_G3_intro.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_G3_outro.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_G3_left.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L02_learned.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L03_learned.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L03_G3_r1_q.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L03_G3_r4_q.mp3",
+   "ok": true,
+   "msg": ""
+  }
+ ]
 }
