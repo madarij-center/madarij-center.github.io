@@ -12667,16 +12667,30 @@ const sgStars = m => m===0?3 : m<=2?2 : 1;
 function sgMix(n, seed){ const a=[...Array(n).keys()]; let s=seed||7; for(let i=n-1;i>0;i--){ s=(s*9301+49297)%233280; const j=Math.floor(s/233280*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
   if(n>1 && a.every((x,k)=>x===k)) a.push(a.shift()); return a; }
 let sgAudio=null, sgSayT=null;
-function sgStop(){ sgIntroOn=false; sgQ=null; clearTimeout(sgSayT); sgSeq.t=(sgSeq.t||0)+1; document.querySelectorAll('.sg-say').forEach(x=>x.classList.remove('sg-say')); if(sgAudio){ try{ sgAudio.pause(); }catch(_){} sgAudio=null; } }
+function sgStop(){ sgIntroOn=false; sgQ=null; clearTimeout(sgSayT); sgSeq.t=(sgSeq.t||0)+1; sgSeq.busy=false; if(typeof sgHandOff==='function') sgHandOff(); document.querySelectorAll('.sg-say').forEach(x=>x.classList.remove('sg-say')); if(sgAudio){ try{ sgAudio.pause(); }catch(_){} sgAudio=null; } }
 /* голос по имени файла из «Озвучка.csv»; если записи ещё нет — тихо, сразу дальше */
 function sgSay(file, cb){ clearTimeout(sgSayT); if(sgAudio){ try{ sgAudio.pause(); }catch(_){} sgAudio=null; } file=/\.mp3$/.test(file)?file:file+'.mp3'; const u=SRG_VOICE[file]; if(!u){ cb && (sgSayT=setTimeout(cb, 60)); return false; }
   const a=new Audio(u); sgAudio=a; a.onended=()=>{ if(sgAudio===a){ sgAudio=null; cb && cb(); } }; a.onerror=()=>{ cb && cb(); }; a.play().catch(()=>{ cb && cb(); }); return true; }
 /* голос по очереди: вопрос, потом варианты — вариант подсвечивается, пока звучит */
 let sgIntroOn=false, sgQ=null;
-function sgSeq(list, done){ if(sgIntroOn){ sgQ=[list,done]; return; } let n=0; const tok=(sgSeq.t=(sgSeq.t||0)+1);
+function sgSeq(list, done){ if(sgIntroOn){ sgQ=[list,done]; return; } let n=0; const tok=(sgSeq.t=(sgSeq.t||0)+1); sgSeq.busy=true;
   const next=()=>{ if(sgSeq.t!==tok) return; document.querySelectorAll('.sg-say').forEach(x=>x.classList.remove('sg-say'));
-    if(n>=list.length){ done&&done(); return; } const [f,el]=list[n++]; if(el) el.classList.add('sg-say'); if(!sgSay(f, next)) next(); };
+    if(n>=list.length){ sgSeq.busy=false; sgHandOff(); done&&done(); return; } const [f,el]=list[n++]; if(el){ el.classList.add('sg-say'); sgHand(el); }
+    const has=f && SRG_VOICE[/\.mp3$/.test(f)?f:f+'.mp3']; if(has) sgSay(f, next); else { clearTimeout(sgSayT); sgSayT=setTimeout(next, el?1100:120); } };
   next(); }
+/* рука в Сире: идёт за голосом по вариантам; верный ответ показывает только после долгой паузы */
+const SG_IDLE=14000, SG_IDLE2=9000;
+function sgHand(el){ if(!el||!document.body.contains(el)) return; let h=document.querySelector('.k-hand.sgf'); if(!h){ hideHand(); h=document.createElement('div'); h.className='k-hand tour sgf'; h.innerHTML=HAND_SVG; document.body.appendChild(h); }
+  const r=el.getBoundingClientRect(); h.style.left=(r.left+window.scrollX+r.width*.5)+'px'; h.style.top=(r.top+window.scrollY+r.height*.6)+'px'; }
+function sgHandOff(){ document.querySelectorAll('.k-hand.sgf').forEach(h=>h.remove()); }
+function sgIdle(root, getT, o={}){ if(root._tjh){ clearInterval(root._tjh.iv); clearInterval(root._tjh.tv); }
+  const T=root._sgi=(root._sgi||{}); clearInterval(T.iv); T.get=getT; T.replay=o.replay||null; T.first=o.first||SG_IDLE; T.last=Date.now(); T.st=0;
+  if(!T.wk){ T.wk=()=>{ T.last=Date.now(); T.st=0; hideHand(); }; root.addEventListener('pointerdown', T.wk, true); }
+  T.iv=setInterval(()=>{ if(!document.body.contains(root)) return clearInterval(T.iv);
+    if(sgAudio || sgSeq.busy || sgIntroOn){ T.last=Date.now(); return; }
+    const t=T.get(); if(!t || !document.body.contains(t)) return; const dt=Date.now()-T.last;
+    if(T.st===0 && dt>=T.first){ T.last=Date.now(); if(T.replay){ T.st=1; T.replay(); } else { T.st=2; pointAt(t,0); } }
+    else if(T.st>=1 && dt>=SG_IDLE2){ T.st=2; T.last=Date.now(); pointAt(t,0); } }, 400); }
 const sgSpk = f => (f=/\.mp3$/.test(f)?f:f+'.mp3', SRG_VOICE[f]) ? `<button type="button" class="sg-spk" data-sgv="${f}" aria-label="Послушать ещё раз"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>` : '';
 document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('[data-sgv]'); if(!b) return; e.stopPropagation(); sgSay(b.dataset.sgv); }, true);
 
@@ -12713,7 +12727,7 @@ function srgMount(){
   /* правильный ответ: пояснение, потом «Дальше» */
   const good=(text, file, next)=>{ sgSay(file); why.hidden=false; why.className='sg-why ok';
     why.innerHTML=`<p>${sgT(text||'Молодец!')}</p><button type="button" class="sg-next">Дальше</button>`; const btn=why.querySelector('.sg-next'); btn.onclick=()=>{ sgStop(); why.hidden=true; next(); };
-    setTimeout(()=>btn.scrollIntoView({block:'nearest',behavior:'smooth'}),60); tjHint(root,'.sg-next'); };
+    setTimeout(()=>btn.scrollIntoView({block:'nearest',behavior:'smooth'}),60); sgIdle(root,()=>stage.closest('#srg')?.querySelector('.sg-next')||document.querySelector('.sg-next'),{first:5000}); };
   const nextRound=()=>{ st.r++; if(st.r>=R.length) return finish(); dots(); round(); };
   const finish=()=>{ dots(); const s=sgStars(st.miss); sgStop();
     sgSeq([[F+'_outro',null],['common_stars',null]]); const nG=SRG.L[i].games[gi+1];
@@ -12722,15 +12736,16 @@ function srgMount(){
     root.querySelector('.sg-dots').innerHTML=''; why.hidden=true;
     const me=actor(); if(me && me.role==='student' && !S.viewAs){ const P=DB.progress[me.id]=DB.progress[me.id]||{}; const k=szKey(b,i,gi); P[k]=Math.max(P[k]||0,s); me.last=new Date().toISOString();
       const all=[0,1,2].map(x=>P[szKey(b,i,x)]||0); if(all.every(Boolean)) P[skKey(b,i)]=Math.max(P[skKey(b,i)]||0, Math.round(all.reduce((a,x)=>a+x,0)/3)); scheduleSync && scheduleSync(); }
-    tjHint(root,'.sg-go'); };
+    sgIdle(root,()=>document.querySelector('.sg-go'),{first:5000}); };
   const optCard=(o,k,extra='')=>{ const t=typeof o==='string'?{text:o}:o; return `<button type="button" class="sg-opt${t.img?'':' txt'}" data-k="${k}" ${extra}>${t.img?`<img src="${sgImg(t.img)}" alt="" draggable="false">`:''}${t.text?`<span>${sgT(t.text)}</span>`:''}</button>`; };
   /* выбор из вариантов (викторина, слова, чьи слова, звук, посчитай, дорога) */
   const choose=(opts, right, rf, ok, cls='', qf=null, optf='_opt')=>{ const mix=shuffle([...Array(opts.length).keys()]);   // верный ответ каждый раз в другом месте
     const box=document.createElement('div'); box.className='sg-opts '+cls; box.innerHTML=mix.map(k=>optCard(opts[k],k)).join(''); stage.appendChild(box);
-    sgSeq([...(qf?[[qf,null]]:[]), ...mix.map(k=>[rf+optf+(k+1), box.querySelector(`.sg-opt[data-k="${k}"]`)])]);
+    const seqO=()=>mix.map(k=>[rf+optf+(k+1), box.querySelector(`.sg-opt[data-k="${k}"]`)]);
+    sgSeq([...(qf?[[qf,null]]:[]), ...seqO()]);
     box.querySelectorAll('.sg-opt').forEach(el=>el.onclick=()=>{ if(box.dataset.done) return; const k=+el.dataset.k; sgStop();
       if(k===right){ box.dataset.done=1; el.classList.add('sg-ok'); box.querySelectorAll('.sg-opt').forEach(x=>x!==el&&x.classList.add('off')); ok(); } else wrong(el); });
-    tjHint(root, ()=>box.dataset.done?null:box.querySelector(`.sg-opt[data-k="${right}"]`)); show(box,true); };
+    sgIdle(root, ()=>box.dataset.done?null:box.querySelector(`.sg-opt[data-k="${right}"]`), {replay:()=>sgSeq(seqO())}); };
 
   function round(){ if(!alive()) return; why.hidden=true; stage.innerHTML=''; const r=R[st.r]; const rf=F+'_r'+(st.r+1); dots();
     switch(G.type){
@@ -12749,9 +12764,10 @@ function srgMount(){
     case 'odd': {
       stage.insertAdjacentHTML('beforeend', `<h3 class="sg-q">${sgT(r.question||'Что лишнее?')}${sgSpk(rf+'_q')}</h3>`);
       const mix=shuffle(r.options.map((_,k)=>k)); const box=document.createElement('div'); box.className='sg-opts four'; box.innerHTML=mix.map(k=>optCard({img:r.options[k]},k)).join(''); stage.appendChild(box);
-      sgSeq([[rf+'_q',null], ...mix.map(k=>[rf+'_opt'+(k+1), box.querySelector(`.sg-opt[data-k="${k}"]`)])]);
+      const seqO=()=>mix.map(k=>[rf+'_opt'+(k+1), box.querySelector(`.sg-opt[data-k="${k}"]`)]);
+      sgSeq([[rf+'_q',null], ...seqO()]);
       box.querySelectorAll('.sg-opt').forEach(el=>el.onclick=()=>{ if(box.dataset.done) return; sgStop(); if(+el.dataset.k===r.correct){ box.dataset.done=1; el.classList.add('sg-away'); good(r.explain, rf+'_ok', nextRound); } else wrong(el); });
-      tjHint(root, ()=>box.dataset.done?null:box.querySelector(`[data-k="${r.correct}"]`)); show(box,true); break; }
+      sgIdle(root, ()=>box.dataset.done?null:box.querySelector(`[data-k="${r.correct}"]`), {replay:()=>sgSeq(seqO())}); break; }
     case 'missing': {
       stage.insertAdjacentHTML('beforeend', `<h3 class="sg-q">Запомни картинки!</h3><div class="sg-miss">${r.shown.map((o,k)=>`<div class="sg-mc" data-k="${k}"><img src="${sgImg(o)}" alt="" draggable="false"></div>`).join('')}</div><div class="sg-timer"><i></i></div>`);
       sgSay('common_missing_look'); const bar=stage.querySelector('.sg-timer i'); requestAnimationFrame(()=>{ bar.style.transition='width 5s linear'; bar.style.width='0%'; });
@@ -12764,11 +12780,12 @@ function srgMount(){
     case 'mistake': {
       stage.insertAdjacentHTML('beforeend', `<div class="sg-hasan"><img src="${R4SRC('img/rd3/b/kid.webp')}" alt="Хасан" draggable="false"><div class="sg-bub"><small>Хасан говорит:</small><p>${sgT(r.statement)}</p>${sgSpk(rf+'_say')}</div></div>
         <div class="sg-tf"><button type="button" class="sg-opt yes" data-v="1"><span>✓ Верно</span></button><button type="button" class="sg-opt err" data-v="0"><span>✗ Ошибка</span></button></div>`);
-      sgSay(rf+'_say'); const tf=stage.querySelector('.sg-tf');
+      const tf=stage.querySelector('.sg-tf'); const seqT=()=>[['',tf.querySelector('[data-v="1"]')],['',tf.querySelector('[data-v="0"]')]];
+      sgSeq([[rf+'_say',null], ...seqT()]);
       tf.querySelectorAll('button').forEach(el=>el.onclick=()=>{ if(tf.dataset.done) return; const v=el.dataset.v==='1';
         sgStop(); if(v!==r.is_true) return wrong(el); tf.dataset.done=1; el.classList.add('sg-ok'); tf.querySelectorAll('button').forEach(x=>x!==el&&x.classList.add('off'));
         good(r.explain, rf+'_ok', nextRound); });   // 20.12: версия для 4 лет — вопроса «А как правильно?» больше нет
-      tjHint(root, ()=>tf.dataset.done?null:tf.querySelector(`[data-v="${r.is_true?1:0}"]`)); show(tf,true); break; }
+      sgIdle(root, ()=>tf.dataset.done?null:tf.querySelector(`[data-v="${r.is_true?1:0}"]`), {replay:()=>sgSeq([[rf+'_say',null], ...seqT()])}); break; }
     case 'puzzle': {
       const n=r.pieces===6?6:4, cols=n===6?3:2, rows=2; const mix=sgMix(n, seed+st.r*7);
       stage.insertAdjacentHTML('beforeend', `<div class="sg-pz" style="--c:${cols};--rw:${rows}"><div class="sg-pzb" style="background-image:url('${sgImg(r.img)}')">${Array.from({length:n},(_,k)=>`<i data-k="${k}"></i>`).join('')}</div>
@@ -12778,7 +12795,7 @@ function srgMount(){
         if(sgIn(x,y,cell,30)){ cell.style.backgroundImage=pc.style.backgroundImage; cell.style.backgroundSize=pc.style.backgroundSize; cell.style.backgroundPosition=pc.style.backgroundPosition; cell.classList.add('on'); pc.remove(); placed++;
           if(placed===n){ board.classList.add('done'); good(r.voice, rf+'_ok', nextRound); } return true; }
         const other=[...board.querySelectorAll('i')].find(c=>sgIn(x,y,c)); if(other) st.miss+=0; return false; } }));
-      tjHint(root, ()=>stage.querySelector('.sg-pc')); show(stage.querySelector('.sg-pc')); break; }
+      sgIdle(root, ()=>stage.querySelector('.sg-pc')); show(stage.querySelector('.sg-pc')); break; }
     }
   }
   /* игры без раундов: всё на одном экране */
@@ -12790,7 +12807,7 @@ function srgMount(){
       stage.querySelectorAll('.sg-card').forEach(c=>sgDrag(c,{ tap:()=>sgSay(F+'_card'+(+c.dataset.k+1)), drop:(x,y)=>{ const k=+c.dataset.k; const slot=[...stage.querySelectorAll('.sg-slot')].find(s=>sgIn(x,y,s,16)); if(!slot) return false;
         if(+slot.dataset.k!==k || slot.classList.contains('on')){ wrong(c); return false; }
         slot.classList.add('on'); slot.appendChild(c); c.style.transition='none'; c.style.transform=''; c.classList.add('fixed'); sgSay(F+'_card'+(k+1)); got++; if(got===C.length) setTimeout(finish,900); return true; } }));
-      tjHint(root, ()=>{ const c=[...stage.querySelectorAll('.sg-pile .sg-card')].sort((a,b)=>a.dataset.k-b.dataset.k)[0]; return c; }); show(stage.querySelector('.sg-pile'),true);
+      sgIdle(root, ()=>{ const c=[...stage.querySelectorAll('.sg-pile .sg-card')].sort((a,b)=>a.dataset.k-b.dataset.k)[0]; return c; }); show(stage.querySelector('.sg-pile'),true);
     }
     if(G.type==='pairs'){ const P=G.pairs, mix=sgMix(P.length, seed); let sel=null, n=0; const cols=['#2E9E66','#3A92D6','#E0A53A','#C84E8C','#8A63D2'];
       stage.innerHTML=`<div class="sg-pairs"><div class="sg-pl">${P.map((p,k)=>`<button type="button" class="sg-opt pl${p.left.img?'':' txt'}" data-k="${k}">${p.left.img?`<img src="${sgImg(p.left.img)}" alt="">`:''}<span>${sgT(p.left.text)}</span></button>`).join('')}</div>
@@ -12799,7 +12816,7 @@ function srgMount(){
       stage.querySelectorAll('.pr').forEach(el=>el.onclick=()=>{ if(el.classList.contains('done')) return; const k=+el.dataset.k; if(sel==null){ sgSay(F+'_pair'+(k+1)+'_right'); return; }
         if(k!==sel) return wrong(el); const l=stage.querySelector(`.pl[data-k="${k}"]`); [l,el].forEach(x=>{ x.classList.remove('sel'); x.classList.add('done'); x.style.setProperty('--pc',cols[n%cols.length]); x.dataset.n=n+1; }); n++; sel=null;
         sgSay(F+'_pair'+(k+1)+'_ok'); if(n===P.length) setTimeout(finish,900); });
-      tjHint(root, ()=>{ if(sel==null) return stage.querySelector('.pl:not(.done)'); return stage.querySelector(`.pr[data-k="${sel}"]`); }); show(stage.querySelector('.pl'));
+      sgIdle(root, ()=>{ if(sel==null) return stage.querySelector('.pl:not(.done)'); return stage.querySelector(`.pr[data-k="${sel}"]`); }); show(stage.querySelector('.pl'));
     }
     if(G.type==='memory'){ const C=G.cards; const deck=sgMix(C.length*2, seed).map(x=>x%C.length); let open=[], n=0, lock=false;
       stage.innerHTML=`<div class="sg-mem">${deck.map((k,p)=>`<button type="button" class="sg-mm" data-k="${k}" data-p="${p}"><i class="bk"></i><img src="${sgImg(C[k].img)}" alt="" draggable="false"></button>`).join('')}</div>`;
@@ -12807,7 +12824,7 @@ function srgMount(){
         if(open.length<2) return; const [a,c]=open; open=[];
         if(a.dataset.k===c.dataset.k){ a.classList.add('ok'); c.classList.add('ok'); n++; sgSay(F+'_card'+(+a.dataset.k+1)+'_ok'); if(n===C.length) setTimeout(finish,1200); }
         else { lock=true; setTimeout(()=>{ a.classList.remove('op'); c.classList.remove('op'); lock=false; }, 1000); } });
-      tjHint(root, ()=>stage.querySelector('.sg-mm:not(.op)')); show(stage.querySelector('.sg-mem'),true);
+      sgIdle(root, ()=>stage.querySelector('.sg-mm:not(.op)')); show(stage.querySelector('.sg-mem'),true);
     }
     if(G.type==='baskets'){ const I=G.items; let k=0;
       stage.innerHTML=`<div class="sg-bk"><div class="sg-card-at"></div><div class="sg-bks"><div class="sg-bkt" data-s="L"><span>${sgT(G.left)}</span>${sgSpk(F+'_left')}<i></i></div><div class="sg-bkt" data-s="R"><span>${sgT(G.right)}</span>${sgSpk(F+'_right')}<i></i></div></div></div>`;
@@ -12815,7 +12832,7 @@ function srgMount(){
       const showC=()=>{ if(k>=I.length) return setTimeout(finish,600); const it=I[k]; at.innerHTML=`<div class="sg-card big"><img src="${sgImg(it.img)}" alt="" draggable="false"><span>${sgT(it.text)}</span></div>`; sgSay(F+'_item'+(k+1));
         const c=at.firstChild; sgDrag(c,{ tap:()=>sgSay(F+'_item'+(k+1)), drop:(x,y)=>{ const bk=[...stage.querySelectorAll('.sg-bkt')].find(b=>sgIn(x,y,b,20)); if(!bk) return false;
           if(bk.dataset.s!==it.side){ wrong(c); return false; } bk.classList.add('got'); const m=document.createElement('img'); m.src=sgImg(it.img); bk.querySelector('i').appendChild(m); c.remove(); k++; setTimeout(showC,350); return true; } }); };
-      showC(); tjHint(root, ()=>stage.querySelector('.sg-card-at .sg-card')); setTimeout(()=>{ const c=stage.querySelector('.sg-card-at .sg-card'); c && pointAt(c,0); },900);
+      showC(); sgIdle(root, ()=>stage.querySelector('.sg-card-at .sg-card')); setTimeout(()=>{ const c=stage.querySelector('.sg-card-at .sg-card'); c && pointAt(c,0); },900);
     }
     if(G.type==='place'){ const I=G.items; let n=0; const mix=sgMix(I.length, seed);
       stage.innerHTML=`<div class="sg-place"><div class="sg-bg" style="background-image:url('${sgImg(G.background)}')">${I.map((it,k)=>`<i class="sg-spot" data-k="${k}" style="left:${it.x}%;top:${it.y}%"></i>`).join('')}</div>
@@ -12824,7 +12841,7 @@ function srgMount(){
       stage.querySelectorAll('.sg-it').forEach(el=>sgDrag(el,{ drop:(x,y)=>{ const k=+el.dataset.k, it=I[k]; const r=bg.getBoundingClientRect(); const px=(x-r.left)/r.width*100, py=(y-r.top)/r.height*100;
         if(Math.hypot(px-it.x,(py-it.y)*r.height/r.width)>14){ if(sgIn(x,y,bg)) wrong(el); return false; }
         const spot=bg.querySelector(`.sg-spot[data-k="${k}"]`); spot.classList.add('on'); spot.innerHTML=`<img src="${sgImg(it.img)}" alt="">`; el.remove(); sgSay(F+'_item'+(k+1)+'_ok'); n++; if(n===I.length) setTimeout(finish,900); return true; } }));
-      tjHint(root, ()=>stage.querySelector('.sg-it')); show(stage.querySelector('.sg-it'));
+      sgIdle(root, ()=>stage.querySelector('.sg-it')); show(stage.querySelector('.sg-it'));
     }
   }
   /* дорога: верблюд идёт по точкам карты */
@@ -12835,12 +12852,13 @@ function srgMount(){
     const step=()=>{ const r=R[st.r], rf=F+'_r'+(st.r+1); dots(); rq.innerHTML=`<h3 class="sg-q">${sgT(r.question)}${sgSpk(rf+'_q')}</h3>`;
       const keep=stage; const box=document.createElement('div'); rq.appendChild(box);
       const opts=r.options, mix=sgMix(opts.length, seed+st.r*13); box.className='sg-opts three'; box.innerHTML=mix.map(k=>optCard(opts[k],k)).join('');
-      sgSeq([[rf+'_q',null], ...mix.map(k=>[rf+'_opt'+(k+1), box.querySelector(`.sg-opt[data-k="${k}"]`)])]);
+      const seqO=()=>mix.map(k=>[rf+'_opt'+(k+1), box.querySelector(`.sg-opt[data-k="${k}"]`)]);
+      sgSeq([[rf+'_q',null], ...seqO()]);
       box.querySelectorAll('.sg-opt').forEach(el=>el.onclick=()=>{ if(box.dataset.done) return; sgStop(); if(+el.dataset.k!==r.correct) return wrong(el); box.dataset.done=1; el.classList.add('sg-ok');
         pts.push(r.point); pl.setAttribute('points', pts.map(p=>p.x+','+p.y).join(' ')); put(r.point);
         const lb=document.createElement('span'); lb.className='sg-lbl'; lb.style.left=r.point.x+'%'; lb.style.top=r.point.y+'%'; lb.innerHTML=sgT(typeof opts[r.correct]==='string'?opts[r.correct]:opts[r.correct].text); map.appendChild(lb);
         good(r.explain, rf+'_ok', ()=>{ st.r++; if(st.r>=R.length) return finish(); step(); }); });
-      tjHint(root, ()=>box.dataset.done?null:box.querySelector(`[data-k="${r.correct}"]`)); show(box,true); };
+      sgIdle(root, ()=>box.dataset.done?null:box.querySelector(`[data-k="${r.correct}"]`), {replay:()=>sgSeq(seqO())}); };
     step(); }
   sgIntroOn=true; sgSay(F+'_intro', ()=>{ sgIntroOn=false; if(sgQ){ const q=sgQ; sgQ=null; sgSeq(q[0],q[1]); } });
   if(G.type==='route') route(); else if(['memory','order','baskets','place','pairs'].includes(G.type)) whole(); else round();
