@@ -1,4 +1,270 @@
 {
- "chars": 0,
- "rep": []
+ "chars": 2679,
+ "rep": [
+  {
+   "file": "L07_learned.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L07_G3_intro.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L12_G1_card3_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L13_learned.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L13_G2_r1_opt1.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L13_G2_r1_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L13_G3_outro.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L14_learned.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L14_G1_card4_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L15_learned.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L15_G1_card4.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L15_G2_card2_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L15_G3_r2_opt1.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L15_G3_r2_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L15_G3_r3_opt1.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L15_G3_r3_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L16_G1_card3.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L16_G2_r2_opt1.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L16_G2_r2_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L21_learned.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L21_G2_r4_say.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L21_G2_r4_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L24_learned.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L24_G1_card1_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L24_G1_card4_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L24_G2_r1_say.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L24_G2_r1_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L24_G3_r1_q.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L24_G3_r1_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L24_G3_r3_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L25_learned.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L25_G2_r1_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L26_G2_card2_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L28_G1_card1.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L28_G2_r2_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L30_learned.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L30_G1_r4_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L30_G2_r1_opt1.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L30_G2_r1_ok.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L30_G2_r2_q.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L30_G2_r3_q.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "var_amin1.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "var_amin2.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "var_hamd1.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "var_hamd2.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "var_subh1.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "var_subh2.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "var_astg1.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "var_astg2.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "var_abu1.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "var_abu2.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "var_ibr1.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "var_ibr2.mp3",
+   "ok": true,
+   "msg": ""
+  }
+ ]
 }
