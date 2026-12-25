@@ -11,7 +11,7 @@ for (const it of J.items) {
   if (fs.existsSync(out)) continue;
   const body = {
     model: J.model || 'speech-2.8-hd', text: it.text, stream: false, output_format: 'hex',
-    language_boost: 'Russian',
+    language_boost: it.lang || 'Russian',
     voice_setting: { voice_id: J.voices[it.voice], speed: it.speed ?? J.speed ?? 1, vol: 1, pitch: 0, ...(it.emotion ? { emotion: it.emotion } : {}) },
     audio_setting: { sample_rate: 32000, bitrate: 128000, format: 'mp3', channel: 1 }
   };

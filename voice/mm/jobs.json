@@ -4475,27 +4475,44 @@
    "orig": "Смеётся над другими"
   },
   {
-   "file": "var_astg3.mp3",
+   "file": "var_ar1.mp3",
    "voice": "husna",
-   "text": "Астагхфирулла́х",
-   "orig": "Астагхфирулла́х"
+   "text": "أَسْتَغْفِرُ اللّٰه",
+   "orig": "أَسْتَغْفِرُ اللّٰه",
+   "lang": "Arabic"
   },
   {
-   "file": "var_astg4.mp3",
+   "file": "var_ar2.mp3",
    "voice": "husna",
-   "text": "Астарфирулла́х",
-   "orig": "Астарфирулла́х"
+   "text": "أستغفر الله",
+   "orig": "أستغفر الله",
+   "lang": "Arabic"
   },
   {
-   "file": "var_astg5.mp3",
+   "file": "var_ar3.mp3",
    "voice": "husna",
-   "text": "Астагъфирулла́х",
-   "orig": "Астагъфирулла́х"
+   "text": "أَسْتَغْفِرُ اللّٰهَ",
+   "orig": "أَسْتَغْفِرُ اللّٰهَ",
+   "lang": "auto"
+  },
+  {
+   "file": "part_L28_a.mp3",
+   "voice": "husna",
+   "text": "Молодец! Если сделал плохое, скажи",
+   "orig": "Молодец! Если сделал плохое, скажи",
+   "lang": "Russian"
+  },
+  {
+   "file": "part_L28_b.mp3",
+   "voice": "husna",
+   "text": "и попроси прощения.",
+   "orig": "и попроси прощения.",
+   "lang": "Russian"
   }
  ],
  "qc_lessons": [
   99,
   99
  ],
- "rev": 6
+ "rev": 7
 }
