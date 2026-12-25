@@ -1,0 +1,23 @@
+# Проверка: распознаём речь и ищем длинные паузы внутри фраз
+import json,os,re,subprocess,difflib
+from faster_whisper import WhisperModel
+J=json.load(open('voice/mm/jobs.json'))
+m=WhisperModel('medium',device='cpu',compute_type='int8')
+def norm(s):
+    s=s.replace('\u0301','').lower().replace('ё','е')
+    return re.sub(r'[^а-яa-z0-9 ]+',' ',s).split()
+out=[]
+for it in J['items']:
+    f='voice/mm/out/'+it['file']
+    if not os.path.exists(f): continue
+    segs,_=m.transcribe(f,language='ru',beam_size=5,initial_prompt='Аллах, Мухаммад, Пророк, Кааба, Мекка, Халима, Замзам, Джибриль')
+    heard=' '.join(s.text for s in segs).strip()
+    a=norm(it['text']); b=norm(heard)
+    r=difflib.SequenceMatcher(None,a,b).ratio()
+    sd=subprocess.run(['ffmpeg','-i',f,'-af','silencedetect=n=-40dB:d=0.4','-f','null','-'],capture_output=True,text=True).stderr
+    dur=float(re.search(r'Duration: (\d+):(\d+):([\d.]+)',sd).groups()[2])
+    st=[float(x) for x in re.findall(r'silence_start: ([\d.]+)',sd)]; en=[float(x) for x in re.findall(r'silence_end: ([\d.]+) \| silence_duration: ([\d.]+)',sd) and [y[0] for y in re.findall(r'silence_end: ([\d.]+) \| silence_duration: ([\d.]+)',sd)]]
+    pauses=[(round(s,2),round(e-s,2)) for s,e in zip(st,en) if s>0.15 and e<dur-0.15]
+    out.append({'file':it['file'],'ratio':round(r,3),'heard':heard,'pauses':pauses,'dur':dur})
+    print(it['file'],round(r,2),pauses)
+json.dump(out,open('voice/mm/qc.json','w'),ensure_ascii=False,indent=1)
