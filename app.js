@@ -12740,7 +12740,7 @@ function srgMount(){
   const optCard=(o,k,extra='')=>{ const t=typeof o==='string'?{text:o}:o; return `<button type="button" class="sg-opt${t.img?'':' txt'}" data-k="${k}" ${extra}>${t.img?`<img src="${sgImg(t.img)}" alt="" draggable="false">`:''}${t.text?`<span>${sgT(t.text)}</span>`:''}</button>`; };
   /* выбор из вариантов (викторина, слова, чьи слова, звук, посчитай, дорога) */
   const choose=(opts, right, rf, ok, cls='', qf=null, optf='_opt')=>{ const mix=shuffle([...Array(opts.length).keys()]);   // верный ответ каждый раз в другом месте
-    const box=document.createElement('div'); box.className='sg-opts '+cls; box.innerHTML=mix.map(k=>optCard(opts[k],k)).join(''); stage.appendChild(box);
+    const box=document.createElement('div'); box.className='sg-opts n'+opts.length+' '+cls; box.innerHTML=mix.map(k=>optCard(opts[k],k)).join(''); stage.appendChild(box);
     const seqO=()=>mix.map(k=>[rf+optf+(k+1), box.querySelector(`.sg-opt[data-k="${k}"]`)]);
     sgSeq([...(qf?[[qf,null]]:[]), ...seqO()]);
     box.querySelectorAll('.sg-opt').forEach(el=>el.onclick=()=>{ if(box.dataset.done) return; const k=+el.dataset.k; sgStop();
@@ -12763,7 +12763,7 @@ function srgMount(){
       break; }
     case 'odd': {
       stage.insertAdjacentHTML('beforeend', `<h3 class="sg-q">${sgT(r.question||'Что лишнее?')}${sgSpk(rf+'_q')}</h3>`);
-      const mix=shuffle(r.options.map((_,k)=>k)); const box=document.createElement('div'); box.className='sg-opts four'; box.innerHTML=mix.map(k=>optCard({img:r.options[k]},k)).join(''); stage.appendChild(box);
+      const mix=shuffle(r.options.map((_,k)=>k)); const box=document.createElement('div'); box.className='sg-opts four n'+r.options.length; box.innerHTML=mix.map(k=>optCard({img:r.options[k]},k)).join(''); stage.appendChild(box);
       const seqO=()=>mix.map(k=>[rf+'_opt'+(k+1), box.querySelector(`.sg-opt[data-k="${k}"]`)]);
       sgSeq([[rf+'_q',null], ...seqO()]);
       box.querySelectorAll('.sg-opt').forEach(el=>el.onclick=()=>{ if(box.dataset.done) return; sgStop(); if(+el.dataset.k===r.correct){ box.dataset.done=1; el.classList.add('sg-away'); good(r.explain, rf+'_ok', nextRound); } else wrong(el); });
@@ -12778,7 +12778,7 @@ function srgMount(){
           choose(r.options.map(o=>({img:o})), right, rf, ()=>{ c.classList.remove('q'); c.innerHTML=`<img src="${sgImg(r.shown[r.missing])}" alt="">`; good(r.explain, rf+'_ok', nextRound); }, 'three', 'common_missing_find'); }, 700); }, 5000);
       break; }
     case 'mistake': {
-      stage.insertAdjacentHTML('beforeend', `<div class="sg-hasan"><img src="${R4SRC('img/rd3/b/kid.webp')}" alt="Хасан" draggable="false"><div class="sg-bub"><small>Хасан говорит:</small><p>${sgT(r.statement)}</p>${sgSpk(rf+'_say')}</div></div>
+      stage.insertAdjacentHTML('beforeend', `<div class="sg-hasan"><img src="${R4SRC('img/sg-hasan.webp')}" alt="Хасан" draggable="false"><div class="sg-bub"><small>Хасан говорит:</small><p>${sgT(r.statement)}</p>${sgSpk(rf+'_say')}</div></div>
         <div class="sg-tf"><button type="button" class="sg-opt yes" data-v="1"><span>✓ Верно</span></button><button type="button" class="sg-opt err" data-v="0"><span>✗ Ошибка</span></button></div>`);
       const tf=stage.querySelector('.sg-tf'); const seqT=()=>[['',tf.querySelector('[data-v="1"]')],['',tf.querySelector('[data-v="0"]')]];
       sgSeq([[rf+'_say',null], ...seqT()]);
@@ -12851,7 +12851,7 @@ function srgMount(){
     put(R[0].point);
     const step=()=>{ const r=R[st.r], rf=F+'_r'+(st.r+1); dots(); rq.innerHTML=`<h3 class="sg-q">${sgT(r.question)}${sgSpk(rf+'_q')}</h3>`;
       const keep=stage; const box=document.createElement('div'); rq.appendChild(box);
-      const opts=r.options, mix=sgMix(opts.length, seed+st.r*13); box.className='sg-opts three'; box.innerHTML=mix.map(k=>optCard(opts[k],k)).join('');
+      const opts=r.options, mix=sgMix(opts.length, seed+st.r*13); box.className='sg-opts three n'+opts.length; box.innerHTML=mix.map(k=>optCard(opts[k],k)).join('');
       const seqO=()=>mix.map(k=>[rf+'_opt'+(k+1), box.querySelector(`.sg-opt[data-k="${k}"]`)]);
       sgSeq([[rf+'_q',null], ...seqO()]);
       box.querySelectorAll('.sg-opt').forEach(el=>el.onclick=()=>{ if(box.dataset.done) return; sgStop(); if(+el.dataset.k!==r.correct) return wrong(el); box.dataset.done=1; el.classList.add('sg-ok');
