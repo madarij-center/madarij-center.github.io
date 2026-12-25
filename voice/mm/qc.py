@@ -7,7 +7,10 @@ def norm(s):
     s=s.replace('\u0301','').lower().replace('ё','е')
     return re.sub(r'[^а-яa-z0-9 ]+',' ',s).split()
 out=[]
-for it in J['items']:
+lo,hi=J.get('qc_lessons',[0,99])
+def les(f):
+    m=re.match(r'L(\d+)_',f); return int(m.group(1)) if m else 0
+for it in [i for i in J['items'] if lo<=les(i['file'])<=hi]:
     f='voice/mm/out/'+it['file']
     if not os.path.exists(f): continue
     segs,_=m.transcribe(f,language='ru',beam_size=5,word_timestamps=True,initial_prompt='Аллах, Мухаммад, Пророк, Кааба, Мекка, Халима, Замзам, Джибриль')
@@ -23,4 +26,4 @@ for it in J['items']:
     pauses=[(round(s,2),round(e-s,2)) for s,e in zip(st,en) if s>0.15 and e<dur-0.15]
     out.append({'file':it['file'],'ratio':round(r,3),'heard':heard,'pauses':pauses,'gaps':gaps,'dur':dur})
     print(it['file'],round(r,2),gaps)
-json.dump(out,open('voice/mm/qc.json','w'),ensure_ascii=False,indent=1)
+json.dump(out,open(f'voice/mm/qc-{lo}-{hi}.json','w'),ensure_ascii=False,indent=1)
