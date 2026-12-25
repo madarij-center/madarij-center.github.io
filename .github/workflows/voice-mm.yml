@@ -18,11 +18,14 @@ jobs:
         env:
           MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
         run: node voice/mm/gen.mjs 2>&1 | tee voice/mm/last-run.log
+      - uses: actions/setup-python@v5
+        if: always()
+        with: { python-version: '3.11' }
       - name: Проверка (распознавание речи и паузы)
         if: always()
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q faster-whisper
+          pip install -q 'faster-whisper==1.1.1' 'av==12.3.0'
           python3 voice/mm/qc.py 2>&1 | tail -150 | tee voice/mm/qc.log
       - name: Сохраняем
         if: always()
