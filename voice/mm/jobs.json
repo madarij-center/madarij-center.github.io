@@ -1,7 +1,8 @@
 {
  "model": "speech-2.8-hd",
  "voices": {
-  "husna": "moss_audio_c97e9e22-f49e-11f1-8357-5632aaa7ed7a"
+  "husna": "moss_audio_c97e9e22-f49e-11f1-8357-5632aaa7ed7a",
+  "hasan": "moss_audio_574a5344-0141-11f2-b727-fa89684b141f"
  },
  "items": [
   {
@@ -4508,6 +4509,84 @@
    "text": "и попроси прощения.",
    "orig": "и попроси прощения.",
    "lang": "Russian"
+  },
+  {
+   "file": "multik_test_01_hasan.mp3",
+   "voice": "hasan",
+   "text": "Ассаля́му але́йкум, Ху́сна!",
+   "orig": "Ассаля́му але́йкум, Ху́сна!",
+   "emotion": "happy"
+  },
+  {
+   "file": "multik_test_02_husna.mp3",
+   "voice": "husna",
+   "text": "Ва але́йкум ассаля́м! Ассаля́му але́йкум, ребята! Я Ху́сна.",
+   "orig": "Ва але́йкум ассаля́м! Ассаля́му але́йкум, ребята! Я Ху́сна.",
+   "emotion": "happy"
+  },
+  {
+   "file": "multik_test_03_hasan.mp3",
+   "voice": "hasan",
+   "text": "А я Ха́сан! Мы брат и сестра.",
+   "orig": "А я Ха́сан! Мы брат и сестра.",
+   "emotion": "happy"
+  },
+  {
+   "file": "multik_test_04_hasan.mp3",
+   "voice": "hasan",
+   "text": "Ой, какая большая книга! Что это?",
+   "orig": "Ой, какая большая книга! Что это?",
+   "emotion": "surprised"
+  },
+  {
+   "file": "multik_test_05_husna.mp3",
+   "voice": "husna",
+   "text": "Это книга о си́ре.",
+   "orig": "Это книга о си́ре."
+  },
+  {
+   "file": "multik_test_06_hasan.mp3",
+   "voice": "hasan",
+   "text": "Си́ра? А что такое си́ра?",
+   "orig": "Си́ра? А что такое си́ра?"
+  },
+  {
+   "file": "multik_test_07_husna.mp3",
+   "voice": "husna",
+   "text": "Си́ра — это рассказ про нашего Пророка Муха́ммада, мир ему и благословение Алла́ха. Как он жил. Он самый лучший человек.",
+   "orig": "Си́ра — это рассказ про нашего Пророка Муха́ммада, мир ему и благословение Алла́ха. Как он жил. Он самый лучший человек."
+  },
+  {
+   "file": "multik_test_08_hasan.mp3",
+   "voice": "hasan",
+   "text": "А зачем нам про него знать?",
+   "orig": "А зачем нам про него знать?"
+  },
+  {
+   "file": "multik_test_09_husna.mp3",
+   "voice": "husna",
+   "text": "Ха́сан, ты любишь маму?",
+   "orig": "Ха́сан, ты любишь маму?"
+  },
+  {
+   "file": "multik_test_10_hasan.mp3",
+   "voice": "hasan",
+   "text": "Очень!",
+   "orig": "Очень!",
+   "emotion": "happy"
+  },
+  {
+   "file": "multik_test_11_husna.mp3",
+   "voice": "husna",
+   "text": "А ты её знаешь?",
+   "orig": "А ты её знаешь?"
+  },
+  {
+   "file": "multik_test_12_hasan.mp3",
+   "voice": "hasan",
+   "text": "Конечно знаю!",
+   "orig": "Конечно знаю!",
+   "emotion": "happy"
   }
  ],
  "qc_lessons": [
