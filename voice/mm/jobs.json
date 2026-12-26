@@ -4627,6 +4627,60 @@
    "orig": "А ты её знаешь?",
    "emotion": "happy",
    "speed": 1.05
+  },
+  {
+   "file": "multik_test_v2_01_hasan.mp3",
+   "voice": "hasan",
+   "text": "Ассаля́му але́йкум, Ху́сна!",
+   "orig": "Ассаля́му але́йкум, Ху́сна!",
+   "emotion": "happy",
+   "speed": 1.07
+  },
+  {
+   "file": "multik_test_v2_03_hasan.mp3",
+   "voice": "hasan",
+   "text": "А я Ха́сан! Мы брат и сестра.",
+   "orig": "А я Ха́сан! Мы брат и сестра.",
+   "emotion": "happy",
+   "speed": 1.07
+  },
+  {
+   "file": "multik_test_v2_04_hasan.mp3",
+   "voice": "hasan",
+   "text": "Ой, какая большая книга! Что это?",
+   "orig": "Ой, какая большая книга! Что это?",
+   "emotion": "surprised",
+   "speed": 1.07
+  },
+  {
+   "file": "multik_test_v2_06_hasan.mp3",
+   "voice": "hasan",
+   "text": "Си́ра? А что такое си́ра?",
+   "orig": "Си́ра? А что такое си́ра?",
+   "speed": 1.07
+  },
+  {
+   "file": "multik_test_v2_08_hasan.mp3",
+   "voice": "hasan",
+   "text": "А зачем нам про него знать?",
+   "orig": "А зачем нам про него знать?",
+   "speed": 1.07
+  },
+  {
+   "file": "multik_test_v2_10_hasan.mp3",
+   "voice": "hasan",
+   "text": "Очень!",
+   "orig": "Очень!",
+   "emotion": "happy",
+   "speed": 1.07
+  },
+  {
+   "file": "multik_test_v2_12_hasan.mp3",
+   "voice": "hasan",
+   "text": "Конечно знаю!",
+   "orig": "Конечно знаю!",
+   "emotion": "happy",
+   "speed": 1.07
   }
  ],
  "qc_lessons": [
