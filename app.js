@@ -9085,7 +9085,7 @@ function viewTeacher(){
   } else if(S.teacherTab==='courses'){
     body = tCourses();
   } else if(S.teacherTab==='recs'){
-    body = recsView(my.map(c=>c.id)).replace('<small>Таджвид</small><h1>Записи чтения</h1>','<small>Работы учениц</small><h1>Хранилище</h1>').replace('Ученицы читают слоги вслух в уроках.','Здесь собираются работы учениц: записи чтения вслух из уроков.');
+    body = hwView(my.map(c=>c.id)) + '<div class="hw-sep"></div>' + recsView(my.map(c=>c.id)).replace('<small>Таджвид</small><h1>Записи чтения</h1>','<small>Работы учениц</small><h1>Хранилище</h1>').replace('Ученицы читают слоги вслух в уроках.','Здесь собираются работы учениц: записи чтения вслух из уроков.');
   } else if(S.teacherTab==='journal'){
     body = `<div class="main-head"><div class="t"><small>Учёба</small><h1>Журнал посещения</h1><p>Отмечайте, кто был на уроке и кто сдал домашнее задание. Ученицы видят свои итоги в личном кабинете.</p></div></div>` + journalView(myLessons, true);
   } else {
@@ -9156,7 +9156,7 @@ function recsView(classIds){
       </section>`; }).join('')}</div>`
       : `<div class="box empty">${f==='new'?'Новых записей нет. Когда ученица прочитает слоги в уроке, запись появится здесь.':'Здесь пока пусто.'}</div>`}`;
 }
-function adRecs(){ return recsView(null); }
+function adRecs(){ return hwView(null) + '<div class="hw-sep"></div>' + recsView(null); }
 async function recSave(r, patch){
   Object.assign(r, patch);
   if(S.viewAs){ toast('Пробный режим: не сохраняется'); render(); return; }
@@ -10185,6 +10185,111 @@ const M2I = (()=>{ const s=(d,w=2)=>`<svg viewBox="0 0 24 24" aria-hidden="true"
 const MONTHS_N = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 function m2SubjIc(nm){ return /араб/i.test(nm) ? ['dad','<b lang="ar">ض</b>'] : /основ|акыд|таух/i.test(nm) ? ['mosque',M2I.mosque] : /фикх/i.test(nm) ? ['drop',M2I.drop] : /адаб/i.test(nm) ? ['sprout',M2I.sprout] : ['book',M2I.book]; }
 function m2NextLesson(me, c, x){ for(let q=0;q<5;q++){ const C=contentFor(c.id,q,x.id); if(C&&C.levels){ const l=C.levels.find(l=>!(DB.progress[me.id]||{})[l.id]); if(l) return l; } } return null; }
+
+/* =========================================================================
+   ДОМАШНИЕ РАБОТЫ (26.12): ученица сдаёт фото тетради или файл, учитель смотрит и отвечает
+   ========================================================================= */
+DB.homework = [];
+let hwLoaded = 0, hwDemoDone = false;
+function hwDemo(){ if(LIVE || hwDemoDone) return; hwDemoDone = true;
+  const c=(DB.classes||[]).find(x=>x.dep==='m' && x.n===2); if(!c) return; const st=(DB.users||[]).filter(u=>u.classId===c.id && u.role==='student');
+  if(!st.length) return; const sn=subjOf(st[0], c.id).map(s=>s.name); const s1=sn.find(x=>/Фикх/.test(x))||sn[0]||'Фикх', s2=sn.find(x=>x!==s1)||s1;
+  st.slice(0,2).forEach((u,i)=>DB.homework.push(
+    { id:'hw'+i+'a', student_id:u.id, class_id:c.id, subject:s1, lesson:'Урок 3 · Омовение', note:'Выписала порядок омовения в тетрадь', files:[{path:'',name:'тетрадь.jpg',type:'image/jpeg',url:'img/m2/rehal.webp'}], status:'new', reply:'', created_at:daysAgo(i) },
+    { id:'hw'+i+'b', student_id:u.id, class_id:c.id, subject:s2, lesson:'Урок 2', note:'', files:[{path:'',name:'прописи.jpg',type:'image/jpeg',url:'img/m2/flower.webp'}], status:'ok', reply:'Ма ша Аллах, очень аккуратно!', created_at:daysAgo(3+i) }));
+}
+async function hwLoad(force){
+  if(!LIVE || !SNAP) return; if(!force && Date.now()-hwLoaded<30000) return;
+  try{ DB.homework = await SB.getAll('homework','id,student_id,class_id,subject,lesson,note,files,status,reply,created_at,reviewed_at','created_at'); hwLoaded=Date.now(); render(); }
+  catch(e){ if(!/does not exist|42P01/.test(e.message||'')) toast('Не получилось загрузить домашние работы. Проверьте интернет.'); hwLoaded=Date.now(); }
+}
+const HW_ST = { new:['Отправлено','info'], ok:['Принято','good'], redo:['Доработать','warn'] };
+function hwPill(h){ const [t,k]=HW_ST[h.status]||HW_ST.new; return `<span class="pill ${k}">${t}</span>`; }
+function hwMine(sid){ hwDemo(); return DB.homework.filter(h=>h.student_id===sid).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))); }
+/* сжимаем фото с телефона, чтобы быстро уходило и не занимало место */
+async function hwShrink(f){
+  if(!/^image\/(jpe?g|png|webp|heic|heif)/i.test(f.type) || f.size<900e3) return f;
+  try{ const bmp=await createImageBitmap(f); const s=Math.min(1,1800/Math.max(bmp.width,bmp.height)); const cv=document.createElement('canvas'); cv.width=Math.round(bmp.width*s); cv.height=Math.round(bmp.height*s);
+    cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height); const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85)); return b ? new File([b], f.name.replace(/\.\w+$/,'')+'.jpg', {type:'image/jpeg'}) : f; }
+  catch(_){ return f; } }
+function hwModal(me, c, pre){
+  const subs=subjOf(me, c.id); pre=pre||{};
+  const opts=subs.map(s=>`<option${s.name===pre.subject?' selected':''}>${esc(s.name)}</option>`).join('');
+  openModal(`<div class="modal hw-modal" role="dialog" aria-label="Сдать работу"><div><h2>Сдать работу</h2><p class="sub">Сфотографируй тетрадь или прикрепи файл. Учитель посмотрит и ответит здесь же.</p></div>
+    <div class="field"><label for="hw-subj">Предмет</label><select class="input" id="hw-subj">${opts}</select></div>
+    <div class="field"><label for="hw-les">Какое задание</label><input class="input" id="hw-les" maxlength="120" value="${esc(pre.lesson||'')}" placeholder="Например: урок 3, выписать порядок омовения"></div>
+    <div class="field"><label>Работа</label>
+      <input type="file" id="hw-file" accept="image/*,application/pdf,audio/*" multiple hidden>
+      <div class="hw-pick-row"><button type="button" class="btn btn-soft hw-pick" data-hw="camera">${ICON.camera||''}Сфотографировать</button><button type="button" class="btn btn-soft hw-pick" data-hw="file">Выбрать файл</button></div>
+      <div class="hw-files" id="hw-files"><p class="hint">Можно до 5 файлов: фото, PDF или запись голоса.</p></div></div>
+    <div class="field"><label for="hw-note">Комментарий для учителя <span class="hint">(необязательно)</span></label><textarea class="input" id="hw-note" rows="2" maxlength="600"></textarea></div>
+    <div class="modal-foot"><button class="btn btn-soft" data-act="modal-close">Отмена</button><button class="btn btn-primary" id="hw-send" disabled>Отправить</button></div></div>`);
+  const inp=$('#hw-file'), list=$('#hw-files'), send=$('#hw-send'); let files=[];
+  const draw=()=>{ list.innerHTML = files.length ? files.map((f,i)=>`<div class="hw-f">${/^image\//.test(f.type)?`<img src="${URL.createObjectURL(f)}" alt="">`:`<span class="hw-ic">${/pdf/.test(f.type)?'PDF':'♪'}</span>`}<span>${esc(f.name)}</span><button type="button" class="icon-btn" data-i="${i}" aria-label="Убрать файл">${ICON.x}</button></div>`).join('') : '<p class="hint">Можно до 5 файлов: фото, PDF или запись голоса.</p>';
+    list.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ files.splice(+b.dataset.i,1); draw(); }); send.disabled=!files.length; };
+  document.querySelectorAll('.hw-pick').forEach(b=>b.onclick=()=>{ if(b.dataset.hw==='camera'){ inp.setAttribute('capture','environment'); inp.accept='image/*'; } else { inp.removeAttribute('capture'); inp.accept='image/*,application/pdf,audio/*'; } inp.click(); });
+  inp.onchange=()=>{ for(const f of inp.files){ if(files.length>=5) break; if(f.size>20e6){ toast(`«${f.name}» больше 20 МБ`); continue; } files.push(f); } inp.value=''; draw(); };
+  send.onclick=async()=>{ const subject=$('#hw-subj').value, lesson=$('#hw-les').value.trim(), note=$('#hw-note').value.trim();
+    if(S.viewAs){ toast('Пробный режим: работа не отправляется'); closeModal(); return; }
+    send.disabled=true; send.textContent='Отправляю…';
+    try{ const out=[];
+      for(let i=0;i<files.length;i++){ const f=await hwShrink(files[i]); const ext=(f.name.match(/\.(\w{2,5})$/)||[,'bin'])[1].toLowerCase();
+        if(LIVE){ const path=`${me.id}/${Date.now()}-${i}.${ext}`; await SB.upload('homework', path, f); out.push({path, name:f.name, type:f.type, size:f.size}); }
+        else out.push({path:'', name:f.name, type:f.type, url:URL.createObjectURL(f)});
+        if(files.length>1) send.textContent=`Отправляю… ${Math.round((i+1)/files.length*100)}%`; }
+      const row={ student_id:me.id, class_id:c.id, subject, lesson, note, files:out };
+      if(LIVE){ await SB.ensure(); const r=await SB.req('/rest/v1/homework',{method:'POST',headers:{Prefer:'return=representation'},body:row}); DB.homework.unshift(r[0]); }
+      else DB.homework.unshift({ id:'hw'+Date.now(), ...row, status:'new', reply:'', created_at:new Date().toISOString() });
+      closeModal(); render(); toast('Работа отправлена учителю');
+    }catch(e){ send.disabled=false; send.textContent='Отправить'; toast(/42P01|does not exist|Bucket not found/i.test(e.message||'') ? 'Сдача работ ещё не включена. Сообщите администратору.' : 'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.'); }
+  };
+}
+async function hwFileUrl(f){ if(f.url) return f.url; const d=await SB.req(`/storage/v1/object/sign/homework/${f.path}`,{method:'POST',body:{expiresIn:3600}}); return SB.url+'/storage/v1'+(d.signedURL||d.signedUrl); }
+async function hwOpen(h, i){ const f=(h.files||[])[i]; if(!f) return;
+  try{ const u=await hwFileUrl(f);
+    if(/^image\//.test(f.type)) openModal(`<div class="modal hw-view"><div class="m-h"><h2>${esc(f.name)}</h2><button type="button" class="icon-btn" data-act="modal-close" aria-label="Закрыть">${ICON.x}</button></div><img src="${u}" alt="${esc(f.name)}"><div class="modal-foot"><a class="btn btn-soft" href="${u}" target="_blank" rel="noopener">Открыть отдельно</a></div></div>`);
+    else window.open(u,'_blank','noopener'); }
+  catch(e){ toast('Не получилось открыть файл'); } }
+function hwView(classIds){
+  hwDemo(); if(LIVE && !hwLoaded) setTimeout(()=>hwLoad(), 0);
+  const L=DB.homework.filter(h=>!classIds || classIds.includes(h.class_id));
+  const f=S.hwFilter||'new'; const cnt=L.filter(h=>h.status==='new').length;
+  const shown=L.filter(h=> f==='all'?true : f==='new'?h.status==='new' : h.status!=='new').sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+  const seg=[['new',`Новые${cnt?` (${cnt})`:''}`],['done','Проверенные'],['all','Все']].map(([k,n])=>`<button aria-pressed="${f===k}" data-act="hw-f" data-id="${k}">${n}</button>`).join('');
+  const ro=!!S.viewAs && !sandboxTeacher();
+  return `<div class="main-head"><div class="t"><small>Работы учениц</small><h1>Домашние работы</h1><p>Ученицы сдают фото тетради или файл. Посмотрите, напишите пару слов и примите работу или попросите доработать. Ученица и родитель увидят ответ в кабинете.</p></div>
+    ${LIVE?`<div class="actions"><button class="btn btn-soft btn-sm" data-act="hw-reload">Обновить</button></div>`:''}</div>
+    <div class="toolbar"><div class="seg" role="group" aria-label="Фильтр домашних работ">${seg}</div></div>
+    ${shown.length?`<div class="rec-list hw-list">${shown.map(h=>{ const st=user(h.student_id); const c=cls(h.class_id);
+      const fl=(h.files||[]).map((x,i)=>`<button type="button" class="hw-fb" data-act="hw-open" data-id="${h.id}" data-i="${i}">${/^image\//.test(x.type)?'🖼':/pdf/.test(x.type)?'PDF':'♪'} ${esc(x.name)}</button>`).join('');
+      return `<section class="box rec-card hw-card" data-id="${h.id}">
+        <div class="rec-h">${st?avatar(st):''}<div><b>${esc(st?st.name:'Ученица')}</b><span>${esc(c?className(c):'')} · ${esc(h.subject||'')}${h.lesson?' · '+esc(h.lesson):''} · ${esc(ago(h.created_at))}</span></div>${hwPill(h)}</div>
+        ${h.note?`<p class="hw-note">«${esc(h.note)}»</p>`:''}
+        <div class="hw-fl">${fl}</div>
+        <div class="rec-f hw-f2"><input class="input" id="hw-r-${h.id}" maxlength="400" placeholder="Ответ ученице (необязательно)" value="${esc(h.reply||'')}" ${ro?'disabled':''}>
+          <button class="btn btn-soft btn-sm" data-act="hw-redo" data-id="${h.id}" ${ro?'disabled':''}>Доработать</button>
+          <button class="btn btn-primary btn-sm" data-act="hw-ok" data-id="${h.id}" ${ro?'disabled':''}>${ICON.check} Принять</button></div>
+      </section>`; }).join('')}</div>` : `<div class="box empty">${f==='new'?'Новых работ нет. Когда ученица сдаст домашнюю работу, она появится здесь.':'Здесь пока пусто.'}</div>`}`;
+}
+async function hwSave(h, patch){
+  Object.assign(h, patch);
+  if(S.viewAs){ toast('Пробный режим: не сохраняется'); render(); return; }
+  if(!LIVE){ render(); toast(patch.status==='ok'?'Работа принята':'Ученица увидит: доработать'); return; }
+  try{ await SB.req(`/rest/v1/homework?id=eq.${encodeURIComponent(h.id)}`,{method:'PATCH',body:{...patch, reviewed_by:realMe().email, reviewed_at:new Date().toISOString()},headers:{Prefer:'return=minimal'}});
+    render(); toast(patch.status==='ok'?'Работа принята':'Ученица увидит: доработать'); }
+  catch(e){ toast('Не сохранилось. Проверьте интернет.'); }
+}
+document.addEventListener('click', e=>{
+  const el=e.target.closest('[data-act^="hw-"]'); if(!el) return;
+  const a=el.dataset.act;
+  if(a==='hw-new'){ const me=actor(); const c=me&&cls(me.classId); if(me&&c) hwModal(me,c,{subject:el.dataset.s||'', lesson:el.dataset.l||''}); return; }
+  if(a==='hw-f'){ S.hwFilter=el.dataset.id; render(); return; }
+  if(a==='hw-reload'){ hwLoad(true); return; }
+  const h=DB.homework.find(x=>x.id===el.dataset.id); if(!h) return;
+  if(a==='hw-open') hwOpen(h, +el.dataset.i);
+  if(a==='hw-ok'||a==='hw-redo'){ const r=($('#hw-r-'+h.id)||{}).value||''; hwSave(h,{status:a==='hw-ok'?'ok':'redo', reply:r.trim()}); }
+});
+
 function viewHubM2(me, c){
   const first=(me.name||'').split(' ')[0];
   const subs=subjOf(me, c.id);
@@ -10225,7 +10330,12 @@ function viewHubM2(me, c){
       <button type="button" class="m2-btn" ${sid(nx.e)?`data-act="hub-subj" data-id="${sid(nx.e)}"`:goNext}>Перейти к уроку <span class="m2-bi">${M2I.go}</span></button></div></div>` : `<p class="m2-empty">Уроков в расписании пока нет</p><button type="button" class="m2-btn" ${goNext}>Мои уроки <span class="m2-bi">${M2I.go}</span></button>`);
   const cCal = card('m2-cal', M2I.cal, monLbl, `<div class="m2-week">${calDays}</div>`, `<span class="m2-wnav"><button type="button" data-m2w="-1" aria-label="Прошлая неделя">${M2I.left}</button><button type="button" data-m2w="1" aria-label="Следующая неделя">${M2I.right}</button></span>`);
   const cSch = card('m2-sch', M2I.clock, 'Расписание', `<small class="m2-sub">${selD===TODAY_ISO?'Сегодня':fmtDay(selD)}</small>${dayRows(selD)}`);
-  const cHw = card('m2-hwc', M2I.hw, 'Домашние задания', `${hwRows}<button type="button" class="m2-btn m2-send" ${goNext}><span class="m2-up">${M2I.up}</span>Сдать работу</button>`);
+  if(LIVE && !hwLoaded) setTimeout(()=>hwLoad(),0);
+  const myHw=hwMine(me.id).slice(0,3);
+  const hwMineRows = myHw.length ? `<div class="m2-hwmine"><b>Мои работы</b>${myHw.map(h=>`<div class="m2-hwm"><span>${esc(h.subject||'')}${h.lesson?` · ${esc(h.lesson)}`:''}${h.reply?`<small>Учитель: ${esc(h.reply)}</small>`:''}</span>${hwPill(h)}</div>`).join('')}</div>` : '';
+  const h0 = hw.find(h=>!h.ok)||hw[0]; const fromJ = h0 && /^задание/.test(h0.s||'');
+  const pre0 = h0 ? `data-s="${esc(fromJ?h0.t:(h0.s||h0.t))}" data-l="${esc(fromJ?h0.s:(h0.s?h0.t:''))}"` : '';
+  const cHw = card('m2-hwc', M2I.hw, 'Домашние задания', `${hwRows}${hwMineRows}<button type="button" class="m2-btn m2-send" data-act="hw-new" ${pre0}><span class="m2-up">${M2I.up}</span>Сдать работу</button>`);
   const cSubj = card('m2-subjc', M2I.layers, 'Мои предметы', `<div class="m2-subjs">${subjRows}</div>`);
   const cProg = card('m2-prog', M2I.bars, 'Мой прогресс', `<a class="m2-prog-in" href="#" data-rd="ach"><span class="m2-ring" style="--p:${pct}"><b class="tnum">${pct}%</b></span><img class="m2-flower" src="img/m2/flower.webp" alt="" draggable="false"><span class="m2-prog-t"><b>Мой прогресс</b><small>${pct>=50?'Ты уже прошла большую часть!':pct?'Хорошее начало, продолжай!':'Начни первый урок — и здесь появится прогресс'}</small><i class="m2-pbar"><i style="width:${pct}%"></i></i></span></a>`);
   const cAnn = card('m2-ann', M2I.news, 'Объявления', `<a class="m2-ann-in" href="#" data-rd="news">${annIc}<span>${n1?esc(n1.title):'Пока новых объявлений нет'}</span><span class="m2-chev">${M2I.chev}</span></a>`);
@@ -10586,7 +10696,7 @@ document.addEventListener('submit', e=>{
    ========================================================================= */
 const ADMIN_TABS_ALL = [
   ['overview','Обзор','home'],['students','Ученики','kids'],['teachers','Учителя','teacher'],
-  ['classes','Классы','arch'],['schedule','Расписание','layers'],['journal','Журнал','edit'],['quarters','Доступ','lock'],['news','Объявления','mail'],['site','Новости и статьи','globe'],['courses','Курсы','trophy'],['admins','Админы','shield']
+  ['classes','Классы','arch'],['schedule','Расписание','layers'],['journal','Журнал','edit'],['quarters','Доступ','lock'],['recs','Работы учениц','upload'],['news','Объявления','mail'],['site','Новости и статьи','globe'],['courses','Курсы','trophy'],['admins','Админы','shield']
 ];
 function viewAdmin(){
   const me = actor();
@@ -12187,6 +12297,8 @@ function tHomeJM(me, my, myLessons){
   const tm = (DB.tmaterials||[]).filter(m=>m.teacherId===me.id);
   const nots = [];
   if(rNew) nots.push(['#A84E32', `Новые записи чтения: ${rNew}`, 'сегодня', 'recs']);
+  hwDemo(); if(LIVE && !hwLoaded) setTimeout(()=>hwLoad(),0); const hwNew=(DB.homework||[]).filter(h=>h.status==='new' && my.some(c=>c.id===h.class_id)).length;
+  if(hwNew) nots.push(['#7E4E7B', `Новые домашние работы: ${hwNew}`, 'сегодня', 'recs']);
   (DB.news||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,3).forEach(n=>nots.push(['#6E7231', n.title, n.date?fmtDate(n.date):'', null]));
   if(r.unfilled.length) nots.push(['#D7AC61', `Не отмечено уроков в журнале: ${r.unfilled.length}`, 'за месяц', 'journal']);
   const badge = c => (c.dep==='s'?'Р':'М') + (String(className(c)).match(/\d/)||[''])[0];
