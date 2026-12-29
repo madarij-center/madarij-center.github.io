@@ -5385,11 +5385,109 @@
    "orig": "Мы отпра́вили тебя только в ка́честве ми́лости к мира́м.",
    "speed": 0.95,
    "emotion": "calm"
+  },
+  {
+   "file": "L01_m007d_husna.mp3",
+   "voice": "husna",
+   "text": "Си́ра — это рассказ про нашего Пророка Мухáммада, мир ему и благословение Алла́ха. Как он жил. Он самый лучший человек.",
+   "emotion": "happy",
+   "speed": 1.0
+  },
+  {
+   "file": "L01_m007e_husna.mp3",
+   "voice": "husna",
+   "text": "Си́ра — это рассказ про нашего Пророка МухА́ммада, мир ему и благословение Алла́ха. Как он жил. Он самый лучший человек.",
+   "emotion": "happy",
+   "speed": 1.0
+  },
+  {
+   "file": "L01_m036d_husna.mp3",
+   "voice": "husna",
+   "text": "Да. А последний пророк — это наш Пророк Мухáммад, мир ему и благословение Алла́ха.",
+   "emotion": "happy",
+   "speed": 1.0
+  },
+  {
+   "file": "L01_m036e_husna.mp3",
+   "voice": "husna",
+   "text": "Да. А последний пророк — это наш Пророк МухА́ммад, мир ему и благословение Алла́ха.",
+   "emotion": "happy",
+   "speed": 1.0
+  },
+  {
+   "file": "L01_m053d_husna.mp3",
+   "voice": "husna",
+   "text": "И Алла́х сказал: он будет с людьми, пока люди не скажут: «Ля иля́ха и́лля Лла́х».",
+   "emotion": "happy",
+   "speed": 1.0
+  },
+  {
+   "file": "L01_m053e_husna.mp3",
+   "voice": "husna",
+   "text": "И Алла́х сказал: он будет с людьми, пока люди не скажут: «Ля илЯ́ха И́лля ЛлА́х».",
+   "emotion": "happy",
+   "speed": 1.0
+  },
+  {
+   "file": "L01_m054d_hasan.mp3",
+   "voice": "hasan",
+   "text": "Ля иля́ха и́лля Лла́х! Я знаю! Это значит: только Алла́ху можно поклоняться!",
+   "emotion": "happy",
+   "speed": 1.07
+  },
+  {
+   "file": "L01_m054e_hasan.mp3",
+   "voice": "hasan",
+   "text": "Ля илЯ́ха И́лля ЛлА́х! Я знаю! Это значит: только Алла́ху можно поклоняться!",
+   "emotion": "happy",
+   "speed": 1.07
+  },
+  {
+   "file": "L01_m078d_husna.mp3",
+   "voice": "husna",
+   "text": "Бара́ка Лла́ху фи́кум! Ассаля́му але́йкум!",
+   "emotion": "happy",
+   "speed": 1.0
+  },
+  {
+   "file": "L01_m078e_husna.mp3",
+   "voice": "husna",
+   "text": "Баракалла́ху фи́кум! Ассаля́му але́йкум!",
+   "emotion": "happy",
+   "speed": 1.0
+  },
+  {
+   "file": "L01_m078d_hasan.mp3",
+   "voice": "hasan",
+   "text": "Бара́ка Лла́ху фи́кум! Ассаля́му але́йкум!",
+   "emotion": "happy",
+   "speed": 1.07
+  },
+  {
+   "file": "L01_m078e_hasan.mp3",
+   "voice": "hasan",
+   "text": "Баракалла́ху фи́кум! Ассаля́му але́йкум!",
+   "emotion": "happy",
+   "speed": 1.07
   }
  ],
  "qc_lessons": [
   1,
   1
  ],
- "rev": 7
+ "rev": 8,
+ "qc_files": [
+  "L01_m007d_husna.mp3",
+  "L01_m007e_husna.mp3",
+  "L01_m036d_husna.mp3",
+  "L01_m036e_husna.mp3",
+  "L01_m053d_husna.mp3",
+  "L01_m053e_husna.mp3",
+  "L01_m054d_hasan.mp3",
+  "L01_m054e_hasan.mp3",
+  "L01_m078d_husna.mp3",
+  "L01_m078e_husna.mp3",
+  "L01_m078d_hasan.mp3",
+  "L01_m078e_hasan.mp3"
+ ]
 }
