@@ -1,8 +1,63 @@
 {
- "chars": 56,
+ "chars": 882,
  "rep": [
   {
-   "file": "L00_intro_husna.mp3",
+   "file": "L01_m007d_husna.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_m007e_husna.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_m036d_husna.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_m036e_husna.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_m053d_husna.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_m053e_husna.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_m054d_hasan.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_m054e_hasan.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_m078d_husna.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_m078e_husna.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_m078d_hasan.mp3",
+   "ok": true,
+   "msg": ""
+  },
+  {
+   "file": "L01_m078e_hasan.mp3",
    "ok": true,
    "msg": ""
   }
