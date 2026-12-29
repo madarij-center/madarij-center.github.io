@@ -438,6 +438,26 @@ p{margin:0 0 12px}
 .jfx{position:absolute;inset:0;border-radius:30px;overflow:hidden;pointer-events:none}
 @media(max-width:860px){.join{grid-template-columns:1fr}.join .l{border:0;padding:0;text-align:center}.join .r{text-align:center}.rows{text-align:left}.wish{border-radius:22px}}
 </style>
+<style id="promo">
+.oldp{display:flex;align-items:center;gap:10px;margin:14px 0 -6px;font:700 clamp(22px,2.6vw,28px)/1 "PT Serif",serif;color:var(--mute)}
+.oldp s{text-decoration:none;position:relative;white-space:nowrap}
+.oldp s::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:3px;border-radius:3px;background:var(--tc);transform:rotate(-8deg)}
+.oldp em{font:700 14px/1 Manrope,sans-serif;font-style:normal;color:#fff;background:var(--tc);border-radius:999px;padding:6px 12px;letter-spacing:.02em}
+.promo{margin:6px 0 16px;padding:14px 16px 12px;border-radius:22px;background:var(--paper);border:2px dashed var(--teal);max-width:420px}
+.promo p{display:flex;align-items:center;gap:8px;margin:0 0 10px!important;font:700 16px/1.2 Manrope,sans-serif;color:var(--tcd)}
+.promo .clk{width:24px;height:24px;flex:none;fill:none;stroke:var(--tc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:clk 2s ease-in-out infinite;transform-origin:50% 55%}
+@keyframes clk{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-10deg)}90%{transform:rotate(10deg)}95%{transform:rotate(-5deg)}}
+.cd{display:flex;align-items:flex-start;gap:6px}
+.cd div{flex:1;min-width:0;display:grid;justify-items:center;gap:6px}
+.cd b{display:grid;place-items:center;width:100%;height:58px;border-radius:16px;background:var(--teal2);box-shadow:inset 0 -4px 0 var(--teal);font:700 clamp(26px,3vw,32px)/1 "PT Serif",serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.cd i{font:600 12px/1 Manrope,sans-serif;font-style:normal;color:var(--mute)}
+.cd span{font:700 26px/58px "PT Serif",serif;color:var(--tc)}
+.cd b.tk{animation:tk .45s ease}@keyframes tk{0%{transform:translateY(-5px);opacity:.4}100%{transform:none;opacity:1}}
+.promo-end .oldp{display:none}
+@media(max-width:860px){.oldp{justify-content:center;margin-top:18px}.promo{margin-left:auto;margin-right:auto}.promo p{justify-content:center;text-align:center}}
+@media(max-width:520px){.cd b{height:50px;border-radius:13px}.cd span{line-height:50px;font-size:20px}.promo{padding:12px 10px 10px}}
+@media(prefers-reduced-motion:reduce){.promo .clk,.cd b.tk{animation:none}}
+</style>
 <section class="wrap" id="zapis">
   <div class="page">
     <img class="dec sway" src="img/d_lantern.webp" alt="" aria-hidden="true" style="--w:46px;right:22%;top:-4px;--d:4.5s"><img class="dec spin" src="img/d_flower.webp" alt="" aria-hidden="true" style="--w:36px;right:4%;bottom:20px;--d:28s">
@@ -453,10 +473,12 @@ p{margin:0 0 12px}
       </div>
       <div class="r">
         <h2 style="font-size:clamp(26px,3.4vw,36px)">Запись на первую часть</h2>
-        <div class="price">3&nbsp;500&nbsp;₽</div>
+        <div class="oldp"><s>3&nbsp;500&nbsp;₽</s><em>до 15 января</em></div>
+        <div class="price" data-after="3&nbsp;500&nbsp;₽">2&nbsp;500&nbsp;₽</div>
+        <div class="promo" data-promo><p><svg class="clk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/></svg>Цена 2&nbsp;500&nbsp;₽ — до 15 января. Осталось:</p><div class="cd" role="timer" aria-label="До конца акции"><div><b data-u>0</b><i>дней</i></div><span>:</span><div><b data-u>00</b><i>часов</i></div><span>:</span><div><b data-u>00</b><i>минут</i></div><span>:</span><div><b data-u>00</b><i>секунд</i></div></div></div>
         <div>Доступ к 30 урокам первой части и играм к ним</div>
         <ul class="rows">
-          <li><svg viewBox="0 0 36 36"><circle cx="13" cy="12" r="5"/><path d="M3 29c0-6 4.5-9 10-9s10 3 10 9"/><circle cx="25" cy="13" r="4"/><path d="M24 20c5 0 9 2.5 9 8"/></svg><span>Второй ребёнок: <b class="r">скидка 10% — 3&nbsp;150&nbsp;₽</b></span></li>
+          <li><svg viewBox="0 0 36 36"><circle cx="13" cy="12" r="5"/><path d="M3 29c0-6 4.5-9 10-9s10 3 10 9"/><circle cx="25" cy="13" r="4"/><path d="M24 20c5 0 9 2.5 9 8"/></svg><span>Второй ребёнок: <b class="r"><span data-after="скидка 10% — 3&nbsp;150&nbsp;₽">скидка 10% — 2&nbsp;250&nbsp;₽</span></b></span></li>
           <li><svg viewBox="0 0 36 36"><rect x="4" y="7" width="28" height="25" rx="3"/><path d="M4 14h28M11 3v7M25 3v7"/><path d="M11 20h2M17 20h2M23 20h2M11 26h2M17 26h2"/></svg><span>Начало: первый день Рамадана</span></li>
           <li><svg viewBox="0 0 36 36"><path d="M18 33s-11-10-11-18a11 11 0 0122 0c0 8-11 18-11 18z"/><circle cx="18" cy="15" r="4"/></svg><span>Где проходит: платформа центра</span></li>
         </ul>
@@ -608,5 +630,14 @@ let tick=false;const onS=()=>{if(tick)return;tick=true;requestAnimationFrame(()=
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);onS();
 }
 </script>
+<script>/* Акция Сиры до 15 января (по Москве): после срока таймер прячется, цена становится обычной */
+(function(){var end=new Date("2027-01-15T23:59:59+03:00").getTime(),box=document.querySelector('[data-promo]');if(!box)return;
+var c=box.querySelectorAll('[data-u]'),a=document.querySelectorAll('[data-after]');
+function fin(){box.hidden=true;document.documentElement.classList.add('promo-end');a.forEach(function(e){e.innerHTML=e.getAttribute('data-after')})}
+function p(n){return(n<10?'0':'')+n}
+function t(){var s=Math.floor((end-Date.now())/1000);if(s<=0){fin();return false}
+var v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+c.forEach(function(e,i){var x=i?p(v[i]):String(v[i]);if(e.textContent!==x){e.textContent=x;e.classList.remove('tk');void e.offsetWidth;e.classList.add('tk')}});return true}
+if(t())setInterval(t,1000)})();</script>
 </body>
 </html>

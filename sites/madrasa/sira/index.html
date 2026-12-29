@@ -296,6 +296,25 @@ header .nav{min-height:88px;padding-top:0!important}@media (max-width:899px){hea
 .tg:hover{border-color:var(--green)}
 @media(max-width:980px){.join{grid-template-columns:1fr}.join .left{display:none}.join .mid h2{background:linear-gradient(180deg,var(--green2),var(--green));color:#f3e6c8;border:2px solid var(--gold);border-radius:16px;padding:12px 18px}}
 </style>
+<style id="promo">
+.plaque .oldp{display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:8px;font-size:clamp(22px,2.6vw,28px);line-height:1;color:#d8c9a6}
+.plaque .oldp s{text-decoration:none;position:relative;white-space:nowrap}
+.plaque .oldp s::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:3px;border-radius:3px;background:var(--gold2);transform:rotate(-8deg)}
+.plaque .oldp em{font-style:normal;font-size:14px;color:var(--green);background:var(--gold2);border-radius:999px;padding:5px 12px}
+.promo{width:100%;max-width:440px;border-radius:24px;background:var(--paper);border:1.5px solid var(--gold);box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px var(--gold2);padding:14px 14px 12px}
+.promo p{display:flex;justify-content:center;align-items:center;gap:8px;margin:0 0 10px;font-size:17px;font-style:italic;color:var(--ink)}
+.promo .clk{width:24px;height:24px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:clk 2s ease-in-out infinite;transform-origin:50% 55%}
+@keyframes clk{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-10deg)}90%{transform:rotate(10deg)}95%{transform:rotate(-5deg)}}
+.cd{display:flex;align-items:flex-start;gap:6px}
+.cd div{flex:1;min-width:0;display:grid;justify-items:center;gap:6px}
+.cd b{display:grid;place-items:center;width:100%;height:58px;border-radius:14px;background:radial-gradient(120% 120% at 50% 0%,var(--green2),var(--green));border:1.5px solid var(--gold);color:#f3e6c8;font-size:clamp(26px,3vw,32px);line-height:1;font-variant-numeric:tabular-nums}
+.cd i{font-size:13px;color:var(--mute)}
+.cd span{font-size:26px;line-height:58px;color:var(--gold)}
+.cd b.tk{animation:tk .45s ease}@keyframes tk{0%{transform:translateY(-5px);opacity:.5}100%{transform:none;opacity:1}}
+.promo-end .plaque .oldp{display:none}
+@media(max-width:520px){.cd b{height:50px;border-radius:12px}.cd span{line-height:50px;font-size:20px}.promo{padding:12px 10px 10px}}
+@media(prefers-reduced-motion:reduce){.promo .clk,.cd b.tk{animation:none}}
+</style>
 <section class="wrap join" id="zapis">
   <div class="left"><img src="img/enr.jpg" alt=""></div>
   <div class="mid">
@@ -307,8 +326,9 @@ header .nav{min-height:88px;padding-top:0!important}@media (max-width:899px){hea
     </div>
   </div>
   <div class="right">
-    <div class="plaque"><b>3 500 ₽</b><span>За одну часть: 30 уроков и задания к каждому</span></div>
-    <div class="disc">Второй ребёнок: скидка 10% — <b>3 150 ₽</b></div>
+    <div class="plaque"><div class="oldp"><s>3 500 ₽</s><em>до 15 января</em></div><b data-after="3 500 ₽">2 500 ₽</b><span>За одну часть: 30 уроков и задания к каждому</span></div>
+    <div class="promo" data-promo><p><svg class="clk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/></svg>Цена 2 500 ₽ — до 15 января. Осталось:</p><div class="cd" role="timer" aria-label="До конца акции"><div><b data-u>0</b><i>дней</i></div><span>:</span><div><b data-u>00</b><i>часов</i></div><span>:</span><div><b data-u>00</b><i>минут</i></div><span>:</span><div><b data-u>00</b><i>секунд</i></div></div></div>
+    <div class="disc">Второй ребёнок: скидка 10% — <b data-after="3 150 ₽">2 250 ₽</b></div>
     <a class="btn" target="_blank" rel="noopener" href="https://t.me/umm_rayna_madarij">Записаться в Telegram <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
     <p class="mgr">Менеджер: @umm_rayna_madarij</p>
     <a class="tg" href="https://t.me/madrosa_madarij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z M9 13l8-6"/></svg>Мадраса в Telegram: t.me/madrosa_madarij</a>
@@ -488,5 +508,14 @@ else{all.forEach(e=>io.observe(e));requestAnimationFrame(()=>requestAnimationFra
 const bar=$('#bartop');let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?scrollY/m:0})`;tk=0})},{passive:true});
 }
 </script>
+<script>/* Акция Сиры до 15 января (по Москве): после срока таймер прячется, цена становится обычной */
+(function(){var end=new Date("2027-01-15T23:59:59+03:00").getTime(),box=document.querySelector('[data-promo]');if(!box)return;
+var c=box.querySelectorAll('[data-u]'),a=document.querySelectorAll('[data-after]');
+function fin(){box.hidden=true;document.documentElement.classList.add('promo-end');a.forEach(function(e){e.innerHTML=e.getAttribute('data-after')})}
+function p(n){return(n<10?'0':'')+n}
+function t(){var s=Math.floor((end-Date.now())/1000);if(s<=0){fin();return false}
+var v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+c.forEach(function(e,i){var x=i?p(v[i]):String(v[i]);if(e.textContent!==x){e.textContent=x;e.classList.remove('tk');void e.offsetWidth;e.classList.add('tk')}});return true}
+if(t())setInterval(t,1000)})();</script>
 </body>
 </html>
