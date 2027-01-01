@@ -46,6 +46,7 @@ p{margin:0 0 12px}
 /* звёзды и полумесяцы */
 .star{position:absolute;background:var(--c,#e8c98f);clip-path:polygon(50% 0,61% 31%,94% 23%,72% 50%,94% 77%,61% 69%,50% 100%,39% 69%,6% 77%,28% 50%,6% 23%,39% 31%)}
 .moon{position:absolute;border-radius:50%;box-shadow:calc(var(--z)*.28) calc(var(--z)*-.12) 0 0 var(--c,#e8c98f)}
+.sboy{display:none!important}.pss img{max-width:220px}
 </style>
 <style id="mj-foot">.mj-foot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 16px 40px;text-align:center;color:var(--mj-ink);clear:both}.mj-foot .mj-mark{display:block;height:var(--mj-h);width:auto;margin-top:calc(var(--mj-h)*var(--mj-up)*-1)}.mj-foot b{display:block;margin-top:4px;font:600 21px/1 "MJ Corm",Georgia,serif;letter-spacing:.3em;margin-right:-.3em;color:var(--mj-ink)}.mj-foot small{display:block;font:600 10px/1 "MJ Inter",system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--mj-acc)}.mj-foot i{display:block;margin-top:6px;font:500 11.5px/1 "MJ Inter",system-ui,sans-serif;font-style:normal;color:var(--mj-ink);opacity:.55}</style><style id="mj-brand">@font-face{font-family:"MJ Corm";font-weight:300 700;font-display:swap;src:url(../../../fonts/cormorant-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0400-045F}@font-face{font-family:"MJ Corm";font-weight:300 700;font-display:swap;src:url(../../../fonts/cormorant-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}@font-face{font-family:"MJ Inter";font-weight:100 900;font-display:swap;src:url(../../../fonts/inter-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0400-045F}@font-face{font-family:"MJ Inter";font-weight:100 900;font-display:swap;src:url(../../../fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}:root{--mj-ink:var(--ink);--mj-acc:#C95F47;--mj-h:46px;--mj-up:0.21}.mj-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none!important;color:var(--mj-ink)!important;flex:none;line-height:1;padding:0!important;background:none!important;border:0!important;margin:0}.mj-brand .mj-back{width:20px;height:20px;flex:none;margin-right:-2px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.mj-brand .mj-mark{display:block;height:var(--mj-h)!important;width:auto!important;max-width:none;margin:calc(var(--mj-h)*var(--mj-up)*-1) 0 0!important;flex:none}.mj-brand .mj-t{display:flex;flex-direction:column;gap:6px;text-align:left;padding:0!important}.mj-brand .mj-t b{display:block;font:600 22px/1 "MJ Corm",Georgia,serif!important;letter-spacing:.3em!important;color:var(--mj-ink)!important;margin:0!important;white-space:nowrap}.mj-brand .mj-t small{display:block;font:600 10px/1 "MJ Inter",system-ui,sans-serif!important;letter-spacing:.15em!important;text-transform:uppercase;color:var(--mj-acc)!important;margin:0!important;white-space:nowrap;opacity:1}@media (max-width:899px){.mj-brand{gap:9px}.mj-brand .mj-back{width:17px;height:17px}.mj-brand{--mj-h:calc(46px*.76)}.mj-brand .mj-t{gap:5px}.mj-brand .mj-t b{font-size:17px!important;letter-spacing:.26em!important}.mj-brand .mj-t small{font-size:8.6px!important;letter-spacing:.12em!important}}</style></head>
 <body>
@@ -122,9 +123,9 @@ p{margin:0 0 12px}
       <div class="pic" id="scene">
         <div class="glow" id="glow"></div>
         <div class="ped"></div>
-        <img class="fade sc on" src="img/hero.jpg" alt="Мальчик и девочка читают книгу на ковре">
-        <img class="fade sc" src="img/girl.jpg" alt="Девочка читает книгу у окна">
-        <img class="fade sc" src="img/les2.jpg" alt="Хусна читает книгу">
+        <img class="fade sc on" src="img/sc-kaaba.webp" alt="Кааба и молитвенный коврик">
+        <img class="fade sc" src="img/sc-night.webp" alt="Кааба ночью под звёздами">
+        <img class="fade sc" src="img/les2.jpg" alt="Раскрытая книга">
         <div class="sdots dots" id="sdots"></div>
       </div>
       <div class="txt">
@@ -205,7 +206,7 @@ p{margin:0 0 12px}
   <div class="stage">
     <div class="sin">
       <div class="shead"><h2>Как проходит курс</h2><small>Одна история книги — один урок</small></div>
-      <div class="sboy" aria-hidden="true"><img src="img/boy.webp" alt=""></div>
+      <div class="sboy" aria-hidden="true"><img src="img/rahle.webp" alt=""></div>
       <div class="bubs">
         <div class="bub"><b data-n="30">30</b><span>мультфильмов, по одному в день Рамадана</span></div>
         <div class="bub"><b>4–7</b><span>лет, для мальчиков и девочек</span></div>
@@ -217,7 +218,7 @@ p{margin:0 0 12px}
         <article class="ch"><i>02</i><h3>Каждый день — новый урок</h3><p>Новый урок открывается каждый день Рамадана. Малыш смотрит его на платформе центра в удобное для семьи время, пересматривать можно без ограничений. После урока на платформе ждут задания разного типа для закрепления.</p></article>
         <article class="ch"><i>03</i><h3>Вывод и семейное задание</h3><p>В конце каждой истории — простой вывод для жизни и маленькое семейное задание: сделать дуа за папу и маму, помочь дома, вспомнить историю вместе с родителями. Хорошо, когда мама смотрит вместе с малышом, но это не обязательно.</p></article>
       </div>
-      <div class="skids" aria-hidden="true"><img src="img/kids.webp" alt=""></div>
+      <div class="skids" aria-hidden="true"><img src="img/rahle.webp" alt=""></div>
       <div class="cnav" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
       <div class="hint" aria-hidden="true">листайте вниз<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
     </div>
@@ -246,9 +247,7 @@ p{margin:0 0 12px}
     <div class="ttl"><h2>Так выглядят уроки</h2></div>
     <p style="max-width:44em;margin-bottom:22px">Кадры из мультфильмов и платформы центра: у малыша свой путь из 30 остановок, игры после каждого урока, карта и награды.</p>
     <div class="carclip"><div class="car" id="car">
-      <figure class="shot"><div class="frame"><img src="img/les1.jpg" alt="Кадр из мультфильма: Хасан и Хусна за столом" loading="lazy"></div><figcaption>Хасан и Хусна в мультфильме</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/les2.jpg" alt="Кадр из мультфильма: Хусна читает книгу" loading="lazy"></div><figcaption>Кадр из урока</figcaption></figure>
-      <figure class="shot"><div class="frame"><img src="img/pl_home.jpg" alt="Главная страница платформы садика" loading="lazy"></div><figcaption>Кабинет малыша: урок дня и путь Пророка <span class="s">ﷺ</span></figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="img/les2.jpg" alt="Кадр из урока: раскрытая книга" loading="lazy"></div><figcaption>Кадр из урока</figcaption></figure>
       <figure class="shot"><div class="frame"><img src="img/pl_games.jpg" alt="Игры, карта и награды на платформе" loading="lazy"></div><figcaption>Игры, карта путешествия и награды</figcaption></figure>
     </div></div>
     <div class="carbar"><button class="cbtn" id="cprev" aria-label="Предыдущий кадр"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" id="cdots"></div><button class="cbtn" id="cnext" aria-label="Следующий кадр"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -286,7 +285,7 @@ p{margin:0 0 12px}
           <li><i>4</i><span><b>Закрепляет в игре.</b> Сразу после урока история возвращается к нему в играх на платформе.</span></li>
         </ul>
       </div>
-      <figure><img src="img/kids_read.webp" alt="Мальчик и девочка вместе читают книгу" loading="lazy"><figcaption>Чем больше ребёнок знает о Пророке <span class="s">ﷺ</span>, тем сильнее его любит</figcaption></figure>
+      <figure><img src="img/sc-quran.webp" alt="Коран на подставке" loading="lazy" style="border-radius:28px"><figcaption>Чем больше ребёнок знает о Пророке <span class="s">ﷺ</span>, тем сильнее его любит</figcaption></figure>
     </div>
   </div>
 </section>
@@ -353,7 +352,7 @@ p{margin:0 0 12px}
         <h2>Спокойно для родителей</h2>
         <div class="leaf"></div>
         <ul class="ok">
-          <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Пророк <span class="s">ﷺ</span>, пророки и сподвижники в мультфильмах не изображаются никак:</b> ни силуэтом, ни со спины, ни тенью. В кадре — пейзажи, Кааба, животные и предметы.</span></li>
+          <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Пророк <span class="s">ﷺ</span>, пророки и сподвижники в мультфильмах не изображаются никак:</b> ни силуэтом, ни со спины, ни тенью. В кадре — пейзажи, Кааба и предметы.</span></li>
           <li><i><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path d="M3 3l18 18"/></svg></i><span><b>В уроках нет музыки,</b> только голоса и звуки природы.</span></li>
           <li><i><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.5 6-1.5 9 .5 3-2 6-2 9-.5V19c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z"/><path d="M12 6v13.5"/></svg></i><span><b>Курс точно следует книге,</b> история за историей, ничего не добавляя.</span></li>
         </ul>
@@ -412,7 +411,7 @@ p{margin:0 0 12px}
     <p style="max-width:46em;margin:-6px 0 22px">Весь курс — 360 уроков по книге, в 12 частях по 30 уроков. Выберите часть, чтобы увидеть темы её уроков. Сейчас открыта запись на первую часть.</p>
     <div class="psw">
       <div class="psg">
-        <div class="pss" aria-hidden="true"><div class="psn" id="psn"><span>1</span></div><div class="ring"></div><img id="psboy" src="img/boy.webp" alt=""></div>
+        <div class="pss" aria-hidden="true"><div class="psn" id="psn"><span>1</span></div><div class="ring"></div><img id="psboy" src="img/rahle.webp" alt=""></div>
         <div class="pst" id="pst" role="tabpanel" aria-live="polite"></div>
       </div>
       <div class="tabs" role="tablist" id="tabs" aria-label="Части курса"></div>
@@ -468,7 +467,7 @@ p{margin:0 0 12px}
         <h2>Что дальше после Рамадана?</h2>
         <p style="margin-top:14px">Курс идёт по книге целиком: 360 историй в 12 частях по 30 уроков. Сейчас открыта запись на первую часть. Каждая следующая часть приобретается отдельно и стоит столько же.</p>
         <p>Новости садика и открытие записи на следующие части — в нашем Telegram-канале.</p>
-        <img class="fade par" src="img/girl.jpg" alt="Девочка читает книгу у окна">
+        <img class="fade par" src="img/sc-house.webp" alt="Дом со светом в окне">
         <p class="wish">Пусть этот Рамадан станет для вашего малыша первым шагом к любви к Посланнику Аллаха <span class="s">ﷺ</span>.</p>
       </div>
       <div class="r">
