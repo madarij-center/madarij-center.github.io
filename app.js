@@ -2594,11 +2594,13 @@ document.addEventListener('click', e => { const b = e.target.closest('.side-tog'
   SIDE_MINI = !SIDE_MINI; document.documentElement.classList.toggle('side-mini', SIDE_MINI);
   try{ localStorage.setItem('alh-side2', SIDE_MINI?'mini':'open'); }catch(_){}
   document.querySelectorAll('.side-tog').forEach(t=>{ t.setAttribute('aria-label', SIDE_MINI?'Раскрыть меню':'Свернуть меню'); t.title = SIDE_MINI?'Закрепить меню открытым':'Свернуть меню'; t.blur(); }); }, true);
+/* 01.01.2027: картинки ниже первого экрана грузятся, когда до них долистали (первые 4 — сразу) */
+function lazyImgs(html){ let i=0; return html.replace(/<img(?![^>]*\bloading=)/g, m => (++i<=4 ? m+' decoding="async"' : m+' loading="lazy" decoding="async"')); }
 function render(){
   if(S.route!=='level') window.TJ_QUIET=false;
   closeConfetti(); hideHand(); stopSay(); if(S.route!=='level') stopPraise(); ambientStop(); if(S.route!=='course') sjmStop(); s3Stop(); scStop();
   const r = S.route;
-  if(r==='site'){ app.innerHTML = viewSite(); mountSite(); return; }
+  if(r==='site'){ app.innerHTML = lazyImgs(viewSite()); mountSite(); return; }
   if(r==='login') app.innerHTML = viewLogin();
   else if(r==='code') app.innerHTML = viewCode();
   else if(r==='home'){
@@ -3433,7 +3435,7 @@ function sayAr(t){
 /* Готовые файлы озвучки (делает GitHub Action «Озвучка» → voice/index.json) */
 /* В демо (без сайта) звуки лежат одним файлом рядом со страницей */
 try{ if(!LIVE && location.protocol.startsWith('http')) fetch('voice/demo-index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(async m=>{ if(!m) return; Object.assign(VOICE.parts, m.parts||{}); /* демо: записи лежат пачками (склеенные mp3), грузим по очереди */ /* куски берём срезами одного Blob — без копирования, страница не подвисает */ const K=Object.keys(m.files); for(let n=0;n<m.packs.length;n++){ try{ const pb=await (await fetch(m.packs[n])).blob(); for(const k of K){ const f=m.files[k]; if(f[0]!==n) continue; let u=null; Object.defineProperty(VOICE.files,k,{configurable:true,enumerable:true,get(){ return u||(u=URL.createObjectURL(pb.slice(f[1],f[1]+f[2],'audio/mpeg'))); },set(v){ u=v; }}); } }catch(e){} } }).catch(()=>{}); }catch(e){}
-try{ if(LIVE && location.protocol.startsWith('http')) fetch('voice/live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{ if(m){ if(m.__parts){ Object.assign(VOICE.parts, m.__parts); delete m.__parts; } Object.assign(VOICE.files, m); } }).catch(()=>{}); }catch(e){}
+try{ if(LIVE && location.protocol.startsWith('http')) fetch('voice/live.json',{cache:'no-cache',priority:'low'}).then(r=>r.ok?r.json():null).then(m=>{ if(m){ if(m.__parts){ Object.assign(VOICE.parts, m.__parts); delete m.__parts; } Object.assign(VOICE.files, m); } }).catch(()=>{}); }catch(e){}
 function stopSay(){ sayTok++; try{ curAudio && curAudio.pause(); }catch(e){} try{ speechSynthesis.cancel(); }catch(e){} }
 /* say('текст') или say(['часть 1', 'ar:ل', 'часть 2']) — части звучат по очереди.
    'ar:…' — арабская часть (буква, слог), её читает арабский голос. */
@@ -11198,7 +11200,7 @@ const SB = {
     const d = await SB.req('/auth/v1/token?grant_type=refresh_token', { method:'POST', body:{ refresh_token: s.refresh_token }, anon:true });
     SB.setSess(d);
   },
-  async ensure(){ if(SB.sess && SB.sess.expires_at - Date.now()/1000 > 90) return; await SB.refresh(); },
+  async ensure(){ if(SB.sess && SB.sess.expires_at - Date.now()/1000 > 90) return; if(!SB._rf) SB._rf = SB.refresh().finally(()=>{ SB._rf = null; }); await SB._rf; },   // одновременные запросы ждут одно обновление входа
   otp: email => SB.req('/auth/v1/otp', { method:'POST', body:{ email, create_user:true }, anon:true }),
   async verify(email, token){ SB.setSess(await SB.req('/auth/v1/verify', { method:'POST', body:{ type:'email', email, token }, anon:true })); },
   async password(email, password){ SB.setSess(await SB.req('/auth/v1/token?grant_type=password', { method:'POST', body:{ email, password }, anon:true })); },
@@ -11253,16 +11255,23 @@ async function loadAll(){
   if(!me) throw Object.assign(new Error('no_access'), {code:'no_access'});
   const staff = isStaffRole(me.role);
   const users = mem.map(m => ({ id:m.id, email:m.email, role:m.role, name:m.name, classId:m.class_id||undefined, active:m.active, last:null }));
-  if(!staff){ (await SB.rpc('staff_list')).forEach(t => { if(!users.some(u=>u.id===t.id)) users.push({ id:t.id, email:'', role:t.role, name:t.name, active:true }); }); }
-  const school = await SB.getAll('school', 'key,data', 'key');
-  let prog; try{ prog = await SB.getAll('progress', 'student_id,data,last,total_min,last_min', 'student_id'); TIME_OK = true; }catch(_){ TIME_OK = false; prog = await SB.getAll('progress', 'student_id,data,last', 'student_id'); }
-  try{ DB.recordings = staff ? [] : await SB.getAll('recordings','id,student_id,level_id,class_id,items,path,status,marks,created_at','created_at'); }catch(_){ DB.recordings = []; }
+  /* 01.01.2027: всё остальное грузим одновременно, а не по очереди — вход и открытие сайта быстрее */
+  const [staffList, school, prog, recs, td, jr] = await Promise.all([
+    staff ? Promise.resolve([]) : SB.rpc('staff_list'),
+    SB.getAll('school', 'key,data', 'key'),
+    SB.getAll('progress', 'student_id,data,last,total_min,last_min', 'student_id').then(r => { TIME_OK = true; return r; },
+      () => { TIME_OK = false; return SB.getAll('progress', 'student_id,data,last', 'student_id'); }),
+    staff ? Promise.resolve([]) : SB.getAll('recordings','id,student_id,level_id,class_id,items,path,status,marks,created_at','created_at').catch(() => []),
+    staff ? SB.getAll('teacher_data','id,data','id').catch(() => null) : Promise.resolve(null),
+    staff ? SB.getAll('journal', 'key,data', 'key')
+      : SB.rpc('my_journal').then(rows => rows.map(r => ({ key:r.key, data:{ [me.id]: r.mark } })))
+  ]);
+  if(!staff){ staffList.forEach(t => { if(!users.some(u=>u.id===t.id)) users.push({ id:t.id, email:'', role:t.role, name:t.name, active:true }); }); }
+  DB.recordings = recs;
   recsLoaded = 0;
   DB.tmaterials = []; TDATA_OK = false;
-  if(staff){ try{ const td = await SB.getAll('teacher_data','id,data','id'); TDATA_OK = true;
-    td.forEach(r=>{ const d=r.data||{}; const u=users.find(x=>x.id===r.id); if(u){ u.about=d.about||''; u.edu=d.edu||''; u.prefs=d.prefs||{}; } (d.materials||[]).forEach(m=>DB.tmaterials.push(Object.assign({}, m, {teacherId:r.id}))); }); }catch(_){ TDATA_OK = false; } }
-  const jr = staff ? await SB.getAll('journal', 'key,data', 'key')
-    : (await SB.rpc('my_journal')).map(r => ({ key:r.key, data:{ [me.id]: r.mark } }));
+  if(staff && td){ TDATA_OK = true;
+    td.forEach(r=>{ const d=r.data||{}; const u=users.find(x=>x.id===r.id); if(u){ u.about=d.about||''; u.edu=d.edu||''; u.prefs=d.prefs||{}; } (d.materials||[]).forEach(m=>DB.tmaterials.push(Object.assign({}, m, {teacherId:r.id}))); }); }
   users.forEach(u=>{ if(/husna|хусна/i.test(u.name||"")) u.name=u.role==="owner"?"MADARIJ (почта центра)":u.name; });   /* имя почты-владельца в базе ещё старое */
   DB.users = users;
   DB.progress = {}; prog.forEach(p => { DB.progress[p.student_id] = p.data||{}; const u = users.find(x=>x.id===p.student_id); if(u){ u.last = p.last; if(TIME_OK){ u.totalMin = p.total_min||0; u.lastMin = p.last_min||0; } } });
