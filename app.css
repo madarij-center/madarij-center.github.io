@@ -6129,3 +6129,11 @@ html[data-cab="m2g"] .cab-tools .cab-sbtn{display:none}
 .m2-hwm .pill{flex:none}
 html[data-cab="m2g"] .hw-modal .btn-soft{background:#F3E1EA;color:#3E2438}
 html[data-cab="m2g"] .hw-modal h2{color:#3E2438}
+/* 02.01.2027: видео к урокам фикха 2 класса мадрасы */
+.fq-vbox{margin:10px auto 14px;max-width:860px;background:rgba(255,255,255,.92);border-radius:20px;padding:14px 16px;box-shadow:0 6px 20px rgba(60,40,20,.08);position:relative;z-index:2}
+.fq-vbox h3{margin:0 0 10px;font-size:18px}
+.fq-vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111}
+.fq-vid iframe,.fq-vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fq-vph{aspect-ratio:16/9;border-radius:14px;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#f6efe4 0 14px,#efe5d6 14px 28px);color:#7a6a55;font-weight:600;text-align:center;padding:10px}
+.fq-vform{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(0,0,0,.12)}
+.fq-vform b{display:block;margin-bottom:8px}
