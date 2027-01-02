@@ -2883,8 +2883,38 @@ function viewLevel(){
       <div class="progress-bar" aria-hidden="true"><i id="pbar" style="width:0%"></i></div>
     </header>
     <nav class="steps-nav" id="steps" aria-label="Шаги урока"></nav>
+    ${fqVideoBox(lv)}
     <div class="level-body" id="lbody"></div></div>`;
 }
+/* 02.01.2027 (Меля): фикх 2 класса мадрасы — место для видео к каждому уроку. Задания у девочек и мальчиков одинаковые,
+   видео у каждой ветки своё: девочки (m) и мальчики (b). Хранится в DB.siraKids.fiqh2, загружает админ или учитель. */
+function fqBranch(){ if(S.courseCtx) return null; const a=actor(); if(!a || !a.classId) return null; const c=cls(a.classId);
+  if(!c || c.n!==2 || !['m','b'].includes(c.dep) || curSubj(a.classId).id!=='fiqh') return null; return c.dep; }
+function fqStore(b){ const K=(DB.siraKids=DB.siraKids||{}); const F=(K.fiqh2=K.fiqh2||{}); return (F[b]=F[b]||{videos:{},names:{}}); }
+function fqVideoBox(lv){
+  const b=fqBranch(); if(!b) return '';
+  const V=fqStore(b), v=(V.videos||{})[lv.id], staff=isStaffRole((realMe()||{}).role);
+  if(!v && !staff) return '';
+  const who = b==='b' ? 'мальчиков' : 'девочек';
+  const player = !v ? `<div class="fq-vph">Видео к этому уроку скоро появится</div>`
+    : /mediadelivery\.net|bunny|youtube|youtu\.be|vimeo/i.test(v)
+      ? `<div class="fq-vid"><iframe src="${esc(/youtu/.test(v)?toEmbed(v):v)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="Видеоурок"></iframe></div>`
+      : `<div class="fq-vid"><video src="${esc(v)}" controls playsinline preload="metadata"></video></div>`;
+  return `<section class="fq-vbox"><h3>Видеоурок</h3>${player}
+    ${staff?`<div class="fq-vform"><b>Видео для ${who} · ${esc(lv.tag)} «${esc(lv.name)}»</b>
+      <div class="row" style="align-items:center;gap:10px;flex-wrap:wrap"><label class="btn btn-primary btn-sm">${ICON.upload||''} ${v?'Заменить видео':'Загрузить видео'}<input type="file" accept="video/*" hidden data-fq-up="${esc(lv.id)}"></label>
+      ${v?`<span class="hint">${esc((V.names||{})[lv.id]||'видео загружено')}</span><button type="button" class="btn btn-soft btn-sm" data-act="fq-vdel" data-id="${esc(lv.id)}">Убрать</button>`:'<span class="hint">Видеофайл с компьютера или телефона</span>'}</div>
+      <p class="hint" style="margin:6px 0 0">Ученики видят видео над заданиями урока. ${LIVE?'Файл уходит в Bunny Stream.':'В демо видео видно только у вас до обновления страницы.'}</p></div>`:''}</section>`;
+}
+document.addEventListener('change', async e=>{ const inp=e.target; if(!inp.dataset || inp.dataset.fqUp==null) return; const f=inp.files&&inp.files[0]; if(!f) return;
+  const b=fqBranch(); if(!b) return; const id=inp.dataset.fqUp; const V=fqStore(b);
+  if(!LIVE){ V.videos[id]=URL.createObjectURL(f); V.names[id]=f.name; toast('Видео загружено: '+f.name); render(); return; }
+  try{ let last=-1; toast('Загружаю видео… 0%');
+    const url = await bunnyUpload(f, 'Фикх 2 класс · '+(b==='b'?'мальчики':'девочки')+' · '+id, pc=>{ if(pc>=last+10){ last=pc; toast('Загружаю видео… '+pc+'%'); } });
+    V.videos[id]=url; V.names[id]=f.name; render(); scheduleSync(); toast('Видео загружено. Bunny ещё несколько минут готовит его.');
+  }catch(err){ toast('Не загрузилось: '+err.message); } });
+document.addEventListener('click', e=>{ const el=e.target.closest&&e.target.closest('[data-act="fq-vdel"]'); if(!el) return; const b=fqBranch(); if(!b) return; const V=fqStore(b);
+  delete V.videos[el.dataset.id]; delete V.names[el.dataset.id]; toast('Видео убрано'); render(); scheduleSync(); });
 /* 09.12: каждую ошибку запоминаем — какой шаг, какое задание, что выбрала (для подробного итога четверти) */
 let LAST_TAP=null; document.addEventListener('pointerdown',e=>{ LAST_TAP=e.target.closest && e.target.closest('button,.opt,.chip,.tile,.p-card,.basket,.d-opt,.step,[data-i]'); },true);
 const txt1 = el => { if(!el) return ''; const t=el.innerText.replace(/\s+/g,' ').trim(); if(t) return t; const i=el.querySelector('img[alt]'); return (el.getAttribute('aria-label')||(i&&i.alt)||'').trim() || 'картинку'; };
@@ -3658,7 +3688,7 @@ document.addEventListener('pointerdown', e=>{ if(!e.target.closest('.k-hand')) h
 
 const kImg = n => `<img src="img/${n}.webp" alt="" draggable="false">`;
 /* 19.12 (устаза): животные — только без лиц. Вместо смайликов — свои картинки и ровные силуэты, на всех телефонах одинаковые */
-const ANIM = { '🐦':'vo-bird', '🐘':'vo-elephant', '🐄':'sil-cow', '🐟':'sil-fish', '🐝':'sil-bee', '🐿':'sil-squirrel' };
+const ANIM = { '🐦':'vo-nest', '🐘':'steps-elephant', '🐄':'milk', '🐟':'wave', '🐝':'honey', '🐿':'tree' };   /* 02.01.2027: живых существ не показываем — вместо них то, что с ними связано (молоко, гнездо, вода, мёд, дерево, след слона) */
 const kPic = p => String(p).split(' ').map(t => t.startsWith('^') ? `<span class="k-txt">${esc(t.slice(1).replace(/\u00A0/g,' '))}</span>` : t==='#rug' ? RUG() : t.startsWith('%') ? letTile(t.slice(1)) : /^#(halq|lisan|shafa)/.test(t) ? housePic(t) : t.startsWith('@') ? kImg(t.slice(1)) : /^&[aiu]$/.test(t) ? lipsPic(t[1]) : t.startsWith('~') ? (ANIM[[...t.slice(1)][0]] ? kImg(ANIM[[...t.slice(1)][0]]) : `<span class="sil">${t.slice(1)}</span>`) : `<span>${t}</span>`).join('');
 const kAsk = text => `<div class="k-ask"><button class="k-spk" data-say aria-label="Послушать ещё раз">${ICON.spk}</button><p>${mix(text)}</p></div>`;
 const kNext = (label='Дальше') => `<div class="k-foot"><button class="k-go" data-go aria-label="${esc(label)}">${ICON.play}<span>${esc(label)}</span></button></div>`;
@@ -8164,13 +8194,12 @@ const kidSVG = (girl, color) => {
   ${girl ? `<path d="M14 46q16-8 32 0l8 70H6z" fill="${c}"/><path d="M14 46q16-8 32 0l2 14q-18 6-36 0z" fill="${dk}" opacity=".35"/>`
          : `<path d="M16 46q14-6 28 0l4 46H12z" fill="${c}"/><rect x="16" y="90" width="11" height="26" rx="4" fill="#4A5868"/><rect x="33" y="90" width="11" height="26" rx="4" fill="#4A5868"/>`}
   <path d="${girl?'M10 118h16M34 118h16':'M14 117h14M32 117h14'}" stroke="#6B4A3A" stroke-width="5" stroke-linecap="round"/>
-  <g class="kid-head">${girl ? `<path d="M30 6c13 0 20 10 20 22 0 10-4 18-10 22H20c-6-4-10-12-10-22C10 16 17 6 30 6z" fill="${c}"/><ellipse cx="30" cy="28" rx="10.5" ry="12" fill="#F4C9A4"/><path d="M19 24q11-12 22 0" fill="none" stroke="${dk}" stroke-width="3"/>`
+  <g class="kid-head" style="display:none">${girl ? `<path d="M30 6c13 0 20 10 20 22 0 10-4 18-10 22H20c-6-4-10-12-10-22C10 16 17 6 30 6z" fill="${c}"/><ellipse cx="30" cy="28" rx="10.5" ry="12" fill="#F4C9A4"/><path d="M19 24q11-12 22 0" fill="none" stroke="${dk}" stroke-width="3"/>`
        : `<path d="M15 28q-1-16 15-17 16 1 15 17l-1 6q-2-8-14-8t-14 8z" fill="#4A3426"/><ellipse cx="30" cy="30" rx="12" ry="13.5" fill="#F4C9A4"/><path d="M17.5 24q1-9 12.5-9t12.5 9q-12-4-25 0z" fill="#4A3426"/><path d="M16 21q14-18 28 0q-14-5-28 0z" fill="#FDFDFB"/><path d="M16.4 20.6q13.6-5 27.2 0" stroke="${c}" stroke-width="2.4" fill="none"/><ellipse cx="17" cy="31" rx="2" ry="3" fill="#EDB993"/><ellipse cx="43" cy="31" rx="2" ry="3" fill="#EDB993"/>`}
     <ellipse cx="24" cy="34" rx="3" ry="1.8" fill="#F0A08C" opacity=".55"/><ellipse cx="36" cy="34" rx="3" ry="1.8" fill="#F0A08C" opacity=".55"/></g></svg>`;
 };
 const adultSVG = () => `<svg viewBox="0 0 64 150" class="sc-kid"><ellipse cx="32" cy="146" rx="20" ry="4" fill="#000" opacity=".12"/>
-  <path d="M32 4c15 0 22 12 22 26 0 10-4 18-10 22l14 92H6l14-92c-6-4-10-12-10-22C10 16 17 4 32 4z" fill="#6F6A8F"/>
-  <ellipse cx="32" cy="30" rx="11" ry="12.5" fill="#EFC3A0"/><path d="M20 26q12-12 24 0" fill="none" stroke="#56517A" stroke-width="3"/>
+  <path d="M20 52q12-6 24 0l14 92H6z" fill="#6F6A8F"/>
   <path d="M14 76q18 8 36 0" stroke="#56517A" stroke-width="3" fill="none"/></svg>`;
 
 const SC_SVG = {
@@ -13619,12 +13648,13 @@ Object.assign(T3B, {
     else { const hair=new THREE.Mesh(new THREE.SphereGeometry(.135*S,20,14,0,Math.PI*2,0,Math.PI*.5), T3B.mat('#3E2A1E')); hair.rotation.x=-.5; hair.position.z=-.01; head.add(hair);
       const kufi=new THREE.Mesh(new THREE.SphereGeometry(.137*S,20,12,0,Math.PI*2,0,Math.PI*.36), T3B.mat('#FBFAF5',{roughness:.7})); kufi.position.y=.012*S; head.add(kufi); }
     if(o.slouch){ torso.rotation.x=.55; torso.position.z=.08*S; head.rotation.x=.35; }
+    head.visible=false;   // 02.01.2027: без головы
     g.userData.torso=torso; g.userData.head=head; return g; },
   dog(){ const g=new THREE.Group(); const m=T3B.mat('#A8774A',{roughness:.9}); const b=new THREE.Mesh(new THREE.SphereGeometry(.22,18,12), m); b.scale.set(1.6,.9,.9); b.position.y=.38; b.castShadow=true; g.add(b);
     const h=new THREE.Mesh(new THREE.SphereGeometry(.14,16,12), m); h.position.set(.38,.55,0); g.add(h); const sn=new THREE.Mesh(new THREE.SphereGeometry(.07,12,10), m); sn.scale.set(1.4,.8,.9); sn.position.set(.5,.5,0); g.add(sn);
     [[-.05,1],[.05,1]].forEach(([z])=>{ const e=new THREE.Mesh(new THREE.ConeGeometry(.05,.12,8), T3B.mat('#7A5230')); e.position.set(.35,.68,z*1.6); g.add(e); });
     [[.22,.1],[.22,-.1],[-.22,.1],[-.22,-.1]].forEach(([x,z])=>{ const l=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.3,8), m); l.position.set(x,.15,z); l.castShadow=true; g.add(l); });
-    const tail=new THREE.Mesh(new THREE.CylinderGeometry(.025,.03,.24,8), m); tail.position.set(-.38,.5,0); tail.rotation.z=.9; g.add(tail); g.userData.tail=tail; return g; },
+    const tail=new THREE.Mesh(new THREE.CylinderGeometry(.025,.03,.24,8), m); tail.position.set(-.38,.5,0); tail.rotation.z=.9; g.add(tail); g.userData.tail=tail; g.children.forEach(o=>{ if(o.geometry && o.geometry.type!=='CylinderGeometry' || o===tail) o.visible=false; }); return g; },   // 02.01.2027: только лапки
   desk(){ const g=new THREE.Group(); const w=T3B.mat('#C8955E',{roughness:.6}); const top=T3B.rbox(1.3,.05,.65,.02,w); top.position.y=.62; g.add(top);
     [[-.6,-.28],[.6,-.28],[-.6,.28],[.6,.28]].forEach(([x,z])=>{ const l=T3B.rbox(.05,.6,.05,.015,T3B.mat('#9C6A3A')); l.position.set(x,.3,z); g.add(l); }); return g; },
   chair(){ const g=new THREE.Group(); const w=T3B.mat('#9C6A3A',{roughness:.6}); const s=T3B.rbox(.42,.04,.4,.015,w); s.position.y=.4; g.add(s); const b=T3B.rbox(.42,.42,.04,.015,w); b.position.set(0,.62,.19); g.add(b);
@@ -14622,13 +14652,12 @@ function pbPerson(o){
   if(k==='girl'||k==='woman'){
     body = `<path d="M-40 0 L-27 -100 Q0 -112 27 -100 L40 0 Q0 7 -40 0Z" fill="${c}"/><path d="M-40 0 Q0 7 40 0 L38 -10 Q0 -3 -38 -10Z" fill="rgba(0,0,0,.12)"/>
       ${arms(c, PBK, o.pose)}
-      <path d="M-33 -92 Q-38 -150 0 -160 Q38 -150 33 -92 Q0 -80 -33 -92Z" fill="${c2}"/><ellipse cx="0" cy="-127" rx="16" ry="19" fill="${PBK}"/><path d="M-19 -128 Q-18 -152 0 -153 Q18 -152 19 -128 Q16 -146 0 -147 Q-16 -146 -19 -128Z" fill="${c2}" opacity=".9"/>`;
+      `;   // 02.01.2027: без головы
   } else {
     const tr=o.c3||'#E9E2D2';
     body = `<rect x="-24" y="-42" width="18" height="42" rx="7" fill="${tr}"/><rect x="6" y="-42" width="18" height="42" rx="7" fill="${tr}"/>
       <path d="M-32 -34 L-25 -104 Q0 -114 25 -104 L32 -34 Q0 -28 -32 -34Z" fill="${c}"/>${arms(c, PBK, o.pose)}
-      <rect x="-8" y="-112" width="16" height="10" fill="${PBK}"/><circle cx="0" cy="-128" r="20" fill="${PBK}"/>
-      ${k==='stranger' ? `<path d="M-22 -134 Q-20 -154 0 -154 Q20 -154 22 -134Z" fill="#3B3F46"/><rect x="-6" y="-138" width="38" height="7" rx="3" fill="#3B3F46"/>` : `<path d="M-20 -131 Q-20 -152 0 -152 Q20 -152 20 -131Z" fill="${c2}"/>`}`;
+      `;   // 02.01.2027: без головы
   }
   if(o.pose==='sit'){ // сидит, ноги скрещены
     return `<g transform="translate(${o.x} ${o.y}) scale(${sc})"><ellipse cx="0" cy="-8" rx="52" ry="16" fill="${c}"/><g transform="translate(0 30)">${body.replace(/<rect x="-24"[^>]*\/><rect x="6"[^>]*\/>/,'')}</g></g>`;
