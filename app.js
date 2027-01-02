@@ -2860,7 +2860,13 @@ const isAr = t => /[؀-ۿ]/.test(t);
 const txt = t => isAr(t) ? `<span class="ar" lang="ar">${esc(t)}</span>` : esc(t);
 const mix = t => esc(t).replace(/[\u0600-\u06FF\uFDFA][\u0600-\u06FF\uFDFA\s]*/g, m => { const t=m.trimEnd(); return `<span class="ar" lang="ar">${t}</span>`+m.slice(t.length); });
 function curContent(){ if(S.courseCtx) return courseContent(S.courseCtx.cid); const me=actor(); return contentFor(me.classId, S.tq, curSubj(me.classId).id); }
-function curLevel(){ return curContent().levels[S.level.i]; }
+function curLevel(){ const lv=curContent().levels[S.level.i]; return fqLevel(lv); }
+/* 02.01.2027 (Меля): фикх 2 класса — видеоурок стоит первым шагом, потом краткий конспект и задания как были */
+const FQ_LV = {};
+function fqLevel(lv){ if(!lv || typeof fqBranch!=='function') return lv; const b=fqBranch(); if(!b) return lv;
+  const v=((fqStore(b).videos)||{})[lv.id], staff=isStaffRole((realMe()||{}).role); if(!v && !staff) return lv;
+  const k=b+'|'+lv.id; if(!FQ_LV[k] || FQ_LV[k].src!==lv) FQ_LV[k]=Object.assign({}, lv, { src:lv, steps:[{t:'fqvideo', label:'Видеоурок'}].concat(lv.steps) });
+  return FQ_LV[k]; }
 const isMz = () => !!S.courseCtx || ['m','b'].includes((cls(actor().classId)||{}).dep);
 
 /* 02.12: оформление игр по кабинету класса и пола (садик 1 и 2 класс) */
@@ -2883,7 +2889,6 @@ function viewLevel(){
       <div class="progress-bar" aria-hidden="true"><i id="pbar" style="width:0%"></i></div>
     </header>
     <nav class="steps-nav" id="steps" aria-label="Шаги урока"></nav>
-    ${fqVideoBox(lv)}
     <div class="level-body" id="lbody"></div></div>`;
 }
 /* 02.01.2027 (Меля): фикх 2 класса мадрасы — место для видео к каждому уроку. Задания у девочек и мальчиков одинаковые,
@@ -2894,7 +2899,6 @@ function fqStore(b){ const K=(DB.siraKids=DB.siraKids||{}); const F=(K.fiqh2=K.f
 function fqVideoBox(lv){
   const b=fqBranch(); if(!b) return '';
   const V=fqStore(b), v=(V.videos||{})[lv.id], staff=isStaffRole((realMe()||{}).role);
-  if(!v && !staff) return '';
   const who = b==='b' ? 'мальчиков' : 'девочек';
   const player = !v ? `<div class="fq-vph">Видео к этому уроку скоро появится</div>`
     : /mediadelivery\.net|bunny|youtube|youtu\.be|vimeo/i.test(v)
@@ -2904,7 +2908,7 @@ function fqVideoBox(lv){
     ${staff?`<div class="fq-vform"><b>Видео для ${who} · ${esc(lv.tag)} «${esc(lv.name)}»</b>
       <div class="row" style="align-items:center;gap:10px;flex-wrap:wrap"><label class="btn btn-primary btn-sm">${ICON.upload||''} ${v?'Заменить видео':'Загрузить видео'}<input type="file" accept="video/*" hidden data-fq-up="${esc(lv.id)}"></label>
       ${v?`<span class="hint">${esc((V.names||{})[lv.id]||'видео загружено')}</span><button type="button" class="btn btn-soft btn-sm" data-act="fq-vdel" data-id="${esc(lv.id)}">Убрать</button>`:'<span class="hint">Видеофайл с компьютера или телефона</span>'}</div>
-      <p class="hint" style="margin:6px 0 0">Ученики видят видео над заданиями урока. ${LIVE?'Файл уходит в Bunny Stream.':'В демо видео видно только у вас до обновления страницы.'}</p></div>`:''}</section>`;
+      <p class="hint" style="margin:6px 0 0">Ученики видят видео первым шагом урока. ${LIVE?'Файл уходит в Bunny Stream.':'В демо видео видно только у вас до обновления страницы.'}</p></div>`:''}</section>`;
 }
 document.addEventListener('change', async e=>{ const inp=e.target; if(!inp.dataset || inp.dataset.fqUp==null) return; const f=inp.files&&inp.files[0]; if(!f) return;
   const b=fqBranch(); if(!b) return; const id=inp.dataset.fqUp; const V=fqStore(b);
@@ -2923,7 +2927,7 @@ function missInfo(){ const st=curLevel().steps[S.level.step]||{}; const q=['.thi
 function mountLevel(){ Object.assign(S.level,{step:0,n:curLevel().steps.length}); let _m=0; S.level.miss=[];
   Object.defineProperty(S.level,'mistakes',{configurable:true,enumerable:true,get:()=>_m,set:v=>{ if(v>_m){ try{ S.level.miss.push(missInfo()); }catch(_){} } _m=v; }});
   runStep(); }
-const taskCount = lv => lv.steps.reduce((a,s)=> a + (s.t==='learn'||s.t==='intro' ? 0 : ((s.qs||s.cards||s.items||s.pairs||s.steps||[]).length || 1)), 0);
+const taskCount = lv => lv.steps.reduce((a,s)=> a + (s.t==='learn'||s.t==='intro'||s.t==='fqvideo' ? 0 : ((s.qs||s.cards||s.items||s.pairs||s.steps||[]).length || 1)), 0);
 function drawSteps(){
   const lv=curLevel(), cur=S.level.step, nav=$('#steps'); if(!nav) return;
   const jump = adminPrev();
@@ -3224,7 +3228,7 @@ function gameOrder(root, g, done){
   });
 }
 
-const STEPS = { learn:stepLearn, intro:stepLearn, cards:stepCards, build:stepBuild, think:stepThink, fill:stepFill, dalil:stepDalil,
+const STEPS = { fqvideo:(root,st,next)=>{ const lv=curLevel(); root.innerHTML = fqVideoBox(lv.src||lv) + nextBtn('Дальше'); const b=root.querySelector('[data-go]'); if(b) b.onclick=()=>next(); }, learn:stepLearn, intro:stepLearn, cards:stepCards, build:stepBuild, think:stepThink, fill:stepFill, dalil:stepDalil,
   pairs:gamePairs, sort:gameSort, tf:gameTF, order:gameOrder };
 
 /* --- итог уровня --- */
